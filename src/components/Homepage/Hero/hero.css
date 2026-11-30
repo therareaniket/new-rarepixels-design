@@ -62,9 +62,11 @@
 
 @media (max-width: 1799px) { 
     .hm-hero-btm-text-left { width: 420px; }
+	/* .hm-hero-text-wrapper { padding: 150px 0 130px 0; } */
     .hm-hero-text-wrapper .h1 { font-size: 96px; }
 
     /* .hm-3d-model-artboard { width: 500px; height: 500px; bottom: 195px; } */
+	.hm-hero-btm-text-right { width: 420px; }
 }
 
 @media (max-width: 1599px) { 
