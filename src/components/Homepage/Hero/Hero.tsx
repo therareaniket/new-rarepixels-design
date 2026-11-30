@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 const HERO_STAGES = [
 	{
 		index: 0,
-		title: "UI/UX Design",
+		title: "UI/UX DESIGN",
 		subtitle: "Frictionless experiences designed specifically for your users, not adapted from a template.",
 		imageSrc: "/home-hero/ui-svg.svg",
 		imageClass: "hero-ui-svg",
@@ -20,7 +20,7 @@ const HERO_STAGES = [
 	},
 	{
 		index: 1,
-		title: "Web & App Development",
+		title: "WEB & APP DEVELOPMENT",
 		subtitle: "Bespoke platforms, SaaS products, and e-commerce builds engineered from the ground up for your exact business requirements.",
 		imageSrc: "/home-hero/web-svg.svg",
 		imageClass: "web-ui-svg",
@@ -28,7 +28,7 @@ const HERO_STAGES = [
 	},
 	{
 		index: 2,
-		title: "Brand Identity Design",
+		title: "BRAND IDENTITY DESIGN",
 		subtitle: "Original marks, visual systems, and brand architectures conceived from scratch and owned entirely by you.",
 		imageSrc: "/home-hero/brand-svg.svg",
 		imageClass: "brand-ui-svg",
@@ -36,7 +36,7 @@ const HERO_STAGES = [
 	},
 	{
 		index: 3,
-		title: "Social Media Management",
+		title: "SOCIAL MEDIA MANAGEMENT",
 		subtitle: "Custom content strategies built around your brand voice, your audience behaviour, and your business goals.",
 		imageSrc: "/home-hero/social-svg.svg",
 		imageClass: "social-ui-svg",
@@ -46,7 +46,7 @@ const HERO_STAGES = [
 
 const WAVE_CONFIG = {
 	turnsPerLetter: 2,        // Full 360° disc spins per character (2 = 720°)
-	letterSpinDuration: 1.15, // Duration of each letter's spin (seconds)
+	letterSpinDuration: 1, // Duration of each letter's spin (seconds)
 	waveStagger: 0.035,       // Left-to-right delay between consecutive letters (seconds)
 };
 
@@ -378,7 +378,7 @@ const Hero = () => {
 					</div>
 
 					<div className="hm-hero-text-wrapper relative overflow-hidden bg-white text-center pt-[152px] pb-[137px]">
-						<h2 className="h1"><DiscWaveText text={activeStage.title} /></h2>
+						<h2 className="h1 font-anton"><DiscWaveText text={activeStage.title} /></h2>
 
 						<div className="mt-[32px]">
 							<p className="text-18 font-normal">{activeStage.subtitle}</p>

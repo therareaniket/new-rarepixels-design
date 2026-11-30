@@ -307,7 +307,7 @@ export default function AboutTimeline() {
                                     <h3 className="h4 text-sb text-white">The Launch of RarePixels</h3>
 
                                     <div className="details-info-text">
-                                        <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/timeline-2024.svg" alt="timeline-2024" width={200} height={260} draggable={false} className="timeline-image"></Image>
+                                        <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/element_2024_new.svg" alt="timeline-2024" width={290} height={171} draggable={false} className="timeline-image"></Image>
 
                                         <p className="text-18 text-white">From the very beginning, our focus extended beyond aesthetics. Every project was approached with a commitment to understanding business goals, user needs, and long-term growth opportunities. This foundation shaped the way we work today combining creativity with execution to deliver experiences that are both visually compelling and strategically effective.</p>
                                     </div>
@@ -317,7 +317,7 @@ export default function AboutTimeline() {
                                     <h3 className="h4 text-sb text-white">Purposeful Growth</h3>
 
                                     <div className="details-info-text">
-                                        <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/timeline-2025.svg" alt="timeline-2024" width={200} height={260} draggable={false} className="timeline-image"></Image>
+                                        <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/element_2025_new.svg" alt="timeline-2024" width={290} height={170} draggable={false} className="timeline-image"></Image>
 
                                         <p className="text-18 text-white">Every project brought new challenges, fresh perspectives, and valuable opportunities to grow. As RarePixels expanded its reach, we continued refining our approach and strengthening our expertise across multiple disciplines. The trust placed in us by growing brands allowed us to take on more ambitious projects, and create experiences that combined creativity, strategy, and technology.</p>
                                     </div>
@@ -327,7 +327,7 @@ export default function AboutTimeline() {
                                     <h3 className="h4 text-sb text-white">Shaping What&apos;s Next</h3>
 
                                     <div className="details-info-text">
-                                        <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/timeline-2026.svg" alt="timeline-2024" width={200} height={260} draggable={false} className="timeline-image"></Image>
+                                        <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/element_2026_new.svg" alt="timeline-2024" width={290} height={150} draggable={false} className="timeline-image"></Image>
 
                                         <p className="text-18 text-white">Today, RarePixels continues to evolve as a creative and technology partner for ambitious brands. We remain focused on helping businesses create meaningful experiences through innovation, collaboration, and purposeful execution. Every project we take on reflects our commitment to quality, creativity, and delivering value that extends far beyond the final deliverable.</p>
                                     </div>
@@ -338,7 +338,7 @@ export default function AboutTimeline() {
                                 <div className="year-detail-info year-detail-info-2024">
                                     <div className="details-info-text">
                                         <div className="timeline-image-art">
-                                            <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/timeline-2024.svg" alt="timeline-2024" width={200} height={260} draggable={false} className="timeline-image"></Image>
+                                            <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/element_2024_new.svg" alt="timeline-2024" width={200} height={260} draggable={false} className="timeline-image"></Image>
                                         </div>
 
                                         <div>
@@ -357,7 +357,7 @@ export default function AboutTimeline() {
                                 <div className="year-detail-info year-detail-info-2025">
                                     <div className="details-info-text">
                                         <div className="timeline-image-art">
-                                            <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/timeline-2025.svg" alt="timeline-2024" width={200} height={260} draggable={false} className="timeline-image"></Image>
+                                            <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/element_2025_new.svg" alt="timeline-2024" width={200} height={260} draggable={false} className="timeline-image"></Image>
                                         </div>
 
                                         <div>
@@ -376,7 +376,7 @@ export default function AboutTimeline() {
                                 <div className="year-detail-info year-detail-info-2026">
                                     <div className="details-info-text">
                                         <div className="timeline-image-art">
-                                            <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/timeline-2026.svg" alt="timeline-2024" width={200} height={260} draggable={false} className="timeline-image"></Image>
+                                            <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/element_2026_new.svg" alt="timeline-2024" width={200} height={260} draggable={false} className="timeline-image"></Image>
                                         </div>
 
                                         <div>

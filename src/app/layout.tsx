@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Strichpunkt_Sans } from "next/font/google";
+import { Anton, Strichpunkt_Sans } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Global/Footer/Footer";
 import Header from "@/components/Global/Header/Header";
@@ -13,6 +13,14 @@ const strichpunktSans = Strichpunkt_Sans({
     variable: "--font-strichpunkt",
     display: "swap",
     adjustFontFallback: false,
+	fallback: ["system-ui", "arial", "sans-serif"],
+});
+
+const anton = Anton({
+	subsets: ["latin"],
+	weight: "400",
+	variable: "--font-anton",
+	display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -26,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
 	return (
-		<html lang="en" className={cn("h-full", "antialiased", strichpunktSans.variable, "font-sans", )} >
+		<html lang="en" className={cn("h-full", "antialiased", strichpunktSans.variable, anton.variable, "font-sans", )} >
 			<body className="min-h-full flex flex-col">
 				<RefreshToTop />
 

@@ -175,7 +175,7 @@ const ContactForm = () => {
                                 <label
                                     htmlFor="file-upload"
                                     role="button"
-                                    className="custom-button py-[12px] px-[20px] rounded-[50px] border border-[#8C8C8C] text-18 font-normal w-[max-content] flex items-center gap-[10px] cnct-upload cursor-pointer"
+                                    className="custom-button py-[12px] px-[20px] text-18 font-normal w-[max-content] flex items-center gap-[10px] cnct-upload cursor-pointer"
                                     onClick={(e) => {
                                         e.preventDefault();
                                         const fileInput = document.getElementById('file-upload') as HTMLInputElement | null;
@@ -186,7 +186,10 @@ const ContactForm = () => {
                                         {attachedFile ? attachedFile.name : 'Attach Your Document'}
                                     </span>
                                     <div className="w-[20px] h-[20px] cnct-upload-icon flex-shrink-0">
-                                        <Image className="w-[100%] h-[100%]" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/contactpage/contact-form/upload-doc.svg" alt="upload" width={32} height={32} draggable={false} />
+                                        {/* <Image className="w-[100%] h-[100%]" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/contactpage/contact-form/upload-doc.svg" alt="upload" width={32} height={32} draggable={false} /> */}
+                                        <svg width="20" height="20" viewBox="0 0 21 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M14 12V5.33333H16.6667V12H14ZM7.33333 21.2C6.55556 20.9778 5.91667 20.5444 5.41667 19.9C4.91667 19.2556 4.66667 18.5111 4.66667 17.6667V5.33333H7.33333V21.2ZM8.33333 26.6667C6.02222 26.6667 4.05556 25.8556 2.43333 24.2333C0.811111 22.6111 0 20.6444 0 18.3333V6C0 4.33333 0.583333 2.91667 1.75 1.75C2.91667 0.583333 4.33333 0 6 0C7.66667 0 9.08333 0.583333 10.25 1.75C11.4167 2.91667 12 4.33333 12 6V16H9.33333V6C9.31111 5.06667 8.98333 4.27778 8.35 3.63333C7.71667 2.98889 6.93333 2.66667 6 2.66667C5.06667 2.66667 4.27778 2.98889 3.63333 3.63333C2.98889 4.27778 2.66667 5.06667 2.66667 6V18.3333C2.64444 19.9111 3.18889 21.25 4.3 22.35C5.41111 23.45 6.75556 24 8.33333 24C8.88889 24 9.41667 23.9278 9.91667 23.7833C10.4167 23.6389 10.8889 23.4222 11.3333 23.1333V26.1C10.8667 26.2778 10.3833 26.4167 9.88333 26.5167C9.38333 26.6167 8.86667 26.6667 8.33333 26.6667ZM14 25.3333V21.3333H10V18.6667H14V14.6667H16.6667V18.6667H20.6667V21.3333H16.6667V25.3333H14Z" fill="black"/>
+                                        </svg>
                                     </div>
                                 </label>
                             </div>

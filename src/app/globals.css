@@ -19,12 +19,17 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  
 }
 
 /* CUSTOM GLOBLE CSS */
 
 @theme { --font-sans: var(--font-strichpunkt), sans-serif; }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-anton: var(--font-anton), sans-serif;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 .section { padding: 150px 0; }

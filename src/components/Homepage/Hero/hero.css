@@ -3,9 +3,11 @@
 /* .hm-hero-sticky-inner { height: 100vh; }  */
 .home-hero .hm-hero-wrapper { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .hm-hero-text-wrapper .h1 { font-size: 100px; line-height: 1; margin-bottom: 0; }
+.hm-hero-text-wrapper h2 { font-weight: bolder; }
 
-
-/* .hm-hero-btm-wrapper { box-shadow: 10px 0px 20px 20px rgba(175, 175, 175, 0.6); } */
+.hm-hero-text-wrapper .h1 {
+	font-weight: 500;
+}
 
 .hero-ui-svg { width: 80%; }
 .web-ui-svg { width: 75%; rotate: 12deg; }

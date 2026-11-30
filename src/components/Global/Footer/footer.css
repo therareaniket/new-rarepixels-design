@@ -102,6 +102,7 @@
 	.footer-vr-line { height: 155px; }
 	.footer-quote-right .h6 { font-size: 18px; line-height: 26px; }
 	.text-80 { font-size: 58px; line-height: 66px; margin-bottom: 20px; }
+    .website-link-text { padding-left: 20px; }
 }
 
 @media (max-width: 1199px) {
@@ -130,6 +131,7 @@
     .footer-links { gap: 30px; }
     .footer-quote-right { width: 60%; }
     .footer-social-wrapper { flex-direction: row; gap: 50px; }
+    .website-link-text { padding-left: 20px; }
 }
 
 @media (max-width: 1024px) and (max-height: 770px) { 
@@ -276,6 +278,8 @@
     .footer-link-col:not(:last-child) ul li { width: calc(33% - 10px); }
     .only-for-mobile-three-column { display: block; }
     .footer-link-col .services-only-title, .quick-link-only-title, .footer-title p { font-size: 18px; }
+
+    .website-link-text { padding-left: 15px; }
 }
 
 @media (max-width: 374px) {

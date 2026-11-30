@@ -12,7 +12,11 @@
 .hm-inquiry-text-area textarea { color: #979595; }
 
 .hm-inquiry-tablet{ display: none; }
-
+.cnct-upload { padding: 0 !important; transition: all 0.5s ease-in-out; }
+.cnct-upload:hover { color: var(--primary); scale: 1.1; }
+.cnct-upload-icon img { fill: #ED0180; }
+.cnct-upload:hover svg path { fill: #ED0180; }
+.cnct-upload-icon svg path { transition: fill 0.5s ease; }
 
 /* responsive */
 @media (max-width: 1799px) { }

@@ -69,7 +69,7 @@
     font-weight: bolder;
     text-align: center; 
     text-decoration: none; 
-    /* --bg-opacity: 1;
+    --bg-opacity: 1;
     background-image: linear-gradient(
         rgba(0, 0, 0, var(--bg-opacity)), 
         rgba(0, 0, 0, var(--bg-opacity))
@@ -77,11 +77,11 @@
     -webkit-background-clip: text;
     background-clip: text; 
     -webkit-text-fill-color: transparent;
-    color: transparent; */
+    color: transparent;
     margin-bottom: 0 !important;
     
     color: #ffffff;
-    text-shadow: 
+    /* text-shadow: 
     -5px -5px 0 #ED0180,  
     5px -5px 0 #ED0180,
     -5px  5px 0 #ED0180,
@@ -89,7 +89,7 @@
     0px -5px 0 #ED0180,
     0px  5px 0 #ED0180,
     -5px  0px 0 #ED0180,
-    5px  0px 0 #ED0180;
+    5px  0px 0 #ED0180; */
 }
 
 .about-hero-section-title { display: flex;  align-items: flex-start;  justify-content: space-between; }
@@ -122,6 +122,50 @@
 .video-center-play-btn:hover {
     background: rgba(0, 0, 0, 0.85);
     transform: translate(-50%, -50%) scale(1.08);
+}
+
+
+
+
+/* ABOUT-US WEBGL HOVER EFFECT */
+
+.about-text-vid-clip {
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.about-text-vid-clip canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.about-text-mask {
+    position: relative;
+    z-index: 2;
+    background: #ffffff;
+    mix-blend-mode: screen;
+    user-select: none;
+}
+
+.about-hero-txt {
+    display: block;
+    font-size: 350px;
+    line-height: 350px;
+    font-weight: bolder;
+    text-align: center;
+    text-decoration: none;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    background: none !important;
+    text-shadow: none !important;
+    margin-bottom: 0 !important;
 }
 
 
@@ -228,6 +272,7 @@
     .about-hero-section-desktop { height: max-content; }
     .abt-hero-video { height: 50vh !important; }
     .about-hero-txt { font-size: 80px; line-height: 80px; }
+    .year-description-tablet .details-info-text { gap: 20px !important; }
 }
 
 @media (max-width: 439px) {}
