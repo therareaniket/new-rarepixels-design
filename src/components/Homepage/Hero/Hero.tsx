@@ -156,21 +156,13 @@ const DiscWaveText = ({ text }: { text: string }) => {
 
 			masterTl.to(
 				slot,
-				{
-					width: pair.toWidth,
-					duration: WAVE_CONFIG.letterSpinDuration,
-					ease: "power3.inOut",
-				},
+				{ width: pair.toWidth, duration: WAVE_CONFIG.letterSpinDuration, ease: "power3.inOut", },
 				startTime
 			);
 
 			masterTl.to(
 				disc,
-				{
-					rotation: totalRotation,
-					duration: WAVE_CONFIG.letterSpinDuration,
-					ease: "power3.inOut",
-				},
+				{ rotation: totalRotation, duration: WAVE_CONFIG.letterSpinDuration, ease: "power3.inOut", },
 				startTime
 			);
 
@@ -178,33 +170,19 @@ const DiscWaveText = ({ text }: { text: string }) => {
 				glyph.textContent = formatGlyph(pair.toChar);
 				masterTl.to(
 					disc,
-					{
-						scale: 1,
-						opacity: 1,
-						duration: WAVE_CONFIG.letterSpinDuration * 0.75,
-						ease: "power2.out",
-					},
+					{ scale: 1, opacity: 1, duration: WAVE_CONFIG.letterSpinDuration * 0.75, ease: "power2.out", },
 					startTime + WAVE_CONFIG.letterSpinDuration * 0.15
 				);
 			} else if (isDisappearing) {
 				masterTl.to(
 					disc,
-					{
-						scale: 0,
-						opacity: 0,
-						duration: WAVE_CONFIG.letterSpinDuration * 0.75,
-						ease: "power2.in",
-					},
+					{ scale: 0, opacity: 0, duration: WAVE_CONFIG.letterSpinDuration * 0.75, ease: "power2.in", },
 					startTime
 				);
 			} else {
 				masterTl.to(
 					disc,
-					{
-						scale: 0.82,
-						duration: halfSpin,
-						ease: "power2.in",
-					},
+					{ scale: 0.82, duration: halfSpin, ease: "power2.in", },
 					startTime
 				);
 				masterTl.call(
@@ -216,11 +194,7 @@ const DiscWaveText = ({ text }: { text: string }) => {
 				);
 				masterTl.to(
 					disc,
-					{
-						scale: 1,
-						duration: halfSpin,
-						ease: "power2.out",
-					},
+					{ scale: 1, duration: halfSpin, ease: "power2.out", },
 					startTime + halfSpin
 				);
 			}
@@ -300,7 +274,7 @@ const Hero = () => {
 		<section ref={sectionRef} id="first-section" className="home-hero overflow-x-clip" >
 			<div ref={pinInnerRef} className="hm-hero-sticky-inner">
 				<div className="hm-hero-wrapper">
-					<div className="hm-hero-btm-wrapper bg-[#040E36] pt-[70px] pb-[150px] relative">
+					<div className="hm-hero-btm-wrapper bg-[#040E36] pt-[100px] pb-[100px] relative">
 						<div className="container">
 							<div className="hm-hero-btm-text flex justify-between items-end">
 								<div className="hm-hero-btm-text-left w-[460px] text-[#fff]">
@@ -324,7 +298,7 @@ const Hero = () => {
 									</Link>
 								</div>
 
-								<div className="hm-3d-model-artboard w-[600px] h-[600px] flex items-center justify-center absolute left-[50%] translate-x-[-50%] bottom-[0] overflow-visible z-[999]">
+								<div className="hm-3d-model-artboard w-[500px] h-[500px] flex items-center justify-center absolute left-[50%] translate-x-[-50%] top-[-130px] overflow-visible z-[999]">
 									<Image key={activeStage.imageSrc} className={`w-[100%] h-[100%] object-contain ${activeStage.imageClass}`} src={activeStage.imageSrc} alt={activeStage.alt} width={600} height={600} draggable={false} />
 								</div>
 
@@ -377,10 +351,10 @@ const Hero = () => {
 						</div>
 					</div>
 
-					<div className="hm-hero-text-wrapper relative overflow-hidden bg-white text-center pt-[152px] pb-[137px]">
+					<div className="hm-hero-text-wrapper relative overflow-hidden bg-white text-center pt-[152px] pb-[115px]">
 						<h2 className="h1 font-anton"><DiscWaveText text={activeStage.title} /></h2>
 
-						<div className="mt-[32px]">
+						<div className="mt-[32px] hm-hero-subtitle-text">
 							<p className="text-18 font-normal">{activeStage.subtitle}</p>
 						</div>
 					</div>

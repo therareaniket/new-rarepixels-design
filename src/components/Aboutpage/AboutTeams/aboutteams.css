@@ -4,6 +4,10 @@
 .abt-teams-left { padding: 70px 0; }
 .abt-teams-left a { height: 40px !important; }
 
+.teams-pixel-1 { opacity: 60%; }
+.teams-pixel-2, .teams-pixel-3 { opacity: 40%; }
+
+
 /* responsive */
 
 @media (max-width: 1799px) { 
@@ -17,6 +21,7 @@
     .teams-pixel-4 { width: 250px; }
     /* .teams-pixel-2 { width: 140px; }  */
     .abt-author-story { transform: none; position: absolute; left: 0; }
+
 }
 
 @media (max-width: 1599px) { 
@@ -74,6 +79,8 @@
     .abt-author-story { width: 370px; }
     .teams-pixel-2, .teams-pixel-3 { z-index: -1; }
     .abt-author-image { width: 290px; }
+
+    .teams-pixel-3 { display: none; }
 }
 
 @media (max-width: 839px) { 

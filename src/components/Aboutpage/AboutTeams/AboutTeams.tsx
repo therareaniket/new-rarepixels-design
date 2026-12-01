@@ -21,7 +21,7 @@ const AboutTeams = () => {
                             <h2 className='text-80 w-[287px] mb-[40px]'>People Behind The Pixels</h2>
                             {/* <Link href="#" title="Life At RarePixels" className="text-20 px-[20px] py-[10px] bg-[#ED0180] text-white rounded-[30px] website-link">Life at RPD<span className="mm-cta inline-block ml-[12px] icon-hero-cta-arrow text-[16px]"></span></Link> */}
 
-                            <Link href="#" title="Life at RPD" className="cyber-cta-btn cyber-white-bg group relative mt-[28px] inline-flex h-[40px] items-center text-white transition-colors duration-200" >
+                            <Link href="#" title="Life at RPD" className="cyber-cta-btn cyber-white-bg group relative inline-flex h-[40px] items-center text-white transition-colors duration-200" >
                                 <span className="relative z-10 flex items-center pl-[20px] pr-[35px] text-14 tracking-[1px] website-link-text white-bg">
                                     Life at RPD
                                 </span>
