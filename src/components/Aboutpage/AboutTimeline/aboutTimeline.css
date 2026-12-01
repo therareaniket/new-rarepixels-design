@@ -189,14 +189,21 @@
     .year-description-tablet .year-detail-info { padding: 20px; }
 }
 
-@media (max-width: 479px) {}
+@media (max-width: 479px) {
+    .timeline-image-art img { width: 350px !important; height: auto !important; }
+    .details-info-text { justify-content: flex-end; }
+    .timeline-image-art img { height: 200px !important; }
+}
 
 @media (max-width: 439px) {
     .timeline-image-art { width: 160px; height: 160px !important; }
     .year-description-tablet .details-info-text { align-items: self-start; }
     .year-description-tablet .year-detail-info { overflow: hidden; }
-
-    .timeline-image-art img { width: 350px !important; height: auto !important; }
+    .year-description-tablet .details-info-text { overflow: hidden; }
+    .timeline-image-art img { width: 100% !important; height: auto !important; }
+    .timeline-image-art { width: 100% !important; }
+    
+    /* .timeline-image-art img { width: 350px !important; height: auto !important; } */
 }
 
 @media (max-width: 400px) {
@@ -204,11 +211,11 @@
     .details-info-text div h3:first-child { margin-bottom: 10px; }
     /* .abt-tl-sticky { top: -200px; } */
     .bold-subtitle { display: none; }
-    .timeline-image-art { width: 160px !important; height: 160px !important; }
     .year-description-tablet { gap: 30px; padding-top: 25px; }
     .year-description-tablet .year-detail-info-2025, .year-description-tablet .year-detail-info-2026 { top: 25px; }
+    .timeline-image-art img { height: auto !important; }
 }
 
-@media (max-width: 374px) { .timeline-image-art img { width: 280px !important; } }
+/* @media (max-width: 374px) { .timeline-image-art img { width: 280px !important; } } */
 
 @media (max-width: 359px) {}

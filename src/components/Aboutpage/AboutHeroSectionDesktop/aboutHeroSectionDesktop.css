@@ -273,6 +273,7 @@
     .abt-hero-video { height: 50vh !important; }
     .about-hero-txt { font-size: 80px; line-height: 80px; }
     .year-description-tablet .details-info-text { gap: 20px !important; }
+    .about-section.section { padding-top: 20px; }
 }
 
 @media (max-width: 439px) {}

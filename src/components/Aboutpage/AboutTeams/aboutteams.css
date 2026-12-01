@@ -123,6 +123,7 @@
 
 @media (max-width: 400px) { 
     .abt-teams-left h2 { font-size: 32px; line-height: 40px; }
+    .abt-teams-left a { margin-top: 0; }
 }
 
 @media (max-width: 374px) { 
