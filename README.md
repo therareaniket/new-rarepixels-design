@@ -13,3 +13,5 @@ Checking The Website Fonts
 
 Added Blog Pop-up again in Mobile to check how it looks
 checking the website fonts
+
+Adding to check if it resolve the Production Error of Fonts?
