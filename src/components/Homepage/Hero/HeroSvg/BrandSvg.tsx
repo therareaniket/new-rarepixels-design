@@ -12,10 +12,8 @@ export function BrandSvg({ className = "" }: BrandSvgProps) {
 
     useSvgDrawAnimation(svgRef, {
         selector: ".brand-arc",
-        drawDuration: 0.65,
-        drawStagger: 0.05,
-        fillDuration: 0.65,
-        fillStagger: 0.018,
+        drawDuration: 0.9,
+        drawStagger: 0.03,
     });
 
     return (
@@ -28,13 +26,7 @@ export function BrandSvg({ className = "" }: BrandSvgProps) {
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
         >
-            <g
-                fill="#F9AAD4"
-                stroke="#F9AAD4"
-                strokeWidth="1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-            >
+            <g fill="#F9AAD4" stroke="#F9AAD4" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" >
                 <path className="brand-arc" d="M155.206 7.18164C154.303 7.27868 153.41 7.39513 152.508 7.51158C153.401 7.39513 154.303 7.28838 155.206 7.18164Z" fill="#F9AAD4" />
                 <path className="brand-arc" d="M98.8125 25.3564L103.741 22.7006C103.741 22.7006 103.732 22.7006 103.722 22.7006C103.858 22.623 104.003 22.5552 104.139 22.4776C104.654 22.2159 105.177 21.9639 105.692 21.7022C105.352 21.8767 105.003 22.0221 104.663 22.1965C105.449 21.7797 106.216 21.3823 107.011 20.9753L110.466 19.405C110.155 19.5407 109.864 19.7055 109.553 19.8412C113.774 17.8929 118.102 16.1095 122.536 14.5586C141.466 10.1 161.007 8.23894 194.647 7.67676C132.336 10.7494 110.931 19.628 103.751 22.6812C102.092 23.5438 100.433 24.4162 98.8125 25.337V25.3564Z" fill="#F9AAD4" />
                 <path className="brand-arc" d="M148.422 5.66993C150.848 5.07868 153.302 4.5068 155.398 4.03186L156.708 3.77015C163.898 2.64579 178.141 4.88482 194.656 7.69572C193.229 7.50187 191.813 7.3274 190.396 7.18201C163.024 4.07063 155.126 4.57465 148.422 5.66993Z" fill="#F9AAD4" />

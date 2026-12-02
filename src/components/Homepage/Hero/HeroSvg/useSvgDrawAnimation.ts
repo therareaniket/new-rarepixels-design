@@ -1,6 +1,6 @@
 "use client";
 
-import { RefObject } from "react";
+import type { RefObject } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
@@ -11,17 +11,19 @@ interface SvgDrawAnimationOptions {
   fillDuration?: number;
   fillStagger?: number;
   removeStroke?: boolean;
+  delay?: number;
 }
 
 export function useSvgDrawAnimation(
   svgRef: RefObject<SVGSVGElement | null>,
   {
     selector = "path",
-    drawDuration = 1,
-    drawStagger = 0.04,
-    fillDuration = 0.6,
-    fillStagger = 0.015,
-    removeStroke = true,
+    drawDuration = 1.4,
+    drawStagger = 0.05,
+    fillDuration = 0.8,
+    fillStagger = 0.02,
+    // removeStroke = true,
+    delay = 0,
   }: SvgDrawAnimationOptions = {}
 ) {
   useGSAP(
@@ -30,70 +32,97 @@ export function useSvgDrawAnimation(
 
       if (!svg) return;
 
-      const paths = Array.from(
-        svg.querySelectorAll<SVGPathElement>(selector)
-      );
-
-      if (!paths.length) return;
-
-      paths.forEach((path) => {
-        const length = path.getTotalLength();
-
-        gsap.set(path, {
-          fillOpacity: 0,
-          strokeDasharray: length,
-          strokeDashoffset: length,
-          strokeOpacity: 1,
-          visibility: "visible",
-        });
+      const elements = Array.from(
+        svg.querySelectorAll<SVGGeometryElement>(selector)
+      ).filter((element) => {
+        return typeof element.getTotalLength === "function";
       });
 
+      if (!elements.length) return;
+
+      /*
+       * Store each path's original fill values before hiding the fill.
+       */
+      const originalStyles = elements.map((element) => {
+        const computedStyle = window.getComputedStyle(element);
+        const length = element.getTotalLength();
+
+        return {
+          element,
+          length,
+          fill: computedStyle.fill,
+          fillOpacity: Number.parseFloat(computedStyle.fillOpacity) || 1,
+          stroke: computedStyle.stroke,
+          strokeOpacity: Number.parseFloat(computedStyle.strokeOpacity) || 1,
+        };
+      });
+
+      originalStyles.forEach(
+        ({
+          element,
+          length,
+          fill,
+          stroke,
+          strokeOpacity,
+        }) => {
+          gsap.set(element, {
+            fill,
+            fillOpacity: 0,
+            stroke:
+              stroke === "none" || !stroke
+                ? fill
+                : stroke,
+            strokeOpacity,
+            strokeDasharray: `${length} ${length}`,
+            strokeDashoffset: length,
+            visibility: "visible",
+          });
+        }
+      );
+
       const timeline = gsap.timeline({
+        delay,
         defaults: {
           ease: "power2.inOut",
         },
       });
 
-      // Step 1: draw all SVG paths.
-      timeline.to(paths, {
+      timeline.to(elements, {
         strokeDashoffset: 0,
         duration: drawDuration,
         stagger: {
           each: drawStagger,
           from: "start",
         },
+        ease: "power2.inOut",
       });
 
-      // Step 2: reveal the original path fills.
-      timeline.to(
-        paths,
-        {
-          fillOpacity: 1,
-          duration: fillDuration,
-          stagger: {
-            each: fillStagger,
-            from: "start",
-          },
-          ease: "power1.out",
+      timeline.to(elements, {
+        fillOpacity: (index) => {
+          return originalStyles[index]?.fillOpacity ?? 1;
         },
-        "-=0.15"
-      );
+        duration: fillDuration,
+        stagger: {
+          each: fillStagger,
+          from: "start",
+        },
+        ease: "power2.out",
+      });
 
-      // Step 3: optionally remove the line after filling.
-      if (removeStroke) {
-        timeline.to(
-          paths,
-          {
-            strokeOpacity: 0,
-            duration: 0.35,
-            ease: "power1.out",
-          },
-          "-=0.25"
-        );
-      }
+    //   if (removeStroke) {
+    //     timeline.to(elements, {
+    //       strokeOpacity: 0,
+    //       duration: 0.45,
+    //       ease: "power1.out",
+    //     });
+    //   }
 
       return () => {
         timeline.kill();
+        gsap.set(elements, {
+          clearProps:
+            "strokeDasharray,strokeDashoffset,strokeOpacity,fillOpacity,visibility",
+        });
       };
     },
     {
@@ -104,7 +133,8 @@ export function useSvgDrawAnimation(
         drawStagger,
         fillDuration,
         fillStagger,
-        removeStroke,
+        // removeStroke,
+        delay,
       ],
     }
   );

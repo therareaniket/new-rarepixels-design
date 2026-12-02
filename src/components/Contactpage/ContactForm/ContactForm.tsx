@@ -130,16 +130,16 @@ const ContactForm = () => {
                                 <Image className="w-[100%] h-[100%] object-contain" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/contactpage/contact-form/contact-cta-image.svg" alt="contact-call" width={208} height={219} draggable={false}></Image>
                             </div>
 
-                            <Link href="https://outlook.office.com/book/RarePixelsDesign@rarepixelsdesign.com/" title="Book A Call" target="_blank" className="cnct-cta-for-tablet cyber-cta-btn cyber-white-bg group relative inline-flex h-[40px] items-center text-white transition-colors duration-200" >
-                                <span className="relative z-10 flex items-center pl-[20px] pr-[35px] text-14 tracking-[1px] website-link-text white-bg">
-                                    Book A Call
-                                </span>
+                                <Link href="https://outlook.office.com/book/RarePixelsDesign@rarepixelsdesign.com/" title="Book A Call" target="_blank" className="cnct-cta-for-tablet cyber-cta-btn cyber-white-bg group relative inline-flex h-[40px] items-center text-white transition-colors duration-200" >
+                                    <span className="relative z-10 flex items-center pl-[20px] pr-[35px] text-14 tracking-[1px] website-link-text white-bg">
+                                        Book A Call
+                                    </span>
 
-                                <span className="cyber-pink-pixels" aria-hidden="true">
-                                    <span className="cyber-pink-box cyber-pink-lg" />
-                                    <span className="cyber-pink-box cyber-pink-sm" />
-                                </span>
-                            </Link>
+                                    <span className="cyber-pink-pixels" aria-hidden="true">
+                                        <span className="cyber-pink-box cyber-pink-lg" />
+                                        <span className="cyber-pink-box cyber-pink-sm" />
+                                    </span>
+                                </Link>
                         </div>
                     </div>
 

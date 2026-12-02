@@ -252,6 +252,8 @@ const Hero = () => {
 	const illustrationRef = useRef<HTMLDivElement>(null);
 	const illustrationTimelineRef = useRef<gsap.core.Timeline | null>(null);
 
+	const subtitleRef = useRef<HTMLParagraphElement>(null);
+
 	useEffect(() => {
 		const section = sectionRef.current;
 		const pinTarget = pinInnerRef.current;
@@ -297,6 +299,16 @@ const Hero = () => {
 			ctx.revert();
 		};
 	}, []);
+
+	useEffect(() => {
+		if (!subtitleRef.current) return;
+
+		gsap.fromTo(
+			subtitleRef.current,
+			{ y: 100, opacity: 0, },
+			{ y: 0, opacity: 1, duration: 2, ease: "power3.out", }
+		);
+	}, [activeIndex]);
 
 	useEffect(() => {
 		const illustration = illustrationRef.current;
@@ -375,7 +387,7 @@ const Hero = () => {
 
 								<div className="hm-3d-model-artboard w-[500px] h-[500px] flex items-center justify-center absolute left-[50%] translate-x-[-50%] top-[-130px] overflow-visible z-[999]">
 									<div ref={illustrationRef} className="hero-illustration-transition flex h-full w-full items-center justify-center" >
-										<StageIllustration key={displayedSvgIndex} stageIndex={displayedSvgIndex} className={`h-full w-full object-contain ${HERO_STAGES[displayedSvgIndex]?.imageClass ?? "" }`} />
+										<StageIllustration key={displayedSvgIndex} stageIndex={displayedSvgIndex} className={`h-full w-full object-contain ${HERO_STAGES[displayedSvgIndex]?.imageClass ?? ""}`} />
 									</div>
 								</div>
 
@@ -439,7 +451,7 @@ const Hero = () => {
 						</h2>
 
 						<div className="mt-[32px] hm-hero-subtitle-text">
-							<p className="text-18 font-normal">{activeStage.subtitle}</p>
+							<p ref={subtitleRef} className="text-18 font-normal">{activeStage.subtitle}</p>
 						</div>
 					</div>
 				</div>

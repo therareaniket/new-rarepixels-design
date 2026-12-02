@@ -119,7 +119,7 @@
     .cnct-form-checkbox-option label { padding: 6px 12px; }
     .cnct-upload-icon { width: 20px; height: 20px; }
     .cnct-cta-for-desktop { display: none; }
-    .cnct-cta-for-tablet { display: block; }
+    .cnct-cta-for-tablet { display: flex; width: max-content; }
     .cnct-upload { padding: 6px 12px; }
 }
 

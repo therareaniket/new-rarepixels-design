@@ -55,14 +55,21 @@ const Header = () => {
 
     return (
         <header className={`fixed top-0 z-[98] w-max py-[20px] transition-transform duration-500 ${isVisible ? "translate-y-0" : "-translate-y-full"}`}>
-            <div className="container overflow-hidden">
+            <div className="container ">
                 <div className="nav-cont-wrapper w-full flex items-center justify-between">
                     <Link href="/" className="navbar-logo" >
                         <Image src={`${CDN_URL}/images/global/header/rare-pixels-logo.svg`} alt="header-logo" width={174} height={28} priority />
                     </Link>
 
-                    <button onClick={toggleMegaMenu} className="cursor-pointer bento-menu" type="button">
-                        <Image src={`${CDN_URL}/images/global/header/header-bento-menu.svg`} alt="header-logo" width={24} height={24} priority />
+                    <button onClick={toggleMegaMenu} className="cursor-pointer bento-menu overflow-visible" type="button">
+                        {/* <Image src={`${CDN_URL}/images/global/header/header-bento-menu.svg`} alt="header-logo" width={24} height={24} priority /> */}
+                        <svg className="overflow-visible" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 0H1.25C0.559644 0 0 0.559644 0 1.25V10H10V0Z" fill="black" />
+                            <path d="M10 12H0V20.75C0 21.4404 0.559644 22 1.25 22H10V12Z" fill="black" />
+                            <path d="M22 12H12V22H20.75C21.4404 22 22 21.4404 22 20.75V12Z" fill="black" />
+                            <path className="bento-hover" d="M22 0H16V6H22V0Z" fill="#ED0180" />
+                            <path className="bento-hover" d="M16 6H12V10H16V6Z" fill="#ED0180" />
+                        </svg>
                     </button>
                 </div>
             </div>

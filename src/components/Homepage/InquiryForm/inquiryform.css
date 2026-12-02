@@ -18,6 +18,7 @@
 .cnct-upload:hover svg path { fill: #ED0180; }
 .cnct-upload-icon svg path { transition: fill 0.5s ease; }
 
+
 /* responsive */
 @media (max-width: 1799px) { }
 

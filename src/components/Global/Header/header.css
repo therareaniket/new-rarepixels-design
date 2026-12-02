@@ -7,6 +7,10 @@ header { width: 100%; background-color: rgba(242, 242, 242, 0.6); backdrop-filte
 .mm-socials li:hover .mm-social-icon { color: var(--primary); transition: all 0.3s ease-in-out; }
 .mm-social-icon { font-size: 24px; }
 
+.bento-hover { transition: all 0.6s ease; }
+.bento-menu:hover .bento-hover { transform: translate(4px, -4px); }
+
+
 /* RESPOSNIVE */
 
 @media (max-width: 1799px) {}
