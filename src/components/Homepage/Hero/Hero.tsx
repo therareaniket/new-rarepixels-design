@@ -7,47 +7,71 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./hero.css";
 
+import UiSvg from "./HeroSvg/UiSvg";
+import WebSvg from "./HeroSvg/WebSvg";
+import { BrandSvg } from "./HeroSvg/BrandSvg";
+import SocialSvg from "./HeroSvg/SocialSvg";
+
 gsap.registerPlugin(ScrollTrigger);
+
+interface StageIllustrationProps {
+	stageIndex: number;
+	className?: string;
+}
+
+const StageIllustration = ({
+	stageIndex,
+	className = "",
+}: StageIllustrationProps) => {
+	switch (stageIndex) {
+		case 0:
+			return <UiSvg className={className} />;
+
+		case 1:
+			return <WebSvg className={className} />;
+
+		case 2:
+			return <BrandSvg className={className} />;
+
+		case 3:
+			return <SocialSvg className={className} />;
+
+		default:
+			return <UiSvg className={className} />;
+	}
+};
 
 const HERO_STAGES = [
 	{
 		index: 0,
 		title: "UI/UX DESIGN",
 		subtitle: "Frictionless experiences designed specifically for your users, not adapted from a template.",
-		imageSrc: "/home-hero/ui-svg.svg",
 		imageClass: "hero-ui-svg",
-		alt: "UI/UX Design illustration",
 	},
 	{
 		index: 1,
 		title: "WEB & APP DEVELOPMENT",
 		subtitle: "Bespoke platforms, SaaS products, and e-commerce builds engineered from the ground up for your exact business requirements.",
-		imageSrc: "/home-hero/web-svg.svg",
 		imageClass: "web-ui-svg",
-		alt: "Web and App Development illustration",
 	},
 	{
 		index: 2,
 		title: "BRAND IDENTITY DESIGN",
 		subtitle: "Original marks, visual systems, and brand architectures conceived from scratch and owned entirely by you.",
-		imageSrc: "/home-hero/brand-svg.svg",
 		imageClass: "brand-ui-svg",
-		alt: "Brand Identity Design illustration",
 	},
 	{
 		index: 3,
 		title: "SOCIAL MEDIA MANAGEMENT",
 		subtitle: "Custom content strategies built around your brand voice, your audience behaviour, and your business goals.",
-		imageSrc: "/home-hero/social-svg.svg",
 		imageClass: "social-ui-svg",
-		alt: "Social Media Management illustration",
 	},
 ] as const;
 
 const WAVE_CONFIG = {
-	turnsPerLetter: 2,        // Full 360° disc spins per character (2 = 720°)
-	letterSpinDuration: 1, // Duration of each letter's spin (seconds)
-	waveStagger: 0.035,       // Left-to-right delay between consecutive letters (seconds)
+	turnsPerLetter: 2,
+	letterSpinDuration: 1,
+	waveStagger: 0.035,
 };
 
 function formatGlyph(char: string) {
@@ -156,13 +180,13 @@ const DiscWaveText = ({ text }: { text: string }) => {
 
 			masterTl.to(
 				slot,
-				{ width: pair.toWidth, duration: WAVE_CONFIG.letterSpinDuration, ease: "power3.inOut", },
+				{ width: pair.toWidth, duration: WAVE_CONFIG.letterSpinDuration, ease: "power3.inOut" },
 				startTime
 			);
 
 			masterTl.to(
 				disc,
-				{ rotation: totalRotation, duration: WAVE_CONFIG.letterSpinDuration, ease: "power3.inOut", },
+				{ rotation: totalRotation, duration: WAVE_CONFIG.letterSpinDuration, ease: "power3.inOut" },
 				startTime
 			);
 
@@ -170,19 +194,19 @@ const DiscWaveText = ({ text }: { text: string }) => {
 				glyph.textContent = formatGlyph(pair.toChar);
 				masterTl.to(
 					disc,
-					{ scale: 1, opacity: 1, duration: WAVE_CONFIG.letterSpinDuration * 0.75, ease: "power2.out", },
+					{ scale: 1, opacity: 1, duration: WAVE_CONFIG.letterSpinDuration * 0.75, ease: "power2.out" },
 					startTime + WAVE_CONFIG.letterSpinDuration * 0.15
 				);
 			} else if (isDisappearing) {
 				masterTl.to(
 					disc,
-					{ scale: 0, opacity: 0, duration: WAVE_CONFIG.letterSpinDuration * 0.75, ease: "power2.in", },
+					{ scale: 0, opacity: 0, duration: WAVE_CONFIG.letterSpinDuration * 0.75, ease: "power2.in" },
 					startTime
 				);
 			} else {
 				masterTl.to(
 					disc,
-					{ scale: 0.82, duration: halfSpin, ease: "power2.in", },
+					{ scale: 0.82, duration: halfSpin, ease: "power2.in" },
 					startTime
 				);
 				masterTl.call(
@@ -194,7 +218,7 @@ const DiscWaveText = ({ text }: { text: string }) => {
 				);
 				masterTl.to(
 					disc,
-					{ scale: 1, duration: halfSpin, ease: "power2.out", },
+					{ scale: 1, duration: halfSpin, ease: "power2.out" },
 					startTime + halfSpin
 				);
 			}
@@ -221,6 +245,12 @@ const Hero = () => {
 
 	const [activeIndex, setActiveIndex] = useState<number>(0);
 	const currentIndexRef = useRef<number>(0);
+
+	// Controls which SVG is currently mounted
+	const [displayedSvgIndex, setDisplayedSvgIndex] = useState<number>(0);
+
+	const illustrationRef = useRef<HTMLDivElement>(null);
+	const illustrationTimelineRef = useRef<gsap.core.Timeline | null>(null);
 
 	useEffect(() => {
 		const section = sectionRef.current;
@@ -268,25 +298,70 @@ const Hero = () => {
 		};
 	}, []);
 
+	useEffect(() => {
+		const illustration = illustrationRef.current;
+
+		if (!illustration) return;
+		if (activeIndex === displayedSvgIndex) return;
+
+		illustrationTimelineRef.current?.kill();
+
+		const timeline = gsap.timeline();
+
+		illustrationTimelineRef.current = timeline;
+
+		timeline.to(illustration, {
+			autoAlpha: 0,
+			scale: 0.88,
+			rotation: -10,
+			filter: "blur(8px)",
+			duration: 0.4,
+			ease: "power2.inOut",
+
+			onComplete: () => {
+				setDisplayedSvgIndex(activeIndex);
+
+				requestAnimationFrame(() => {
+					if (!illustrationRef.current) return;
+					gsap.fromTo(
+						illustrationRef.current,
+						{ autoAlpha: 0, scale: 0.88, rotation: 10, filter: "blur(8px)", },
+						{ autoAlpha: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.65, ease: "power3.out", clearProps: "filter", }
+					);
+				});
+			},
+		});
+
+		return () => {
+			timeline.kill();
+		};
+	}, [activeIndex, displayedSvgIndex]);
+
 	const activeStage = HERO_STAGES[activeIndex] ?? HERO_STAGES[0];
 
 	return (
-		<section ref={sectionRef} id="first-section" className="home-hero overflow-x-clip" >
+		<section ref={sectionRef} id="first-section" className="home-hero overflow-x-clip">
 			<div ref={pinInnerRef} className="hm-hero-sticky-inner">
 				<div className="hm-hero-wrapper">
 					<div className="hm-hero-btm-wrapper bg-[#040E36] pt-[100px] pb-[100px] relative">
 						<div className="container">
 							<div className="hm-hero-btm-text flex justify-between items-end">
 								<div className="hm-hero-btm-text-left w-[460px] text-[#fff]">
-									<h1 className="font-semibold h2"> Building Brands People Choose First. </h1>
+									<h1 className="font-semibold h2">Building Brands People Choose First.</h1>
 
 									<p className="text-18 flex flex-col gap-[18px] py-[30px] text-[#C6C6C6]">
-										<span className="font-normal"> From original brand identities to custom-engineered digital products conceived from scratch, built to last. </span>
+										<span className="font-normal">
+											From original brand identities to custom-engineered digital products conceived from scratch, built to last.
+										</span>
 
-										<span className="font-semibold"> Creativity That Businesses Can Measure. </span>
+										<span className="font-semibold">Creativity That Businesses Can Measure.</span>
 									</p>
 
-									<Link href="/Contact" title="Start Your Project" className="cyber-cta-btn group relative inline-flex h-[40px] items-center text-white transition-colors duration-200" >
+									<Link
+										href="/Contact"
+										title="Start Your Project"
+										className="cyber-cta-btn group relative inline-flex h-[40px] items-center text-white transition-colors duration-200"
+									>
 										<span className="relative z-10 flex items-center pl-[20px] pr-[35px] text-14 tracking-[1px] website-link-text">
 											Start Your Project
 										</span>
@@ -299,20 +374,27 @@ const Hero = () => {
 								</div>
 
 								<div className="hm-3d-model-artboard w-[500px] h-[500px] flex items-center justify-center absolute left-[50%] translate-x-[-50%] top-[-130px] overflow-visible z-[999]">
-									<Image key={activeStage.imageSrc} className={`w-[100%] h-[100%] object-contain ${activeStage.imageClass}`} src={activeStage.imageSrc} alt={activeStage.alt} width={600} height={600} draggable={false} />
+									<div ref={illustrationRef} className="hero-illustration-transition flex h-full w-full items-center justify-center" >
+										<StageIllustration key={displayedSvgIndex} stageIndex={displayedSvgIndex} className={`h-full w-full object-contain ${HERO_STAGES[displayedSvgIndex]?.imageClass ?? "" }`} />
+									</div>
 								</div>
+
 
 								<div className="hm-hero-btm-text-right w-[459px]">
 									<p className="text-18 flex flex-col gap-[18px] text-[#C6C6C6]">
-										<span className="font-normal"> Most brands compete for attention. The memorable ones earn it. At RarePixels, we blend strategy, creativity, and technology to create digital experiences that people notice, trust, and return to. </span>
+										<span className="font-normal">
+											Most brands compete for attention. The memorable ones earn it. At RarePixels, we blend strategy, creativity, and technology to create digital experiences that people notice, trust, and return to.
+										</span>
 
-										<span className="font-normal"> Nothing off the shelf. Nothing assembled from parts that existed before you walked in. Everything built for you. </span>
+										<span className="font-normal">
+											Nothing off the shelf. Nothing assembled from parts that existed before you walked in. Everything built for you.
+										</span>
 									</p>
 
 									<div className="hm-hero-stats flex items-start justify-between mt-[30px]">
 										<div className="hm-stat-card">
 											<div className="hm-stat-num flex items-center gap-[12px]">
-												<span className="h5 font-semibold text-[#ed0180]"> 100+ </span>
+												<span className="h5 font-semibold text-[#ed0180]">100+</span>
 
 												<div className="w-[20px] h-[20px] object-contain">
 													<Image className="" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic1-graph.gif" alt="brand-transform" width={20} height={20} />
@@ -324,26 +406,26 @@ const Hero = () => {
 
 										<div className="hm-stat-card">
 											<div className="hm-stat-num flex items-center gap-[12px]">
-												<span className="h5 font-semibold text-[#ed0180]"> 6000+ </span>
+												<span className="h5 font-semibold text-[#ed0180]">6000+</span>
 
 												<div className="w-[20px] h-[20px] object-contain">
 													<Image className="" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic2-clock.gif" alt="brand-transform" width={20} height={20} />
 												</div>
 											</div>
 
-											<p className="text-[12px] text-[#C6C6C6]"> Hours of Strategic Design </p>
+											<p className="text-[12px] text-[#C6C6C6]">Hours of Strategic Design</p>
 										</div>
 
 										<div className="hm-stat-card">
 											<div className="hm-stat-num flex items-center gap-[12px]">
-												<span className="h5 font-semibold text-[#ed0180]"> 50+ </span>
+												<span className="h5 font-semibold text-[#ed0180]">50+</span>
 
 												<div className="w-[20px] h-[20px] object-contain">
 													<Image className="" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic3-engineer.gif" alt="brand-transform" width={20} height={20} />
 												</div>
 											</div>
 
-											<p className="text-[12px] text-[#C6C6C6]"> Digital Products Engineered </p>
+											<p className="text-[12px] text-[#C6C6C6]">Digital Products Engineered</p>
 										</div>
 									</div>
 								</div>
@@ -352,7 +434,9 @@ const Hero = () => {
 					</div>
 
 					<div className="hm-hero-text-wrapper relative overflow-hidden bg-white text-center pt-[152px] pb-[115px]">
-						<h2 className="h1 font-anton"><DiscWaveText text={activeStage.title} /></h2>
+						<h2 className="h1 font-anton">
+							<DiscWaveText text={activeStage.title} />
+						</h2>
 
 						<div className="mt-[32px] hm-hero-subtitle-text">
 							<p className="text-18 font-normal">{activeStage.subtitle}</p>
