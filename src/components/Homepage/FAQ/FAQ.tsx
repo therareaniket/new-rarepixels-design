@@ -226,7 +226,7 @@ const FAQ = () => {
                                 {/* <Link href="#" title="Ask your queries" className="text-20 px-[20px] py-[10px] bg-[#ED0180] text-white rounded-[30px] flex items-center gap-[6] website-link">Ask Your Queries <span><Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/faq/settings_voice.svg" alt="faq-mic" width={10} height={10}></Image></span></Link> */}
 
                                 <Link href="/Contact" title="Ask your queries" className="cyber-cta-btn cyber-white-bg group relative inline-flex h-[40px] items-center text-white transition-colors duration-200" >
-                                    <span className="relative z-10 flex items-center pl-[20px] pr-[35px] text-14 tracking-[1px] website-link-text white-bg">
+                                    <span className="relative z-10 flex gap-[5px] items-center pl-[20px] pr-[35px] text-14 tracking-[1px] website-link-text white-bg">
                                         Ask your queries
 
                                         <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

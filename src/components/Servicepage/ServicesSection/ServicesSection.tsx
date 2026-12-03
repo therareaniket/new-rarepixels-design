@@ -42,6 +42,7 @@ const ServicesSection = () => {
 			}
 
 			const transitions = contentPanels.length - 1;
+			const holdDuration = 0.2; // adjust to control how long the final state lingers during scroll
 			const sectionColors = ["#D5D8E2", "#FBF9E9", "#FCD4E9", "#F5F8F5", "#D5D8E2"];
 
 			const getPanelDistance = () => {
@@ -105,11 +106,9 @@ const ServicesSection = () => {
 				activeVisualIndex = nextIndex;
 			};
 
-
 			const media = gsap.matchMedia();
 
 			media.add(desktopQuery, () => {
-
 				gsap.set(section, { backgroundColor: sectionColors[0] });
 				gsap.set(contentTrack, { y: 0 });
 				gsap.set(contentPanels, { clearProps: "position,top,left,inset", scale: 0.7, autoAlpha: 1, transformOrigin: "50% 50%", });
@@ -165,6 +164,9 @@ const ServicesSection = () => {
 						{ opacity: 0.3, scale: 0.75, paddingLeft: '25px', "--current-number-offset": () => `${getNumberOffset("--inactive-number-offset")}px`, },
 						{ opacity: 1, scale: 1, paddingLeft: '0', "--current-number-offset": () => `${getNumberOffset("--active-number-offset")}px`, duration: 0.5, ease: "power2.inOut", immediateRender: false, }, transitionStart);
 				}
+
+				// 1. Add here at the end of the desktop loop:
+				timeline.to({}, { duration: holdDuration }, transitions);
 			});
 
 			media.add(tabletMobileQuery, () => {
@@ -233,6 +235,9 @@ const ServicesSection = () => {
 					mobileTimeline.to(previousNumber, { opacity: 0.5, scale: 0.75, duration: 0.5, ease: "power2.inOut", }, transitionStart);
 					mobileTimeline.fromTo(nextNumber, { opacity: 0.5, scale: 0.75, }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.inOut", immediateRender: false, }, transitionStart);
 				}
+
+				// 2. Also add here at the end of the mobile/tablet loop:
+				mobileTimeline.to({}, { duration: holdDuration }, transitions);
 
 				return () => {
 					mobileTimeline.scrollTrigger?.kill();

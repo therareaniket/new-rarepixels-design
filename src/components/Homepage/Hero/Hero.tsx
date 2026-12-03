@@ -361,7 +361,30 @@ const Hero = () => {
 								<div className="hm-hero-btm-text-left w-[460px] text-[#fff]">
 									<h1 className="font-semibold h2">Building Brands People Choose First.</h1>
 
-									<div className="hm-hero-stats hm-hero-stats-mobile hidden flex items-start justify-between mt-[30px]">
+									<p className="text-18 flex flex-col gap-[18px] py-[30px] text-[#C6C6C6]">
+										<span className="font-normal">
+											From original brand identities to custom-engineered digital products conceived from scratch, built to last.
+										</span>
+
+										<span className="font-semibold">Creativity That Businesses Can Measure.</span>
+									</p>
+
+									<Link
+										href="/Contact"
+										title="Start Your Project"
+										className="cyber-cta-btn group relative inline-flex h-[40px] items-center text-white transition-colors duration-200"
+									>
+										<span className="relative z-10 flex items-center pl-[20px] pr-[35px] text-14 tracking-[1px] website-link-text">
+											Start Your Project
+										</span>
+
+										<span className="cyber-pink-pixels" aria-hidden="true">
+											<span className="cyber-pink-box cyber-pink-lg" />
+											<span className="cyber-pink-box cyber-pink-sm" />
+										</span>
+									</Link>
+
+																		<div className="hm-hero-stats hm-hero-stats-mobile hidden flex items-start justify-between mt-[30px]">
 										<div className="hm-stat-card">
 											<div className="hm-stat-num flex items-center gap-[12px]">
 												<span className="h5 font-semibold text-[#ed0180]">100+</span>
@@ -398,29 +421,6 @@ const Hero = () => {
 											<p className="text-[12px] text-[#C6C6C6]">Digital Products Engineered</p>
 										</div>
 									</div>
-
-									<p className="text-18 flex flex-col gap-[18px] py-[30px] text-[#C6C6C6]">
-										<span className="font-normal">
-											From original brand identities to custom-engineered digital products conceived from scratch, built to last.
-										</span>
-
-										<span className="font-semibold">Creativity That Businesses Can Measure.</span>
-									</p>
-
-									<Link
-										href="/Contact"
-										title="Start Your Project"
-										className="cyber-cta-btn group relative inline-flex h-[40px] items-center text-white transition-colors duration-200"
-									>
-										<span className="relative z-10 flex items-center pl-[20px] pr-[35px] text-14 tracking-[1px] website-link-text">
-											Start Your Project
-										</span>
-
-										<span className="cyber-pink-pixels" aria-hidden="true">
-											<span className="cyber-pink-box cyber-pink-lg" />
-											<span className="cyber-pink-box cyber-pink-sm" />
-										</span>
-									</Link>
 								</div>
 
 								<div className="hm-3d-model-artboard w-[500px] h-[500px] flex items-center justify-center absolute left-[50%] translate-x-[-50%] top-[-130px] overflow-visible z-[999]">

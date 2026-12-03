@@ -366,6 +366,8 @@
     .services-active-dot-inner { width: 8px; height: 8px; }
     .services-active-dot { width: 14px; height: 14px; }
 
+    /* .services-circle-section { height: calc(100svh * 4); } */
+
 }
 
 @media (max-width: 400px) and (max-height: 700px) { 

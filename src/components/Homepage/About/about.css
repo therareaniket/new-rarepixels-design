@@ -81,9 +81,14 @@
 
 @media (max-width: 839px) { 
     .hm-abt-card { height: 250px; }
+
+    .hm-abt-card-text { width: 230px; }
+    .hm-abt-card h3 { width: 85%; }
 }
 
-@media (max-width: 767px) { }
+@media (max-width: 767px) { 
+    .hm-abt-card-text { width: 210px; }
+}
 
 @media (max-width: 639px) { 
     .hm-abt-pointers { flex-direction: column; width: 100%; }
