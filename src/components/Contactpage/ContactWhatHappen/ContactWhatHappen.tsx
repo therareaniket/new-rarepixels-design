@@ -263,10 +263,10 @@ const ContactWhatHappen = () => {
     return (
         <section ref={sectionRef} className='section bg-[#01030D]'>
             <div className="container">
-                <div className="cnct-what-happen-title w-[478px]">
+                <div className="cnct-what-happen-title ">
                     <h2 className='font-semibold text-[white]'>You Hit Send. We Get To Work.</h2>
 
-                    <p className='text-18 font-normal website-subtitle-mt text-[white]'>No waiting in the void. No automated replies. Just real people, real conversations, and a clear path from your first idea to the first pixel.</p>
+                    <p className='text-18 font-normal website-subtitle-mt text-[white] w-[665px]'>No waiting in the void. No automated replies. Just real people, real conversations, and a clear path from your first idea to the first pixel.</p>
                 </div>
 
                 <div className="cnct-what-happen-card-wrapper mt-[60px] flex items-start justify-between">

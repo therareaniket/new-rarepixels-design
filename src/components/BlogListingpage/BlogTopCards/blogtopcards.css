@@ -104,6 +104,8 @@
     .blog-top-card-image { height: 300px; }
     .blog-top-swiper { width: 490px !important; }
     /* .blog-listing-hero { height: max-content; } */
+
+    .blog-top-card-content h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 }
 
 @media (max-width: 839px) { }
@@ -135,6 +137,7 @@
     .blog-top-card-image { height: 220px; }
     .blog-top-swiper { width: 92% !important; }
     .blog-top-swiper.swiper-slide-prev .blog-top-card-image { padding-right: 50px; opacity: 0.5; }
+
 
 }
 

@@ -5,41 +5,10 @@
 } */
 
 .bloglisting-title-wrapper { margin: 0 auto; text-align: center; }
-
 .data-active\:text-foreground[data-active] { background-color: #ed0180; color: #fff; border: 1px solid #ed0180; }
 .bloglisting-layout { position: relative; display: flex; flex-direction: column; gap: 70px; }
-.bloglisting-tab-wrapper {
-    position: relative;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap: 12px;
-    width: max-content;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 70px;
-    overflow: hidden;
-    background: #f2f2f299;
-    backdrop-filter: blur(20px);
-    padding: 10px;
-    border-radius: 100px;
-    transition: none;
-    will-change: transform;
-    z-index: 20;
-}
-
-.bloglisting-tab-wrapper.is-bottom { position: fixed; left: 0; right: 0; bottom: 50px; width: max-content; margin-left: auto; margin-right: auto; margin-top: 0; }
-.bloglisting-tab-wrapper.is-section-end { position: absolute; left: 0; right: 0; bottom: 50px; width: max-content; margin-left: auto; margin-right: auto; margin-top: 0; }
-
+.bloglisting-cate-section { position: relative; }
 .blog-list-tabs { height: 111px; }
-.bloglisting-content-wrapper { width: 100%;  }
-.blog-listing-tab {  height: max-content; }
-.blog-listing-card-wrapper { flex-wrap: wrap; }
-.blog-listing-card { width: calc(50% - 20px); }
-.blog-listing-card h3 { transition: all 0.6s ease; }
-.blog-listing-card:hover h3 { color: #ed0180; }
-.blog-listing-cate-section { position: relative; }
-
 
 .bloglisting-tab-sticky-wrap {
     position: sticky;
@@ -49,8 +18,8 @@
     margin-top: 70px;
     margin-left: auto;
     margin-right: auto;
-    /* z-index: 100; */
-    will-change: top;
+    z-index: 20;
+    will-change: transform;
 }
 
 .bloglisting-tab-wrapper {
@@ -61,27 +30,27 @@
     gap: 12px;
     width: max-content;
     max-width: 100%;
-    margin: 0;
+    margin: 0 auto;
     padding: 10px;
     overflow-x: auto;
     overflow-y: hidden;
     background: rgba(242, 242, 242, 0.6);
     backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border-radius: 100px;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
 }
-.bloglisting-tab-wrapper::-webkit-scrollbar { display: none; }
-.bloglisting-content-wrapper { width: 100%; }
-.blog-listing-tab { flex-shrink: 0; height: max-content; }
-.blog-listing-card-wrapper { flex-wrap: wrap; }
-.blog-listing-card { width: calc(50% - 20px); }
-.blog-listing-cate-section { position: relative; }
 
-.bloglisting-content-wrapper {
-    width: 100%;
-    padding-bottom: var(--tab-bottom-space, 10px);
-}
+.bloglisting-tab-wrapper::-webkit-scrollbar { display: none; }
+.bloglisting-tab-wrapper.is-bottom { position: fixed; left: 0; right: 0; bottom: 50px; width: max-content; margin: 0 auto; }
+.bloglisting-tab-wrapper.is-section-end { position: absolute; left: 0; right: 0; bottom: 50px; width: max-content; margin: 0 auto; }
+.blog-listing-tab { flex-shrink: 0; height: max-content; }
+.bloglisting-content-wrapper { width: 100%; padding-bottom: var(--tab-bottom-space, 10px); }
+.blog-listing-card-wrapper { display: flex; flex-wrap: wrap; }
+.blog-listing-card { width: calc(50% - 20px); }
+.blog-listing-card h3 { transition: color 0.6s ease; }
+.blog-listing-card:hover h3 { color: #ed0180; }
+
 
 /* responsive */
 @media (max-width: 1799px) { 

@@ -311,6 +311,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
     .container { max-width: calc(608px + 36px); }   .section   { padding: 60px 0px; }
     .container-sm { width: 100%; }
 	.blog-container-sm { max-width: 100%; }
+
+    .website-subtitle-mt { margin-top: 15px !important; }
 }
 
 @media (max-width: 639px) {

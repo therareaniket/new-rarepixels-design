@@ -43,7 +43,7 @@ const ServiceHero = () => {
                                     <div className='se-stats-title flex items-center gap-[20px]'>
                                         <h2 className='text-[#ED0180]'>100+</h2>
                                         <div className='w-[32px] h-[32px]'>
-                                            <Image className='services-gif' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-listing/hero/stats-bar.svg" alt='services-bar' width={32} height={32}></Image>
+                                            <Image className='services-gif' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic1-graph.gif" alt='services-bar' width={32} height={32}></Image>
                                         </div>
                                     </div>
 
@@ -54,7 +54,7 @@ const ServiceHero = () => {
                                     <div className='se-stats-title flex items-center gap-[20px]'>
                                         <h2 className='text-[#ED0180]'>50+</h2>
                                         <div className='w-[32px] h-[32px]'>
-                                            <Image className='services-gif' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-listing/hero/stats-clock.svg" alt='services-bar' width={32} height={32}></Image>
+                                            <Image className='services-gif' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic2-clock.gif" alt='services-bar' width={32} height={32}></Image>
                                         </div>
                                     </div>
 
