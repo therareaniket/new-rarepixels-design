@@ -303,7 +303,7 @@ const ContactWhatHappen = () => {
                                 <span className="cnct-happens-card-number text-[#424242] font-semibold"> {card.number} </span>
 
                                 <div className="cnct-happens-text w-[410px] ">
-                                    <h3 className='text-[white]'>{card.title}</h3>
+                                    <h3 className='text-[white] h4'>{card.title}</h3>
 
                                     <p className='font-normal text-18 text-[white] mt-[20px]'>{card.description}</p>
                                 </div>
