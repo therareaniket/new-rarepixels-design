@@ -136,38 +136,30 @@
 }
 
 @media (max-width: 575px) {
-    .bloglisting-tab-sticky-wrap {
-        width: calc(100% + 20px);
-        max-width: none;
-        margin-left: 0;
-        margin-right: -20px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior-x: contain;
-        touch-action: pan-x pan-y;
-        /* border-radius: 100px 0 0 100px; */
-    }
-    .bloglisting-tab-sticky-wrap::-webkit-scrollbar { display: none; }
+    .blog-listing-cate-section { overflow-x: clip; }
+
+    .bloglisting-tab-sticky-wrap { width: calc(100% + 20px); max-width: none; margin-top: 40px; margin-left: 0; margin-right: -20px; overflow: visible; }
 
     .bloglisting-tab-wrapper {
         display: flex;
         justify-content: flex-start;
         flex-wrap: nowrap;
-        width: max-content;
-        min-width: 100%;
+        width: 100%;
         max-width: none;
         margin: 0;
-        padding: 10px;
-        overflow: visible;
+        padding: 10px 28px 10px 10px; /* extra right padding so the last tab clears the rounded right edge */
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
         border-radius: 100px;
-        margin-top: 40px;
     }
+
     .blog-listing-tab { flex: 0 0 auto; white-space: nowrap; }
     .blog-listing-card-wrapper { flex-direction: column; gap: 20px; }
     .blog-listing-card { width: 100%; }
 }
+
 
 @media (max-width: 479px) { 
     .blog-listing-image { height: 225px; }

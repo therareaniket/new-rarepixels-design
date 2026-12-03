@@ -361,6 +361,44 @@ const Hero = () => {
 								<div className="hm-hero-btm-text-left w-[460px] text-[#fff]">
 									<h1 className="font-semibold h2">Building Brands People Choose First.</h1>
 
+									<div className="hm-hero-stats hm-hero-stats-mobile hidden flex items-start justify-between mt-[30px]">
+										<div className="hm-stat-card">
+											<div className="hm-stat-num flex items-center gap-[12px]">
+												<span className="h5 font-semibold text-[#ed0180]">100+</span>
+
+												<div className="w-[20px] h-[20px] object-contain">
+													<Image className="" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic1-graph.gif" alt="brand-transform" width={20} height={20} />
+												</div>
+											</div>
+
+											<p className="text-[12px] text-[#C6C6C6]">Brands Transformed</p>
+										</div>
+
+										<div className="hm-stat-card">
+											<div className="hm-stat-num flex items-center gap-[12px]">
+												<span className="h5 font-semibold text-[#ed0180]">6000+</span>
+
+												<div className="w-[20px] h-[20px] object-contain">
+													<Image className="" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic2-clock.gif" alt="brand-transform" width={20} height={20} />
+												</div>
+											</div>
+
+											<p className="text-[12px] text-[#C6C6C6]">Hours of Strategic Design</p>
+										</div>
+
+										<div className="hm-stat-card">
+											<div className="hm-stat-num flex items-center gap-[12px]">
+												<span className="h5 font-semibold text-[#ed0180]">50+</span>
+
+												<div className="w-[20px] h-[20px] object-contain">
+													<Image className="" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic3-engineer.gif" alt="brand-transform" width={20} height={20} />
+												</div>
+											</div>
+
+											<p className="text-[12px] text-[#C6C6C6]">Digital Products Engineered</p>
+										</div>
+									</div>
+
 									<p className="text-18 flex flex-col gap-[18px] py-[30px] text-[#C6C6C6]">
 										<span className="font-normal">
 											From original brand identities to custom-engineered digital products conceived from scratch, built to last.
@@ -403,7 +441,7 @@ const Hero = () => {
 										</span>
 									</p>
 
-									<div className="hm-hero-stats flex items-start justify-between mt-[30px]">
+									<div className="hm-hero-stats hm-hero-stats-desktop flex items-start justify-between mt-[30px]">
 										<div className="hm-stat-card">
 											<div className="hm-stat-num flex items-center gap-[12px]">
 												<span className="h5 font-semibold text-[#ed0180]">100+</span>
