@@ -53,23 +53,42 @@
 @media (max-width: 1024px) { 
     .project-list { width: 480px; height: 600px; }
     .active-project-title-controller { width: 480px; }
+
+    /* new css */
+    .projects-lists-wrapper { width: 100%; overflow: hidden; }
+    .projects-list { width: 100%; }
+    .active-project-title-controller { width: 100%; }
+    .project-list { width: 100% ; height: 509px; }
 }
 
 /* Very-Small size laptop */
 @media (max-width: 1024px) and (max-height: 770px) { .project-list { width: 655px; height: 360px; } .active-project-title-controller { width: 655px; } }
 
-@media (max-width: 991px) { .project-list { width: 440px; height: 550px; } .active-project-title-controller { width: 100%; } .active-project-name { width: 400px; height: 96px; } .projects-controller button { padding: 4px 12px; } }
+@media (max-width: 991px) { 
+    /* .project-list { width: 440px; height: 550px; }  */
+    .active-project-title-controller { width: 100%; } 
+    .active-project-name { width: 400px; height: 96px; } 
+    .projects-controller button { padding: 4px 12px; } 
 
-@media (max-width: 839px) {}
+    /* new css */
+    .projects-lists-wrapper { width: 100%; overflow: hidden; }
+    .projects-list { width: 100%; }
+    .active-project-title-controller { width: 100%; }
+    .project-list { width: 100% ; height: 509px; }
+}
+
+@media (max-width: 839px) {
+    .project-list { height: 350px; }
+}
 
 @media (max-width: 767px) {
     .projects-list { gap: 30px; }
-    .project-list { width: 380px; height: 475px; }
+    .project-list { height: 330px; }
 }
 
 @media (max-width: 639px) {
     .active-project-name { width: 100%; }
-    .project-list { width: 340px; height: 425px; }
+    .project-list { height: 295px; }
 }
 
 @media (max-width: 575px) {
@@ -80,24 +99,33 @@
     .active-project-chip-wrapper { display: none; }
     .projects-controller button { border-radius: 16px; }
 
+    .project-list { height: 242px; }
 }
 
-@media (max-width: 479px) {}
+@media (max-width: 479px) {
+    .project-list { height: 220px; }
+}
 
 @media (max-width: 439px) {
-    .project-list { width: 320px; height: 400px; }
+    /* .project-list { width: 320px; height: 400px; } */
     .active-project-title-controller { width: 320px; }
     .active-project-name { height: 80px; margin-bottom: 0px; }
+    
+    .project-list { height: 220px; }
 }
 
 @media (max-width: 400px) {
-    .project-list { width: 280px; height: 350px; border-radius: 20px; }
+    /* .project-list { width: 280px; height: 350px; border-radius: 20px; } */
     .projects-list { gap: 20px; }
     .active-project-name { height: 70px; display: flex; gap: 6px; }
     .active-project-title-controller .h5 { font-size: 18px; line-height: 26px; }
     .active-project-title-controller { margin-top: 20px; }
+
+    .project-list { height: 200px; border-radius: 20px; }
 }
 
-@media (max-width: 374px) {}
+@media (max-width: 374px) {
+    .project-list { height: 200px; }
+}
 
 @media (max-width: 359px) {}

@@ -61,7 +61,7 @@ const Header = () => {
                         <Image src={`${CDN_URL}/images/global/header/rare-pixels-logo.svg`} alt="header-logo" width={174} height={28} priority />
                     </Link>
 
-                    <button onClick={toggleMegaMenu} className="cursor-pointer bento-menu overflow-visible" type="button">
+                    <button onClick={toggleMegaMenu} className="cursor-pointer bento-menu overflow-visible" type="button" aria-label="Open navigation menu">
                         {/* <Image src={`${CDN_URL}/images/global/header/header-bento-menu.svg`} alt="header-logo" width={24} height={24} priority /> */}
                         <svg className="overflow-visible" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M10 0H1.25C0.559644 0 0 0.559644 0 1.25V10H10V0Z" fill="black" />

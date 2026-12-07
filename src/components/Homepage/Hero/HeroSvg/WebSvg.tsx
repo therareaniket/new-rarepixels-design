@@ -14,8 +14,8 @@ export default function WebSvg({
 
     useSvgDrawAnimation(svgRef, {
         selector: ".web-arc",
-        drawDuration: 5,
-        drawStagger: 10,
+        drawDuration: 15,
+        drawStagger: 20,
         fillDuration: 0.1,
         fillStagger: 0.1,
         removeStroke: true,

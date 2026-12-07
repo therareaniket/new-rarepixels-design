@@ -57,6 +57,8 @@
     .contact-title-left h1 { font-size: 58px; line-height: 66px; width: 100%; }
     .contact-hero-bg-lines { top: 60%;  left: 60%; transform: translateX(-50%) rotate3d(0, 0, 1, -17deg); scale: 1.4;}
     .contact-title-wrapper { align-items: flex-start; }
+
+    .contact-hero-image { margin: 0 auto; }
 }
 
 @media (max-width: 839px) { 
@@ -85,7 +87,7 @@
 
 @media (max-width: 439px) { 
     .contact-title-left h1 { font-size: 28px; line-height: 38px; }
-    .contact-title-wrapper { padding-top: 40px; }
+    .contact-title-wrapper { padding-top: 40px; padding-bottom: 0; }
 
 }
 

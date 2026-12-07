@@ -10,6 +10,7 @@ interface SvgDrawAnimationOptions {
   drawStagger?: number;
   fillDuration?: number;
   fillStagger?: number;
+  fillStart?: gsap.Position;
   removeStroke?: boolean;
   delay?: number;
 }
@@ -22,7 +23,8 @@ export function useSvgDrawAnimation(
     drawStagger = 0.05,
     fillDuration = 0.8,
     fillStagger = 0.02,
-    // removeStroke = true,
+    fillStart = "-=0.6",
+    removeStroke = false,
     delay = 0,
   }: SvgDrawAnimationOptions = {}
 ) {
@@ -40,9 +42,7 @@ export function useSvgDrawAnimation(
 
       if (!elements.length) return;
 
-      /*
-       * Store each path's original fill values before hiding the fill.
-       */
+      // Store each path's original styles before hiding the fill.
       const originalStyles = elements.map((element) => {
         const computedStyle = window.getComputedStyle(element);
         const length = element.getTotalLength();
@@ -58,20 +58,11 @@ export function useSvgDrawAnimation(
       });
 
       originalStyles.forEach(
-        ({
-          element,
-          length,
-          fill,
-          stroke,
-          strokeOpacity,
-        }) => {
+        ({ element, length, fill, stroke, strokeOpacity }) => {
           gsap.set(element, {
             fill,
             fillOpacity: 0,
-            stroke:
-              stroke === "none" || !stroke
-                ? fill
-                : stroke,
+            stroke: stroke === "none" || !stroke ? fill : stroke,
             strokeOpacity,
             strokeDasharray: `${length} ${length}`,
             strokeDashoffset: length,
@@ -97,25 +88,29 @@ export function useSvgDrawAnimation(
         ease: "power2.inOut",
       });
 
-      timeline.to(elements, {
-        fillOpacity: (index) => {
-          return originalStyles[index]?.fillOpacity ?? 1;
+      timeline.to(
+        elements,
+        {
+          fillOpacity: (index) => {
+            return originalStyles[index]?.fillOpacity ?? 1;
+          },
+          duration: fillDuration,
+          stagger: {
+            each: fillStagger,
+            from: "start",
+          },
+          ease: "power2.out",
         },
-        duration: fillDuration,
-        stagger: {
-          each: fillStagger,
-          from: "start",
-        },
-        ease: "power2.out",
-      });
+        fillStart
+      );
 
-    //   if (removeStroke) {
-    //     timeline.to(elements, {
-    //       strokeOpacity: 0,
-    //       duration: 0.45,
-    //       ease: "power1.out",
-    //     });
-    //   }
+      if (removeStroke) {
+        timeline.to(elements, {
+          strokeOpacity: 0,
+          duration: 0.45,
+          ease: "power1.out",
+        });
+      }
 
       return () => {
         timeline.kill();
@@ -133,7 +128,8 @@ export function useSvgDrawAnimation(
         drawStagger,
         fillDuration,
         fillStagger,
-        // removeStroke,
+        fillStart,
+        removeStroke,
         delay,
       ],
     }

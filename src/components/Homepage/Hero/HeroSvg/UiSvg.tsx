@@ -16,10 +16,9 @@ export default function UiSvg({
         selector: "path",
         drawDuration: 3,
         drawStagger: 0,
-        fillDuration: 0,
+        fillDuration: 2,
         fillStagger: 0.1,
-        // removeStroke: true,
-        // delay: 0.1,
+        // fillStart: "-=0.8", 
     });
 
     return (
