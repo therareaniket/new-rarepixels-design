@@ -48,7 +48,7 @@ const HERO_STAGES = [
 		// title: "UI/UX DESIGN",
 		subtitle: "Frictionless experiences designed specifically for your users, not adapted from a template.",
 		imageClass: "hero-ui-svg",
-		statsnumber: "3,800+",
+		statsnumber: "3800+",
 		statsdesc: "Hours of UI/UX Design",
 	},
 	{
@@ -57,7 +57,7 @@ const HERO_STAGES = [
 		// title: "WEB & APP DEVELOPMENT",
 		subtitle: "Bespoke platforms, SaaS products, and e-commerce builds engineered from the ground up for your exact business requirements.",
 		imageClass: "web-ui-svg",
-		statsnumber: "5,700+",
+		statsnumber: "5700+",
 		statsdesc: "Hours of Custom Development",
 	},
 	{
@@ -66,16 +66,16 @@ const HERO_STAGES = [
 		// title: "BRAND IDENTITY DESIGN",
 		subtitle: "Original marks, visual systems, and brand architectures conceived from scratch and owned entirely by you.",
 		imageClass: "brand-ui-svg",
-		statsnumber: "3,300+",
+		statsnumber: "3300+",
 		statsdesc: "Hours of Brand Identity Design ",
 	},
 	{
 		index: 3,
 		title: "Social Media Management",
 		// title: "SOCIAL MEDIA MANAGEMENT",
-		subtitle: "Custom content strategies built around your brand voice, your audience behaviour, and your business goals.",
+		subtitle: "Custom design and content strategies built around your brand voice, your audience behaviour, and your business goals.",
 		imageClass: "social-ui-svg",
-		statsnumber: "2,400+",
+		statsnumber: "2400+",
 		statsdesc: "Hours of Social Media Design",
 	},
 ] as const;
@@ -464,7 +464,7 @@ const Hero = () => {
 											Nothing off the shelf. Nothing assembled from parts that existed before you walked in. Everything built for you.
 										</span>
 
-										<span className="font-normal">
+										<span className="font-normal bg-[#ED0180]">
 											Nothing off the shelf. Nothing assembled from parts that existed before you walked in. Everything built for you.
 										</span>
 									</p>
