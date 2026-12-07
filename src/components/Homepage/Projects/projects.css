@@ -121,11 +121,11 @@
     .active-project-title-controller .h5 { font-size: 18px; line-height: 26px; }
     .active-project-title-controller { margin-top: 20px; }
 
-    .project-list { height: 200px; border-radius: 20px; }
+    .project-list { height: 250px; border-radius: 20px; }
 }
 
 @media (max-width: 374px) {
-    .project-list { height: 200px; }
+    /* .project-list { height: 200px; } */
 }
 
 @media (max-width: 359px) {}

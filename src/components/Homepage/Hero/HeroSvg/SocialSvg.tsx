@@ -14,7 +14,7 @@ export default function SocialSvg({
 
     useSvgDrawAnimation(svgRef, {
         selector: ".social-arc",
-        drawDuration: 0.7,
+        drawDuration: 4,
         drawStagger: 0.025,
     });
 

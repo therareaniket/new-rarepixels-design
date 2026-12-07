@@ -218,7 +218,9 @@
     /* .cnct-what-happen-title h2 { font-size: 24px; line-height: 32px; } */
 }
 
-@media (max-width: 400px) { }
+@media (max-width: 400px) { 
+    .cnct-happens-text .h4 { font-size: 20px; line-height: 28px; }
+}
 
 @media (max-width: 374px) { }
 
