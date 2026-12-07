@@ -18,7 +18,7 @@ const AboutTeams = () => {
                 <div className="teams-container relative">
                     <div className="abt-teams-wrapper w-[1200px] m-auto flex justify-between items-end">
                         <div className="abt-teams-left">
-                            <h2 className='text-80 w-[287px] mb-[40px]'>People Behind The Pixels</h2>
+                            <h2 className='h1 w-[287px] mb-[40px]'>People Behind The Pixels</h2>
                             {/* <Link href="#" title="Life At RarePixels" className="text-20 px-[20px] py-[10px] bg-[#ED0180] text-white rounded-[30px] website-link">Life at RPD<span className="mm-cta inline-block ml-[12px] icon-hero-cta-arrow text-[16px]"></span></Link> */}
 
                             <Link href="#" title="Life at RPD" className="cyber-cta-btn cyber-white-bg group relative inline-flex h-[40px] items-center text-white transition-colors duration-200" >

@@ -22,7 +22,7 @@ export default function Footer() {
                         <div className="footer-quote-right">
                             <span className="text-md h6">Unveiling Brilliance</span>
 
-                            <h2 className="text-sb footer-quote-title">Elevate Your Brand!</h2>
+                            <h2 className="text-sb footer-quote-title h1">Elevate Your Brand!</h2>
 
                             <p className="text-18 mt-[10px] text-[#C6C6C6]">Whether you&apos;re launching a new brand, designing a digital product, or scaling an existing business, we&apos;d love to hear your vision. Tell us about your project, and we&apos;ll help transform ideas into impactful digital experiences.</p>
 

@@ -1,13 +1,15 @@
 /*  custom */
 
+.abt-quote-image { width: 280px; }
+
 .abt-mis-vis-copyright-img img, .abt-mis-video { width: 100%; height: 100%; object-fit: contain; }
 
 /* responsive */
 
 @media (max-width: 1799px) { 
     .abt-mis-title p { margin-top: 30px; }
-    .abt-quote-image { width: 270px; }
-    .abt-mis-title { padding-top: 65px; width: 900px; }
+    .abt-quote-image { width: 240px; }
+    .abt-mis-title { padding-top: 40px; width: 900px; }
     .abt-mis-vis-copyright-img { width: 230px; height: auto; margin-right: 45px; }
     .abt-mis-vis-content-wrapper { width: 1255px; } 
     .abt-mis-gif { width: 500px; height: 545px; }
@@ -39,7 +41,7 @@
     .abt-mis-gif { width: 400px; height: 445px; }
     .abt-mis-vis-content-wrapper { width: 1045px; }
     .mis-vis-text { width: 610px; }
-    .abt-quote-image { width: 200px; }
+    .abt-quote-image { width: 180px; }
     .mis-vis-text { width: 460px; }
     
 }
@@ -83,24 +85,25 @@
 }
 
 @media (max-width: 639px) { 
-    .abt-quote-image { width: 200px; }
+    .abt-quote-image { width: 160px; }
 }
 
 @media (max-width: 575px) { 
     .abt-mis-title .text-80 { font-size: 40px; line-height: 44px; }
     .abt-mis-title { width: 100%; padding-top: 20px; padding-left: 20px; }
-    .abt-quote-image { width: 160px; }
+    .abt-quote-image { width: 140px; }
     .abt-mis-title p { font-size: 20px; line-height: 26px; }
 }
 
 @media (max-width: 479px) { 
     .abt-mis-title .text-80 { font-size: 38px; line-height: 44px; }
     .abt-mis-gif { width: 330px; height: 370px; }
+    .abt-quote-image { width: 160px; }
 }
 
 @media (max-width: 439px) { 
     .abt-mis-title { padding: 0; padding-top: 30px; }
-    .abt-quote-image { width: 175px; }
+    .abt-quote-image { width: 140px; }
     .abt-mis-title p { font-size: 18px; line-height: 24px; }
 }
 
@@ -108,7 +111,7 @@
     .abt-mis-title .text-80 { font-size: 32px; line-height: 40px; }
     .abt-mis-title { padding-top: 20px; }
     .abt-mis-title p { font-size: 16px; line-height: 20px; }
-    .abt-quote-image { width: 125px; }
+    .abt-quote-image { width: 135px; }
     .abt-mis-gif { width: 100%; }
 }
 

@@ -44,27 +44,39 @@ const StageIllustration = ({
 const HERO_STAGES = [
 	{
 		index: 0,
-		title: "UI/UX DESIGN",
+		title: "UI/UX Design",
+		// title: "UI/UX DESIGN",
 		subtitle: "Frictionless experiences designed specifically for your users, not adapted from a template.",
 		imageClass: "hero-ui-svg",
+		statsnumber: "100+",
+		statsdesc: "Brands Transformed",
 	},
 	{
 		index: 1,
-		title: "WEB & APP DEVELOPMENT",
+		title: "Web & App Development",
+		// title: "WEB & APP DEVELOPMENT",
 		subtitle: "Bespoke platforms, SaaS products, and e-commerce builds engineered from the ground up for your exact business requirements.",
 		imageClass: "web-ui-svg",
+		statsnumber: "6000+",
+		statsdesc: "Hours of Strategic Design",
 	},
 	{
 		index: 2,
-		title: "BRAND IDENTITY DESIGN",
+		title: "Brand Identity Design",
+		// title: "BRAND IDENTITY DESIGN",
 		subtitle: "Original marks, visual systems, and brand architectures conceived from scratch and owned entirely by you.",
 		imageClass: "brand-ui-svg",
+		statsnumber: "50+",
+		statsdesc: "Digital Products Engineered ",
 	},
 	{
 		index: 3,
-		title: "SOCIAL MEDIA MANAGEMENT",
+		title: "Social Media Management",
+		// title: "SOCIAL MEDIA MANAGEMENT",
 		subtitle: "Custom content strategies built around your brand voice, your audience behaviour, and your business goals.",
 		imageClass: "social-ui-svg",
+		statsnumber: "100+",
+		statsdesc: "Brands Transformed",
 	},
 ] as const;
 
@@ -254,6 +266,8 @@ const Hero = () => {
 
 	const subtitleRef = useRef<HTMLParagraphElement>(null);
 
+	const statsRef = useRef<HTMLDivElement>(null);
+
 	useEffect(() => {
 		const section = sectionRef.current;
 		const pinTarget = pinInnerRef.current;
@@ -305,6 +319,16 @@ const Hero = () => {
 
 		gsap.fromTo(
 			subtitleRef.current,
+			{ y: 100, opacity: 0, },
+			{ y: 0, opacity: 1, duration: 2, ease: "power3.out", }
+		);
+	}, [activeIndex]);
+
+	useEffect(() => {
+		if (!statsRef.current) return;
+
+		gsap.fromTo(
+			statsRef.current,
 			{ y: 100, opacity: 0, },
 			{ y: 0, opacity: 1, duration: 2, ease: "power3.out", }
 		);
@@ -384,7 +408,7 @@ const Hero = () => {
 										</span>
 									</Link>
 
-																		<div className="hm-hero-stats hm-hero-stats-mobile hidden flex items-start justify-between mt-[30px]">
+									{/* <div className="hm-hero-stats hm-hero-stats-mobile hidden flex items-start justify-between mt-[30px]">
 										<div className="hm-stat-card">
 											<div className="hm-stat-num flex items-center gap-[12px]">
 												<span className="h5 font-semibold text-[#ed0180]">100+</span>
@@ -420,7 +444,7 @@ const Hero = () => {
 
 											<p className="text-[12px] text-[#C6C6C6]">Digital Products Engineered</p>
 										</div>
-									</div>
+									</div> */}
 								</div>
 
 								<div className="hm-3d-model-artboard w-[500px] h-[500px] flex items-center justify-center absolute left-[50%] translate-x-[-50%] top-[-130px] overflow-visible z-[999]">
@@ -439,9 +463,13 @@ const Hero = () => {
 										<span className="font-normal">
 											Nothing off the shelf. Nothing assembled from parts that existed before you walked in. Everything built for you.
 										</span>
+
+										<span className="font-normal">
+											Nothing off the shelf. Nothing assembled from parts that existed before you walked in. Everything built for you.
+										</span>
 									</p>
 
-									<div className="hm-hero-stats hm-hero-stats-desktop flex items-start justify-between mt-[30px]">
+									{/* <div className="hm-hero-stats hm-hero-stats-desktop flex items-start justify-between mt-[30px]">
 										<div className="hm-stat-card">
 											<div className="hm-stat-num flex items-center gap-[12px]">
 												<span className="h5 font-semibold text-[#ed0180]">100+</span>
@@ -477,19 +505,24 @@ const Hero = () => {
 
 											<p className="text-[12px] text-[#C6C6C6]">Digital Products Engineered</p>
 										</div>
-									</div>
+									</div> */}
 								</div>
 							</div>
 						</div>
 					</div>
 
 					<div className="hm-hero-text-wrapper relative overflow-hidden bg-white text-center pt-[152px] pb-[115px]">
-						<h2 className="h1 font-anton">
+						<h2 className="h1 font-semibold disc-wave-title">
 							<DiscWaveText text={activeStage.title} />
 						</h2>
 
 						<div className="mt-[32px] hm-hero-subtitle-text">
 							<p ref={subtitleRef} className="text-18 font-normal">{activeStage.subtitle}</p>
+						</div>
+
+						<div ref={statsRef} className="hm-hero-stats absolute bottom-[59px] right-[160px] flex flex-col items-start">
+							<span className="h1 text-[#ed0180]">{activeStage.statsnumber}</span>
+							<p className="font-medium text-14">{activeStage.statsdesc}</p>
 						</div>
 					</div>
 				</div>

@@ -8,8 +8,8 @@ const AboutMisVis = () => {
         <section className="section">
             <div className="container">
                 <div className="abt-mis-vis-title-wrapper flex items-end justify-between">
-                    <div className="abt-mis-title w-[952px] relative pt-[85px] pl-[44px]">
-                        <h2 className="text-80 font-semibold">RarePixels The Brand</h2>
+                    <div className="abt-mis-title w-[952px] relative pt-[60px] pl-[44px]">
+                        <h2 className="h1 font-semibold">RarePixels The Brand</h2>
 
                         <p className="h3 font-semibold mt-[40px]">Ideas Create Possibilities. Design Shapes Experiences. Execution Makes Them Real.</p>
 

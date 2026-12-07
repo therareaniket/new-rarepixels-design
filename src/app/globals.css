@@ -154,7 +154,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 
   h1, .h1 { font-size: 64px; line-height: 70px; }
   h2, .h2 { font-size: 48px; line-height: 54px; }
-  h3, .h3 { font-size: 38px; line-height: 46px; }
+  h3, .h3 { font-size: 36px; line-height: 44px; }
   h4, .h4 { font-size: 32px; line-height: 40px; }
   h5, .h5 { font-size: 28px; line-height: 34px; }
   h6, .h6 { font-size: 22px; line-height: 32px; }
@@ -162,7 +162,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 
 .text-20 { font-size: 20px; line-height: 30px; }
 .text-18 { font-size: 18px; line-height: 24px; }
-
+.text-90 { font-size: 90px; line-height: 100px; }
 .text-80 { font-size: 80px; line-height: 90px; }
 
 /* RESPOSNIVE FOR GLOBAL CSS */
@@ -355,8 +355,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 
 @media (max-width: 439px) {
     .container { width: 100%; max-width: 100%; }  .section   { padding: 40px 0px; }
-	/* h1, .h1 { font-size: 38px; line-height: 46px; } */
-	h2, .h2 { font-size: 28px; line-height: 36px; }
+	h1, .h1 { font-size: 28px; line-height: 36px; }
+	h2, .h2 { font-size: 26px; line-height: 34px; }
 	h3, .h3 { font-size: 24px; line-height: 32px; }
 	h5, .h5 { font-size: 22px; line-height: 30px; }
     .text-20  { font-size: 18px; line-height: 26px; }
@@ -370,6 +370,13 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 
 	.website-link.text-20 { font-size: 16px; line-height: 20px; padding: 8px 18px; }
 	.website-link span { font-size: 12px; }
+
+    /* h1, .h1 { font-size: 26px; line-height: 34px; } */
+    h1, .h1 { font-size: 24px; line-height: 32px; }
+	h2, .h2 { font-size: 24px; line-height: 32px; }
+	h2, .h2 { font-size: 22px; line-height: 30px; }
+	h3, .h3 { font-size: 22px; line-height: 30px; }
+	h5, .h5 { font-size: 20px; line-height: 28px; }
 }
 
 @media (max-width: 374px) {

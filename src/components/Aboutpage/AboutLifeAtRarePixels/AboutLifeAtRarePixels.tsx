@@ -49,7 +49,7 @@ const AboutLifeAtRarePixels = () => {
         <section className="section overflow-hidden life-at-rpd">
             <div className="container">
                 <div className="life-at-rare-title relative z-[5]">
-                    <h2 className="text-80 font-semibold">Life at RarePixels</h2>
+                    <h2 className="h1 font-semibold">Life at RarePixels</h2>
 
                     <p className="h2 font-semibold website-subtitle-mt">Real people. Real Work. Real Culture.</p>
                 </div>

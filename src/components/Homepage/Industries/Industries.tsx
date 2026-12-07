@@ -100,7 +100,7 @@ const Industries = () => {
                                 </div>
 
                                 <div className="indust-details-wrapper w-[540px] h-full py-[30px] flex flex-col justify-between">
-                                    <h3 className="text-80">Technology & SaaS</h3>
+                                    <h3 className="h1 font-semibold">Technology & SaaS</h3>
 
                                     <p className="flex flex-col gap-[10px] text-18">
                                         <span>Complex products fail when users don&apos;t understand them.</span>
@@ -134,7 +134,7 @@ const Industries = () => {
                                 </div>
 
                                 <div className="indust-details-wrapper w-[540px] h-full py-[30px] flex flex-col justify-between">
-                                    <h3 className="text-80">Finance & FinTech</h3>
+                                    <h3 className="h1 font-semibold">Finance & FinTech</h3>
 
                                     <p className="flex flex-col gap-[10px] text-18">
                                         <span>Trust is the product before the product.</span>
@@ -168,7 +168,7 @@ const Industries = () => {
                                 </div>
 
                                 <div className="indust-details-wrapper w-[540px] h-full py-[30px] flex flex-col justify-between">
-                                    <h3 className="text-80">Healthcare & MedTech</h3>
+                                    <h3 className="h1 font-semibold">Healthcare & MedTech</h3>
 
                                     <p className="flex flex-col gap-[10px] text-18">
                                         <span>Every second matters when people seek care.</span>
@@ -202,7 +202,7 @@ const Industries = () => {
                                 </div>
 
                                 <div className="indust-details-wrapper w-[540px] h-full py-[30px] flex flex-col justify-between">
-                                    <h3 className="text-80">E-commerce & Retail</h3>
+                                    <h3 className="h1 font-semibold">E-commerce & Retail</h3>
 
                                     <p className="flex flex-col gap-[10px] text-18">
                                         <span>Customers don&apos;t buy products. They buy experiences.</span>
@@ -236,7 +236,7 @@ const Industries = () => {
                                 </div>
 
                                 <div className="indust-details-wrapper w-[540px] h-full py-[30px] flex flex-col justify-between">
-                                    <h3 className="text-80">Real Estate & PropTech</h3>
+                                    <h3 className="h1 font-semibold">Real Estate & PropTech</h3>
 
                                     <p className="flex flex-col gap-[10px] text-18">
                                         <span>People invest in confidence before they invest in property.</span>
@@ -271,7 +271,7 @@ const Industries = () => {
                                 </div>
 
                                 <div className="indust-details-wrapper w-[540px] h-full py-[30px] flex flex-col justify-between">
-                                    <h3 className="text-80">Education & EdTech</h3>
+                                    <h3 className="h1 font-semibold">Education & EdTech</h3>
 
                                     <p className="flex flex-col gap-[10px] text-18">
                                         <span>The best learning experiences never feel complicated.</span>
@@ -305,7 +305,7 @@ const Industries = () => {
                                 </div>
 
                                 <div className="indust-details-wrapper w-[540px] h-full py-[30px] flex flex-col justify-between">
-                                    <h3 className="text-80">Emerging & AI Tech</h3>
+                                    <h3 className="h1 font-semibold">Emerging & AI Tech</h3>
 
                                     <p className="flex flex-col gap-[10px] text-18">
                                         <span>Innovation means little if people can&apos;t understand it.</span>
@@ -339,7 +339,7 @@ const Industries = () => {
                                 </div>
 
                                 <div className="indust-details-wrapper w-[540px] h-full py-[30px] flex flex-col justify-between">
-                                    <h3 className="text-80">Food & Lifestyle</h3>
+                                    <h3 className="h1 font-semibold">Food & Lifestyle</h3>
 
                                     <p className="flex flex-col gap-[10px] text-18">
                                         <span>People remember how brands make them feel.</span>

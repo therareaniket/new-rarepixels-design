@@ -29,7 +29,7 @@ const ServiceHero = () => {
                         </div>
 
                         <div className="services-hero-right w-[744px]">
-                            <h1 className='text-[white]'> Everything Your <span className='text-[#ED0180]'>Brand</span> Needs to Move Forward.</h1>
+                            <h1 className='text-[white]'>Your <span className='text-[#ED0180]'>Brand</span> Needs to Move Forward.</h1>
 
                             <p className='text-18 font-normal text-[white] mt-[30px] services-hero-subtitile'>From brand identity and digital design to development and social media, we bring strategy and creativity together to build solutions that solve real problems and create meaningful business impact.</p>
 
