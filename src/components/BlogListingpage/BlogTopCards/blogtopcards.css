@@ -1,6 +1,6 @@
 .blog-top-card-title { margin: 0 auto; }
 .blog-top-card-swiper { width: 100%; overflow: hidden; perspective: 1200px; }
-.blog-top-cardswiper-wrapper { width: 100%; overflow: visible !important; padding-bottom: 90px; }
+.blog-top-cardswiper-wrapper { width: 100%; overflow: visible !important; }
 .blog-top-cardswiper-wrapper .swiper-wrapper { align-items: flex-start; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important; }
 .blog-top-swiper {
     width: 785px !important;

@@ -1,4 +1,7 @@
 /*  custom */
+
+.abt-teams-wrapper { margin-bottom: 80px; }
+
 .abt-author-story { padding: 35px 44px; border-radius: 10px 10px 10px 80px; transform: translateX(20px); }
 .teams-authorname { border-top: 1px solid rgb(248, 248, 248, 34%); }
 .abt-teams-left { padding: 70px 0; }
@@ -6,6 +9,13 @@
 
 .teams-pixel-1 { opacity: 60%; }
 .teams-pixel-2, .teams-pixel-3 { opacity: 40%; }
+
+.teams-controller button svg { width: 12px; }
+.teams-controller { position: absolute; right: 120px; bottom: -80px; }
+.teams-controller button { border: 2px solid #ed0180; transition: background-color 0.3s ease-in-out, opacity 0.2s ease-in-out; border-bottom-left-radius: 10px; padding: 8px 10px; }
+.teams-controller button:not(:disabled):hover { background-color: #ed0180; }
+.teams-controller button svg .arrow-hover-fill { transition: fill 0.3s ease-in-out; }
+.teams-controller button:not(:disabled):hover svg .arrow-hover-fill { fill: white; }
 
 
 /* responsive */
@@ -21,7 +31,7 @@
     .teams-pixel-4 { width: 250px; }
     /* .teams-pixel-2 { width: 140px; }  */
     .abt-author-story { transform: none; position: absolute; left: 0; }
-
+    .teams-controller { right: 0px; }
 
     .abt-teams-left .h1 { width: 260px; }
 }
@@ -37,6 +47,9 @@
     .abt-author-image { width: 340px; }
 
     .abt-teams-left .h1 { width: 235px; }
+
+    .teams-controller button svg { width: 10px; }
+    .teams-controller button { padding: 6px 8px; }
 }
 
 @media (max-width: 1599px) and (max-height: 750px) {}
@@ -66,6 +79,9 @@
     .abt-author-image { width: 325px; }
 
     .abt-teams-left .h1 { width: 185px; }
+
+    .abt-teams-wrapper { margin-bottom: 65px; }
+    .teams-controller { bottom: -65px; }
 }
 
 @media (max-width: 1359px) and (max-height: 600px) { }
@@ -121,6 +137,8 @@
     .teams-pixel-3 { bottom: 360px; }
     /* .abt-teams-left h2 { font-size: 38px; line-height: 44px; } */
     .teams-pixel-4 { display: none; }
+
+    .teams-controller { left: 50%; transform: translateX(-50%); }
 }
 
 @media (max-width: 479px) { 
@@ -136,6 +154,7 @@
     .abt-teams-left { margin-bottom: 20px; }
     .abt-author-story p:first-child { height: 160px; }
     
+    /* .abt-author-image { width: 65%; }  */
 }
 
 @media (max-width: 400px) { 

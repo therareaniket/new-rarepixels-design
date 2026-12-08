@@ -8,7 +8,6 @@ import ScrollToTopButton from "@/components/Global/ScrollToTop/ScrollToTopButton
 export default function Blog() {
     return(
         <>
-            {/* <BlogListingHero /> */}
             <BlogTopCards /> 
             <BlogListingCards />
 

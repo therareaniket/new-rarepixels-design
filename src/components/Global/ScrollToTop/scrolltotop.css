@@ -9,7 +9,7 @@
     padding: 0;
     overflow: hidden;
     /* background-color: #FBF9E9; */
-    border: 1px solid #ed0180;
+    /* border: 1px solid #ed0180; */
     border-radius: 10px;
     color: #000;
     cursor: pointer;
@@ -44,11 +44,12 @@
 
 .scroll-top-btn__icon {
     display: block;
-    color: #8C8B8C;
+    color: #ed0180;
     font-size: 14px;
     line-height: 1;
     transform: rotate(270deg);
     pointer-events: none;
+    mix-blend-mode: difference;
 }
 
 .scroll-top-btn__icon--filled { color: #ffffff; }

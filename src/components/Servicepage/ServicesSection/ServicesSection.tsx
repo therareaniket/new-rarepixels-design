@@ -303,11 +303,11 @@ const ServicesSection = () => {
 										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
 											<Link href="#" title="Experience Strategy & Research" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Experience Strategy & Research</Link>
 											<Link href="#" title="Website Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Website Design</Link>
-											<Link href="#" title="Interface Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Product & App Design</Link>
-											<Link href="#" title="Interaction & Motion Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Prototype & Validation</Link>
-											<Link href="#" title="Product & App Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Design Systems</Link>
-											<Link href="#" title="Design Systems" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Interface Design</Link>
-											<Link href="#" title="Dashboard & Data Experience" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Interaction & Motion Design</Link>
+											<Link href="#" title="Product & App Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Product & App Design</Link>
+											<Link href="#" title="Prototype & Validation" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Prototype & Validation</Link>
+											<Link href="#" title="Design Systems" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Design Systems</Link>
+											<Link href="#" title="Interface Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Interface Design</Link>
+											<Link href="#" title="Interaction & Motion Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Interaction & Motion Design</Link>
 										</div>
 									</div>
 
@@ -318,14 +318,14 @@ const ServicesSection = () => {
 											<span>Every line of code has a purpose. Every feature solves a problem. And every product is built with the flexibility to evolve as your business grows.</span>
 										</p>
 
-										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
-											<Link href="#" title="Experience Strategy & Research" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Web & Platform Engineering</Link>
-											<Link href="#" title="Website Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">SaaS & Product Development</Link>
-											<Link href="#" title="Interface Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">E-commerce & Marketplace Builds</Link>
-											<Link href="#" title="Interaction & Motion Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Mobile Application Development</Link>
-											<Link href="#" title="Product & App Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">API & Systems Integration</Link>
-											<Link href="#" title="Design Systems" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Progressive & Headless Web</Link>
-											<Link href="#" title="Dashboard & Data Experience" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">AI Integration & Automation</Link>
+										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap bg-[#ed0180]">
+											<Link href="#" title="Web & Platform Engineering" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Web & Platform Engineering</Link>
+											<Link href="#" title="SaaS & Product Development" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">SaaS & Product Development</Link>
+											<Link href="#" title="E-commerce & Marketplace Builds" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">E-commerce & Marketplace Builds</Link>
+											<Link href="#" title="Mobile App Development" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Mobile App Development</Link>
+											<Link href="#" title="API & Systems Integration" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">API & Systems Integration</Link>
+											<Link href="#" title="Progressive & Headless Web" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Progressive & Headless Web</Link>
+											<Link href="#" title="AI Integration & Automation" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">AI Integration & Automation</Link>
 										</div>
 									</div>
 
@@ -336,14 +336,14 @@ const ServicesSection = () => {
 											<span>From visual identity to the smallest brand detail, every element works together to tell a consistent story. So your brand doesn’t just show up. It stands out, connects with the right people, and stays with them.  </span>
 										</p>
 
-										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
-											<Link href="#" title="Experience Strategy & Research" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Brand Strategy & Positioning</Link>
-											<Link href="#" title="Website Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Visual Identity Design</Link>
-											<Link href="#" title="Interface Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Brand Architecture & Guidelines</Link>
-											<Link href="#" title="Interaction & Motion Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Packaging & Product Design</Link>
-											<Link href="#" title="Product & App Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Rebranding & Brand Evolution</Link>
-											<Link href="#" title="Design Systems" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Presentation & Collateral Design</Link>
-											<Link href="#" title="Dashboard & Data Experience" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Graphics & Print Media Design</Link>
+										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap bg-[#ed0180]">
+											<Link href="#" title="Brand Strategy & Positioning" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Brand Strategy & Positioning</Link>
+											<Link href="#" title="Visual Identity Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Visual Identity Design</Link>
+											<Link href="#" title="Brand Architecture & Guidelines" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Brand Architecture & Guidelines</Link>
+											<Link href="#" title="Packaging & Product Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Packaging & Product Design</Link>
+											<Link href="#" title="Rebranding & Brand Evolution" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Rebranding & Brand Evolution</Link>
+											<Link href="#" title="Presentation & Collateral Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Presentation & Collateral Design</Link>
+											<Link href="#" title="Graphics & Print Media Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Graphics & Print Media Design</Link>
 										</div>
 									</div>
 
@@ -355,13 +355,13 @@ const ServicesSection = () => {
 										</p>
 
 										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
-											<Link href="#" title="Experience Strategy & Research" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Social Strategy</Link>
-											<Link href="#" title="Website Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Content Creation & Design</Link>
-											<Link href="#" title="Interface Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Social & Performance Marketing</Link>
-											<Link href="#" title="Interaction & Motion Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Video & Motion Production</Link>
-											<Link href="#" title="Product & App Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Cinematic Content Production</Link>
-											<Link href="#" title="Design Systems" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Community Management</Link>
-											<Link href="#" title="Dashboard & Data Experience" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Analytics, Audit & Reporting</Link>
+											<Link href="#" title="Social Strategy" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Social Strategy</Link>
+											<Link href="#" title="Content Creation & Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Content Creation & Design</Link>
+											<Link href="#" title="Social & Performance Marketing" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Social & Performance Marketing</Link>
+											<Link href="#" title="Video & Motion Production" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Video & Motion Production</Link>
+											<Link href="#" title="Cinematic Content Production" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Cinematic Content Production</Link>
+											<Link href="#" title="Community Management" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Community Management</Link>
+											<Link href="#" title="Analytics, Audit & Reporting" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Analytics, Audit & Reporting</Link>
 										</div>
 									</div>
 

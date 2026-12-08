@@ -16,63 +16,63 @@ type ScrollButtonStyle = CSSProperties & {
 const ScrollToTopButton = () => {
     const [scrollProgress, setScrollProgress] = useState(0);
 
-    const updateScrollProgress = useCallback(() => {
-        const firstSection = document.getElementById("first-section");
+    // const updateScrollProgress = useCallback(() => {
+    //     const firstSection = document.getElementById("first-section");
 
-        const firstSectionTop = firstSection
-            ? firstSection.getBoundingClientRect().top + window.scrollY
-            : 0;
+    //     const firstSectionTop = firstSection
+    //         ? firstSection.getBoundingClientRect().top + window.scrollY
+    //         : 0;
 
-        const maximumScroll =
-            document.documentElement.scrollHeight - window.innerHeight;
+    //     const maximumScroll =
+    //         document.documentElement.scrollHeight - window.innerHeight;
 
-        const scrollDistance = Math.max(
-            maximumScroll - firstSectionTop,
-            1
-        );
+    //     const scrollDistance = Math.max(
+    //         maximumScroll - firstSectionTop,
+    //         1
+    //     );
 
-        const currentScroll = Math.max(
-            window.scrollY - firstSectionTop,
-            0
-        );
+    //     const currentScroll = Math.max(
+    //         window.scrollY - firstSectionTop,
+    //         0
+    //     );
 
-        const progress = Math.min(
-            Math.max(currentScroll / scrollDistance, 0),
-            1
-        );
+    //     const progress = Math.min(
+    //         Math.max(currentScroll / scrollDistance, 0),
+    //         1
+    //     );
 
-        setScrollProgress(progress);
-    }, []);
+    //     setScrollProgress(progress);
+    // }, []);
 
-    useEffect(() => {
-        let animationFrameId: number | null = null;
+    // useEffect(() => {
+    //     let animationFrameId: number | null = null;
 
-        const handleScroll = () => {
-            if (animationFrameId !== null) return;
+    //     const handleScroll = () => {
+    //         if (animationFrameId !== null) return;
 
-            animationFrameId = window.requestAnimationFrame(() => {
-                updateScrollProgress();
-                animationFrameId = null;
-            });
-        };
+    //         animationFrameId = window.requestAnimationFrame(() => {
+    //             updateScrollProgress();
+    //             animationFrameId = null;
+    //         });
+    //     };
 
-        handleScroll();
+    //     handleScroll();
 
-        window.addEventListener("scroll", handleScroll, {
-            passive: true,
-        });
+    //     window.addEventListener("scroll", handleScroll, {
+    //         passive: true,
+    //     });
 
-        window.addEventListener("resize", handleScroll);
+    //     window.addEventListener("resize", handleScroll);
 
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-            window.removeEventListener("resize", handleScroll);
+    //     return () => {
+    //         window.removeEventListener("scroll", handleScroll);
+    //         window.removeEventListener("resize", handleScroll);
 
-            if (animationFrameId !== null) {
-                window.cancelAnimationFrame(animationFrameId);
-            }
-        };
-    }, [updateScrollProgress]);
+    //         if (animationFrameId !== null) {
+    //             window.cancelAnimationFrame(animationFrameId);
+    //         }
+    //     };
+    // }, [updateScrollProgress]);
 
     const scrollToTop = () => {
         window.scrollTo({
@@ -92,11 +92,11 @@ const ScrollToTopButton = () => {
             </span>
 
 
-            <span className="scroll-top-btn__fill" aria-hidden="true">
+            {/* <span className="scroll-top-btn__fill" aria-hidden="true">
                 <span className="scroll-top-btn__layer">
                     <span className="scroll-top-btn__icon scroll-top-btn__icon--filled icon-hero-cta-arrow" />
                 </span>
-            </span>
+            </span> */}
         </button>
     );
 };

@@ -39,7 +39,7 @@ export default function Projects() {
     const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
     const prevIndexRef = useRef<number>(0);
 
-    const handleNext = () => { setDirection(1); setActiveIndex((prev) => Math.min(prev + 1, PROJECT_DATA.length - 1));};
+    const handleNext = () => { setDirection(1); setActiveIndex((prev) => Math.min(prev + 1, PROJECT_DATA.length - 1)); };
     const handlePrev = () => { setDirection(-1); setActiveIndex((prev) => Math.max(prev - 1, 0)); };
 
     const handleSetActive = (index: number) => { if (index === activeIndex) return; setDirection(index > activeIndex ? 1 : -1); setActiveIndex(index); };
@@ -64,9 +64,9 @@ export default function Projects() {
 
         // Update settledIndex right when the primary slide animation finishes (at 1 second duration)
         // This removes any lag so text/video switches instantly when the card snaps into place.
-        const animationDuration = 1; 
-        const maxDelay = baseDelay + 0.15 + PROJECT_DATA.length * 0.08; 
-        
+        const animationDuration = 1;
+        const maxDelay = baseDelay + 0.15 + PROJECT_DATA.length * 0.08;
+
         const timer = setTimeout(() => {
             setSettledIndex(activeIndex);
         }, (baseDelay + animationDuration) * 1000);
@@ -76,10 +76,10 @@ export default function Projects() {
 
             let delay = baseDelay;
 
-            if (isMovingForward) { 
+            if (isMovingForward) {
                 if (i > previousIndex) { delay = baseDelay + 0.15 + (i - (previousIndex + 1)) * 0.08; }
-            } else { 
-                if (i < previousIndex) { delay = baseDelay + 0.15 + (previousIndex - 1 - i) * 0.08; } 
+            } else {
+                if (i < previousIndex) { delay = baseDelay + 0.15 + (previousIndex - 1 - i) * 0.08; }
             }
 
             const tiltAngle = isMovingForward ? -5 : 5;
@@ -88,20 +88,20 @@ export default function Projects() {
             gsap.killTweensOf(card);
 
             gsap.timeline({ delay })
-            .to(card, { 
-                x: targetX, 
-                rotation: tiltAngle, 
-                // filter: isTargetActive ? "blur(0px)" : "blur(5px)",
-                // opacity: isTargetActive ? 1 : 0.6,
-                scale: isTargetActive ? 1 : 0.9,
-                duration: animationDuration, 
-                ease: "power4.inOut"
-            })
-            .to(card, { 
-                rotation: 0, 
-                duration: 1.5, 
-                ease: "power4.out"
-            }, "-=0.25");
+                .to(card, {
+                    x: targetX,
+                    rotation: tiltAngle,
+                    // filter: isTargetActive ? "blur(0px)" : "blur(5px)",
+                    // opacity: isTargetActive ? 1 : 0.6,
+                    scale: isTargetActive ? 1 : 0.9,
+                    duration: animationDuration,
+                    ease: "power4.inOut"
+                })
+                .to(card, {
+                    rotation: 0,
+                    duration: 1.5,
+                    ease: "power4.out"
+                }, "-=0.25");
         });
 
         prevIndexRef.current = activeIndex;
@@ -109,32 +109,32 @@ export default function Projects() {
         return () => clearTimeout(timer);
     }, [activeIndex]);
 
-  	return (
-    	<section className="section projects" ref={sectionRef}>
-			<div className="container overflow-hidden">
-				<div className="project-titles text-center">
+    return (
+        <section className="section projects" ref={sectionRef}>
+            <div className="container overflow-hidden">
+                <div className="project-titles text-center">
                     <h2 className="mb-[20px]">Our Projects</h2>
                     <p className="text-18">A curated selection of work that reflects how we design, build, and deliver impactful digital experiences.</p>
                 </div>
 
-				<div className="projects-lists-wrapper ">
-					<div className="projects-list flex mt-[50px] gap-[30px] w-max">
-						{PROJECT_DATA.map((project, index) => (
-							<ProjectCard 
-                                key={project.id} 
-                                ref={(el) => { cardRefs.current[index] = el; }} 
-                                project={project} 
-                                index={index} 
+                <div className="projects-lists-wrapper ">
+                    <div className="projects-list flex mt-[50px] gap-[30px] w-max">
+                        {PROJECT_DATA.map((project, index) => (
+                            <ProjectCard
+                                key={project.id}
+                                ref={(el) => { cardRefs.current[index] = el; }}
+                                project={project}
+                                index={index}
                                 isActive={index === settledIndex}
                                 shouldLoad={sectionNear && Math.abs(index - activeIndex) <= 1}
                                 onSetActive={handleSetActive}
                             />
-						))}
-					</div>
-				</div>
+                        ))}
+                    </div>
+                </div>
 
-				<div className="active-project-title-controller w-[1000px] mt-[30px] flex items-center justify-between">
-					{/* <div className="active-project-name">
+                <div className="active-project-title-controller w-[1000px] mt-[30px] flex items-center justify-between">
+                    {/* <div className="active-project-name">
 						<span className="h5 font-medium text-black">
 							{PROJECT_DATA[settledIndex].serviceProvided}
 						</span>
@@ -148,33 +148,34 @@ export default function Projects() {
                         ))}
                     </div>
 
-					<div className="projects-controller w-max p-[2px] bg-[#EDEDED] flex items-center rounded-full relative z-[10]" style={{ display: "flex" }}>
-						<button className="hover:cursor-pointer hover:bg-white px-[14px] py-[6px] transform scale-x-[-1] rounded-full leading-1 transition-all" 
-							type="button" 
-							aria-label="previous-button"
-							onClick={handlePrev}
-							disabled={activeIndex === 0}
-							style={{ cursor: activeIndex === 0 ? "not-allowed" : "pointer", opacity: activeIndex === 0 ? 0.5 : 1 }}>
-							<svg width="12" height="20" viewBox="0 0 12 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1.775 20L0 18.225L8.225 10L0 1.775L1.775 0L11.775 10L1.775 20Z" fill="#1C1B1F"/>
+                    <div className="projects-controller w-max p-[2px] flex items-center gap-[6px] relative z-[10]" style={{ display: "flex" }}>
+                        <button className="hover:cursor-pointer hover:bg-white px-[14px] py-[6px] transform scale-x-[-1] leading-1 transition-all"
+                            type="button"
+                            aria-label="previous-button"
+                            onClick={handlePrev}
+                            disabled={activeIndex === 0}
+                            style={{ cursor: activeIndex === 0 ? "not-allowed" : "pointer", opacity: activeIndex === 0 ? 0.5 : 1 }}>
+                            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path className="arrow-hover-fill" d="M10 12L8.6 10.55L12.15 7H0V5H12.15L8.6 1.45L10 0L16 6L10 12Z" fill="black" />
                             </svg>
-						</button>
+                        </button>
 
-						<button className="hover:cursor-pointer hover:bg-white px-[14px] py-[6px] rounded-full leading-1 transition-all" 
-							type="button" 
-							aria-label="next-button"
-							onClick={handleNext}
-							disabled={activeIndex === PROJECT_DATA.length - 1}
-							style={{ cursor: activeIndex === PROJECT_DATA.length - 1 ? "not-allowed" : "pointer", opacity: activeIndex === PROJECT_DATA.length - 1 ? 0.5 : 1 }}>
-							<svg width="12" height="20" viewBox="0 0 12 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1.775 20L0 18.225L8.225 10L0 1.775L1.775 0L11.775 10L1.775 20Z" fill="#1C1B1F"/>
+                        <button className="hover:cursor-pointer hover:bg-white px-[14px] py-[6px] leading-1 transition-all"
+                            type="button"
+                            aria-label="next-button"
+                            onClick={handleNext}
+                            disabled={activeIndex === PROJECT_DATA.length - 1}
+                            style={{ cursor: activeIndex === PROJECT_DATA.length - 1 ? "not-allowed" : "pointer", opacity: activeIndex === PROJECT_DATA.length - 1 ? 0.5 : 1 }}>
+                            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path className="arrow-hover-fill" d="M10 12L8.6 10.55L12.15 7H0V5H12.15L8.6 1.45L10 0L16 6L10 12Z" fill="black" />
                             </svg>
-						</button>
-					</div>
-				</div>
-			</div>
-		</section>
-  	);
+
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
 }
 
 interface ProjectCardProps { project: ProjectItem; index: number; isActive: boolean; shouldLoad: boolean; onSetActive: (index: number) => void; }
@@ -201,12 +202,12 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(({ project, ind
     const handleClick = () => { onSetActive(index); };
 
     return (
-        <div ref={ref} onClick={handleClick} className={`project-list w-[1000px] h-[550px] rounded-[20px] relative overflow-hidden flex-shrink-0 ${ isActive ? "active" : "" }`}>
-			<video ref={videoRef} className="project-video w-full h-full object-cover" src={armed ? project.videoSrc : undefined} preload={armed ? "auto" : "none"} poster={project.thumbNail} loop muted playsInline />
-            
-            <div className={`absolute left-[20px] bottom-[20px] flex flex-wrap gap-2 z-10 active-project-chip-wrapper transition-all duration-500 ease-in-out ${ isActive  ? "opacity-100 translate-y-0 pointer-events-auto"  : "opacity-0 translate-y-2 pointer-events-none"}`}>
+        <div ref={ref} onClick={handleClick} className={`project-list w-[1000px] h-[550px] rounded-[20px] relative overflow-hidden flex-shrink-0 ${isActive ? "active" : ""}`}>
+            <video ref={videoRef} className="project-video w-full h-full object-cover" src={armed ? project.videoSrc : undefined} preload={armed ? "auto" : "none"} poster={project.thumbNail} loop muted playsInline />
+
+            <div className={`absolute left-[20px] bottom-[20px] flex flex-wrap gap-2 z-10 active-project-chip-wrapper transition-all duration-500 ease-in-out ${isActive ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-2 pointer-events-none"}`}>
                 {project.servicesChip.split(",").map((chip, i) => (
-                    <span  key={i}  className="bg-[#ED0180] text-white font-semibold px-[14px] py-[6px] rounded-[18px] text-18">
+                    <span key={i} className="bg-[#ED0180] text-white font-semibold px-[14px] py-[6px] rounded-[18px] text-18">
                         {chip.trim()}
                     </span>
                 ))}

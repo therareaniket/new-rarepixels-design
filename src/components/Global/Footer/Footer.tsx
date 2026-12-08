@@ -20,7 +20,7 @@ export default function Footer() {
                 <div className="container">
                     <div className="footer-quote-wrapper">
                         <div className="footer-quote-right">
-                            <span className="text-md h6">Unveiling Brilliance</span>
+                            <span className="text-md h6 text-[#ed0180]">Unveiling Brilliance</span>
 
                             <h2 className="text-sb footer-quote-title h1">Elevate Your Brand!</h2>
 
