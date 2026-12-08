@@ -180,7 +180,7 @@ export default function Footer() {
                                     </div>
 
                                     <ul>
-                                        <li className="text-18 text-rg text-[#C6C6C6]"><Link href="#" title="ui/ux">UI/UX Design</Link> </li>
+                                        <li className="text-18 text-rg text-[#C6C6C6]"><Link href="/Servicesdetail/ui-ux-design" title="ui/ux" style={linkStyle('/Servicesdetail/ui-ux-design')}>UI/UX Design</Link> </li>
                                         <li className="text-18 text-rg text-[#C6C6C6]"><Link href="#" title="web dev">Web & App Development</Link> </li>
                                         <li className="text-18 text-rg text-[#C6C6C6]"><Link href="#" title="brand identity">Brand Identity Design</Link> </li>
                                         <li className="text-18 text-rg text-[#C6C6C6]"><Link href="#" title="social media">Social Media Management</Link> </li>

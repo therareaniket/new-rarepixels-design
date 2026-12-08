@@ -33,7 +33,7 @@ const ServiceHero = () => {
 
                             <p className='text-18 font-normal text-[white] mt-[30px] services-hero-subtitile'>From brand identity and digital design to development and social media, we bring strategy and creativity together to build solutions that solve real problems and create meaningful business impact.</p>
                            
-                            <p className='text-18 font-normal text-[white] mt-[30px] services-hero-subtitile bg-[#ed0180]'>From brand identity and digital design to development and social media, we bring strategy and creativity together to build solutions that solve real problems and create meaningful business impact.</p>
+                            <p className='text-18 font-normal text-[white] mt-[30px] services-hero-subtitile bg-[#ed0180]'>Rare Pixels offers UI/UX design, web and app development, brand identity design and social media management. Every project is made for one business.</p>
 
                             <div className="services-hero-left services-hero-video-tablet hidden w-[790] h-[760px]">
                                 <video className='services-video' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-listing/globe-video-4.mp4" autoPlay muted loop playsInline width={790} height={760}></video>

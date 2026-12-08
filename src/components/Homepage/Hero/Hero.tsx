@@ -465,7 +465,7 @@ const Hero = () => {
 										</span>
 
 										<span className="font-normal bg-[#ED0180]">
-											Nothing off the shelf. Nothing assembled from parts that existed before you walked in. Everything built for you.
+											Rare Pixels designs and builds UI/UX, websites, apps, brand identities and social media. Every project starts with your goals, your audience and a blank page.
 										</span>
 									</p>
 

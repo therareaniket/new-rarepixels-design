@@ -322,10 +322,10 @@ const ServicesSection = () => {
 											<Link href="#" title="Web & Platform Engineering" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Web & Platform Engineering</Link>
 											<Link href="#" title="SaaS & Product Development" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">SaaS & Product Development</Link>
 											<Link href="#" title="E-commerce & Marketplace Builds" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">E-commerce & Marketplace Builds</Link>
-											<Link href="#" title="Mobile App Development" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Mobile App Development</Link>
+											<Link href="#" title="Mobile App Development" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Mobile Apps</Link>
 											<Link href="#" title="API & Systems Integration" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">API & Systems Integration</Link>
 											<Link href="#" title="Progressive & Headless Web" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Progressive & Headless Web</Link>
-											<Link href="#" title="AI Integration & Automation" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">AI Integration & Automation</Link>
+											<Link href="#" title="AI Integration & Automation" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">AI & Automation</Link>
 										</div>
 									</div>
 
@@ -342,8 +342,8 @@ const ServicesSection = () => {
 											<Link href="#" title="Brand Architecture & Guidelines" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Brand Architecture & Guidelines</Link>
 											<Link href="#" title="Packaging & Product Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Packaging & Product Design</Link>
 											<Link href="#" title="Rebranding & Brand Evolution" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Rebranding & Brand Evolution</Link>
-											<Link href="#" title="Presentation & Collateral Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Presentation & Collateral Design</Link>
-											<Link href="#" title="Graphics & Print Media Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Graphics & Print Media Design</Link>
+											<Link href="#" title="Presentation & Collateral Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Brand Collateral</Link>
+											<Link href="#" title="Graphics & Print Media Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Print & Graphic Design</Link>
 										</div>
 									</div>
 
