@@ -15,7 +15,7 @@ export default function UiSvg({
 
     useSvgDrawAnimation(svgRef, {
         selector: "path",
-        drawDuration: 2,
+        drawDuration: 1,
         drawStagger: 0,
         fillDuration: 0.5,
         fillStagger: 0,
