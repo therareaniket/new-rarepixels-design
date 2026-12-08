@@ -5,15 +5,17 @@ import { useSvgDrawAnimation } from "./useSvgDrawAnimation";
 
 interface BrandSvgProps {
     className?: string;
+    onAnimationComplete?: () => void;
 }
 
-export function BrandSvg({ className = "" }: BrandSvgProps) {
+export function BrandSvg({ className = "", onAnimationComplete }: BrandSvgProps) {
     const svgRef = useRef<SVGSVGElement | null>(null);
 
     useSvgDrawAnimation(svgRef, {
         selector: ".brand-arc",
-        drawDuration: 3,
+        drawDuration: 1,
         drawStagger: 0.03,
+        onComplete: onAnimationComplete,
     });
 
     return (

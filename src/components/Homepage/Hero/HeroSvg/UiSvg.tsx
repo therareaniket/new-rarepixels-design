@@ -5,19 +5,21 @@ import { useSvgDrawAnimation } from "./useSvgDrawAnimation";
 
 interface UiSvgProps {
     className?: string;
+    onAnimationComplete?: () => void;
 }
 
 export default function UiSvg({
-    className = "",
+    className = "", onAnimationComplete
 }: UiSvgProps) {
     const svgRef = useRef<SVGSVGElement | null>(null);
 
     useSvgDrawAnimation(svgRef, {
         selector: "path",
-        drawDuration: 3,
+        drawDuration: 2,
         drawStagger: 0,
-        fillDuration: 2,
-        fillStagger: 0.1,
+        fillDuration: 0.5,
+        fillStagger: 0,
+        onComplete: onAnimationComplete,
         // fillStart: "-=0.8", 
     });
 

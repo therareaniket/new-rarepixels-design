@@ -1,8 +1,510 @@
+// "use client";
+
+// import { useEffect, useRef, useState } from "react";
+// import Link from "next/link";
+// import gsap from "gsap";
+// import { ScrollTrigger } from "gsap/ScrollTrigger";
+// import "./hero.css";
+
+// import UiSvg from "./HeroSvg/UiSvg";
+// import WebSvg from "./HeroSvg/WebSvg";
+// import { BrandSvg } from "./HeroSvg/BrandSvg";
+// import SocialSvg from "./HeroSvg/SocialSvg";
+
+// gsap.registerPlugin(ScrollTrigger);
+
+// interface StageIllustrationProps {
+// 	stageIndex: number;
+// 	className?: string;
+// }
+
+// const StageIllustration = ({
+// 	stageIndex,
+// 	className = "",
+// }: StageIllustrationProps) => {
+// 	switch (stageIndex) {
+// 		case 0:
+// 			return <UiSvg className={className} />;
+
+// 		case 1:
+// 			return <WebSvg className={className} />;
+
+// 		case 2:
+// 			return <BrandSvg className={className} />;
+
+// 		case 3:
+// 			return <SocialSvg className={className} />;
+
+// 		default:
+// 			return <UiSvg className={className} />;
+// 	}
+// };
+
+// const HERO_STAGES = [
+// 	{
+// 		index: 0,
+// 		title: "UI/UX Design",
+// 		// title: "UI/UX DESIGN",
+// 		subtitle: "Frictionless experiences designed specifically for your users, not adapted from a template.",
+// 		imageClass: "hero-ui-svg",
+// 		statsnumber: "3800+",
+// 		statsdesc: "Hours of UI/UX Design",
+// 	},
+// 	{
+// 		index: 1,
+// 		title: "Web & App Development",
+// 		// title: "WEB & APP DEVELOPMENT",
+// 		subtitle: "Bespoke platforms, SaaS products, and e-commerce builds engineered from the ground up for your exact business requirements.",
+// 		imageClass: "web-ui-svg",
+// 		statsnumber: "5700+",
+// 		statsdesc: "Hours of Custom Development",
+// 	},
+// 	{
+// 		index: 2,
+// 		title: "Brand Identity Design",
+// 		// title: "BRAND IDENTITY DESIGN",
+// 		subtitle: "Original marks, visual systems, and brand architectures conceived from scratch and owned entirely by you.",
+// 		imageClass: "brand-ui-svg",
+// 		statsnumber: "3300+",
+// 		statsdesc: "Hours of Brand Identity Design ",
+// 	},
+// 	{
+// 		index: 3,
+// 		title: "Social Media Management",
+// 		// title: "SOCIAL MEDIA MANAGEMENT",
+// 		subtitle: "Custom design and content strategies built around your brand voice, your audience behaviour, and your business goals.",
+// 		imageClass: "social-ui-svg",
+// 		statsnumber: "2400+",
+// 		statsdesc: "Hours of Social Media Design",
+// 	},
+// ] as const;
+
+// const WAVE_CONFIG = {
+// 	turnsPerLetter: 2,
+// 	letterSpinDuration: 1,
+// 	waveStagger: 0.035,
+// };
+
+// function formatGlyph(char: string) {
+// 	return char === " " ? "\u00A0" : char;
+// }
+
+// function createDiscSlot(char: string, width: number) {
+// 	const slot = document.createElement("span");
+// 	slot.className = "disc-wave-slot";
+// 	slot.style.width = `${width}px`;
+
+// 	const disc = document.createElement("span");
+// 	disc.className = "disc-wave-disc";
+
+// 	const glyph = document.createElement("span");
+// 	glyph.className = "disc-wave-glyph";
+// 	glyph.textContent = formatGlyph(char);
+
+// 	disc.appendChild(glyph);
+// 	slot.appendChild(disc);
+// 	return { slot, disc, glyph };
+// }
+
+// const DiscWaveText = ({ text }: { text: string }) => {
+// 	const lineRef = useRef<HTMLSpanElement>(null);
+// 	const rulerRef = useRef<HTMLSpanElement>(null);
+// 	const prevTextRef = useRef<string>(text);
+// 	const hasMountedRef = useRef<boolean>(false);
+// 	const tlRef = useRef<gsap.core.Timeline | null>(null);
+
+// 	useEffect(() => {
+// 		const line = lineRef.current;
+// 		const ruler = rulerRef.current;
+// 		if (!line || !ruler) return;
+
+// 		const measureCharWidth = (ch: string) => {
+// 			if (!ch) return 0;
+// 			ruler.textContent = formatGlyph(ch);
+// 			return ruler.getBoundingClientRect().width;
+// 		};
+
+// 		const renderStatic = (phrase: string) => {
+// 			line.innerHTML = "";
+// 			line.setAttribute("aria-label", phrase);
+// 			for (const ch of phrase) {
+// 				line.appendChild(createDiscSlot(ch, measureCharWidth(ch)).slot);
+// 			}
+// 		};
+
+// 		if (!hasMountedRef.current) {
+// 			hasMountedRef.current = true;
+// 			prevTextRef.current = text;
+// 			renderStatic(text);
+// 			return;
+// 		}
+
+// 		const fromPhrase = prevTextRef.current;
+// 		prevTextRef.current = text;
+// 		if (fromPhrase === text) return;
+
+// 		tlRef.current?.kill();
+
+// 		const maxLen = Math.max(fromPhrase.length, text.length);
+// 		const fromPadLeft = Math.floor((maxLen - fromPhrase.length) / 2);
+// 		const toPadLeft = Math.floor((maxLen - text.length) / 2);
+
+// 		const pairs = Array.from({ length: maxLen }, (_, i) => {
+// 			const fromChar = fromPhrase[i - fromPadLeft] || "";
+// 			const toChar = text[i - toPadLeft] || "";
+// 			return {
+// 				fromChar,
+// 				toChar,
+// 				fromWidth: measureCharWidth(fromChar),
+// 				toWidth: measureCharWidth(toChar),
+// 			};
+// 		});
+
+// 		line.innerHTML = "";
+// 		line.setAttribute("aria-label", text);
+
+// 		const nodes = pairs.map((pair) => {
+// 			const built = createDiscSlot(pair.fromChar, pair.fromWidth);
+// 			if (!pair.fromChar) {
+// 				gsap.set(built.disc, { scale: 0, opacity: 0 });
+// 			}
+// 			line.appendChild(built.slot);
+// 			return built;
+// 		});
+
+// 		const masterTl = gsap.timeline({
+// 			onComplete: () => {
+// 				renderStatic(text);
+// 			},
+// 		});
+// 		tlRef.current = masterTl;
+
+// 		const totalRotation = 360 * WAVE_CONFIG.turnsPerLetter;
+// 		const halfSpin = WAVE_CONFIG.letterSpinDuration * 0.5;
+
+// 		pairs.forEach((pair, index) => {
+// 			const { slot, disc, glyph } = nodes[index];
+// 			const startTime = index * WAVE_CONFIG.waveStagger;
+
+// 			const isAppearing = !pair.fromChar && Boolean(pair.toChar);
+// 			const isDisappearing = Boolean(pair.fromChar) && !pair.toChar;
+
+// 			masterTl.to(
+// 				slot,
+// 				{ width: pair.toWidth, duration: WAVE_CONFIG.letterSpinDuration, ease: "power3.inOut" },
+// 				startTime
+// 			);
+
+// 			masterTl.to(
+// 				disc,
+// 				{ rotation: totalRotation, duration: WAVE_CONFIG.letterSpinDuration, ease: "power3.inOut" },
+// 				startTime
+// 			);
+
+// 			if (isAppearing) {
+// 				glyph.textContent = formatGlyph(pair.toChar);
+// 				masterTl.to(
+// 					disc,
+// 					{ scale: 1, opacity: 1, duration: WAVE_CONFIG.letterSpinDuration * 0.75, ease: "power2.out" },
+// 					startTime + WAVE_CONFIG.letterSpinDuration * 0.15
+// 				);
+// 			} else if (isDisappearing) {
+// 				masterTl.to(
+// 					disc,
+// 					{ scale: 0, opacity: 0, duration: WAVE_CONFIG.letterSpinDuration * 0.75, ease: "power2.in" },
+// 					startTime
+// 				);
+// 			} else {
+// 				masterTl.to(
+// 					disc,
+// 					{ scale: 0.82, duration: halfSpin, ease: "power2.in" },
+// 					startTime
+// 				);
+// 				masterTl.call(
+// 					() => {
+// 						glyph.textContent = formatGlyph(pair.toChar);
+// 					},
+// 					undefined,
+// 					startTime + halfSpin
+// 				);
+// 				masterTl.to(
+// 					disc,
+// 					{ scale: 1, duration: halfSpin, ease: "power2.out" },
+// 					startTime + halfSpin
+// 				);
+// 			}
+// 		});
+// 	}, [text]);
+
+// 	useEffect(() => {
+// 		return () => {
+// 			tlRef.current?.kill();
+// 		};
+// 	}, []);
+
+// 	return (
+// 		<>
+// 			<span ref={lineRef} className="disc-wave-line" />
+// 			<span ref={rulerRef} className="disc-wave-line disc-wave-measure" aria-hidden="true" />
+// 		</>
+// 	);
+// };
+
+// const Hero = () => {
+// 	const sectionRef = useRef<HTMLElement>(null);
+// 	const pinInnerRef = useRef<HTMLDivElement>(null);
+
+// 	const [activeIndex, setActiveIndex] = useState<number>(0);
+// 	const currentIndexRef = useRef<number>(0);
+
+// 	// Controls which SVG is currently mounted
+// 	const [displayedSvgIndex, setDisplayedSvgIndex] = useState<number>(0);
+
+// 	const illustrationRef = useRef<HTMLDivElement>(null);
+// 	const illustrationTimelineRef = useRef<gsap.core.Timeline | null>(null);
+
+// 	const subtitleRef = useRef<HTMLParagraphElement>(null);
+
+// 	const statsRef = useRef<HTMLDivElement>(null);
+
+// 	useEffect(() => {
+// 		const section = sectionRef.current;
+// 		const pinTarget = pinInnerRef.current;
+// 		if (!section || !pinTarget) return;
+
+// 		const ctx = gsap.context(() => {
+// 			ScrollTrigger.create({
+// 				trigger: section,
+// 				start: "top top",
+// 				end: "+=300%",
+// 				pin: pinTarget,
+// 				pinSpacing: true,
+// 				anticipatePin: 1,
+// 				scrub: true,
+// 				onUpdate: (self) => {
+// 					const total = HERO_STAGES.length;
+// 					const clampedProgress = Math.min(self.progress / 0.92, 0.9999);
+// 					const nextIndex = Math.min(
+// 						total - 1,
+// 						Math.max(0, Math.floor(clampedProgress * total))
+// 					);
+
+// 					if (nextIndex !== currentIndexRef.current) {
+// 						currentIndexRef.current = nextIndex;
+// 						setActiveIndex(nextIndex);
+// 					}
+// 				},
+// 			});
+// 		}, sectionRef);
+
+// 		const syncTriggers = () => {
+// 			ScrollTrigger.sort();
+// 			ScrollTrigger.refresh();
+// 		};
+
+// 		const refreshTimer = window.setTimeout(syncTriggers, 250);
+// 		window.addEventListener("load", syncTriggers);
+// 		document.fonts?.ready?.then(syncTriggers);
+
+// 		return () => {
+// 			window.clearTimeout(refreshTimer);
+// 			window.removeEventListener("load", syncTriggers);
+// 			ctx.revert();
+// 		};
+// 	}, []);
+
+// 	useEffect(() => {
+// 		if (!subtitleRef.current) return;
+
+// 		gsap.fromTo(
+// 			subtitleRef.current,
+// 			{ y: 100, opacity: 0, },
+// 			{ y: 0, opacity: 1, duration: 2, ease: "power3.out", }
+// 		);
+// 	}, [activeIndex]);
+
+// 	useEffect(() => {
+// 		if (!statsRef.current) return;
+
+// 		gsap.fromTo(
+// 			statsRef.current,
+// 			{ y: 100, opacity: 0, },
+// 			{ y: 0, opacity: 1, duration: 2, ease: "power3.out", }
+// 		);
+// 	}, [activeIndex]);
+
+// 	useEffect(() => {
+// 		const illustration = illustrationRef.current;
+
+// 		if (!illustration) return;
+// 		if (activeIndex === displayedSvgIndex) return;
+
+// 		illustrationTimelineRef.current?.kill();
+
+// 		const timeline = gsap.timeline();
+
+// 		illustrationTimelineRef.current = timeline;
+
+// 		timeline.to(illustration, {
+// 			autoAlpha: 0,
+// 			scale: 0.88,
+// 			rotation: -10,
+// 			filter: "blur(8px)",
+// 			duration: 0.4,
+// 			ease: "power2.inOut",
+
+// 			onComplete: () => {
+// 				setDisplayedSvgIndex(activeIndex);
+
+// 				requestAnimationFrame(() => {
+// 					if (!illustrationRef.current) return;
+// 					gsap.fromTo(
+// 						illustrationRef.current,
+// 						{ autoAlpha: 0, scale: 0.88, rotation: 10, filter: "blur(8px)", },
+// 						{ autoAlpha: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.65, ease: "power3.out", clearProps: "filter", }
+// 					);
+// 				});
+// 			},
+// 		});
+
+// 		return () => {
+// 			timeline.kill();
+// 		};
+// 	}, [activeIndex, displayedSvgIndex]);
+
+// 	const activeStage = HERO_STAGES[activeIndex] ?? HERO_STAGES[0];
+
+// 	return (
+// 		<section ref={sectionRef} id="first-section" className="home-hero overflow-x-clip">
+// 			<div ref={pinInnerRef} className="hm-hero-sticky-inner">
+// 				<div className="hm-hero-wrapper">
+// 					<div className="hm-hero-btm-wrapper bg-[#040E36] pt-[100px] pb-[100px] relative">
+// 						<div className="container">
+// 							<div className="hm-hero-btm-text flex justify-between items-end">
+// 								<div className="hm-hero-btm-text-left w-[460px] text-[#fff]">
+// 									<h1 className="font-semibold h2">Building Brands People Choose First.</h1>
+
+// 									<p className="text-18 flex flex-col gap-[18px] py-[30px] text-[#C6C6C6]">
+// 										<span className="font-normal">
+// 											From original brand identities to custom-engineered digital products conceived from scratch, built to last.
+// 										</span>
+
+// 										<span className="font-semibold">Creativity That Businesses Can Measure.</span>
+// 									</p>
+
+// 									<Link
+// 										href="/Contact"
+// 										title="Start Your Project"
+// 										className="cyber-cta-btn group relative inline-flex h-[40px] items-center text-white transition-colors duration-200"
+// 									>
+// 										<span className="relative z-10 flex items-center pl-[20px] pr-[35px] text-14 tracking-[1px] website-link-text">
+// 											Start Your Project
+// 										</span>
+
+// 										<span className="cyber-pink-pixels" aria-hidden="true">
+// 											<span className="cyber-pink-box cyber-pink-lg" />
+// 											<span className="cyber-pink-box cyber-pink-sm" />
+// 										</span>
+// 									</Link>
+// 								</div>
+
+// 								<div className="hm-3d-model-artboard w-[500px] h-[500px] flex items-center justify-center absolute left-[50%] translate-x-[-50%] top-[-130px] overflow-visible z-[999]">
+// 									<div ref={illustrationRef} className="hero-illustration-transition flex h-full w-full items-center justify-center" >
+// 										<StageIllustration key={displayedSvgIndex} stageIndex={displayedSvgIndex} className={`h-full w-full object-contain ${HERO_STAGES[displayedSvgIndex]?.imageClass ?? ""}`} />
+// 									</div>
+// 								</div>
+
+
+// 								<div className="hm-hero-btm-text-right w-[459px]">
+// 									<p className="text-18 flex flex-col gap-[18px] text-[#C6C6C6]">
+// 										<span className="font-normal">
+// 											Most brands compete for attention. The memorable ones earn it. At RarePixels, we blend strategy, creativity, and technology to create digital experiences that people notice, trust, and return to.
+// 										</span>
+
+// 										<span className="font-normal">
+// 											Nothing off the shelf. Nothing assembled from parts that existed before you walked in. Everything built for you.
+// 										</span>
+
+// 										<span className="font-normal bg-[#ED0180]">
+// 											Nothing off the shelf. Nothing assembled from parts that existed before you walked in. Everything built for you.
+// 										</span>
+// 									</p>
+// 								</div>
+// 							</div>
+// 						</div>
+// 					</div>
+
+// 					<div className="hm-hero-text-wrapper relative overflow-hidden bg-white text-center pt-[152px] pb-[115px]">
+// 						<h2 className="h1 font-semibold disc-wave-title">
+// 							<DiscWaveText text={activeStage.title} />
+// 						</h2>
+
+// 						<div className="mt-[32px] hm-hero-subtitle-text">
+// 							<p ref={subtitleRef} className="text-18 font-normal">{activeStage.subtitle}</p>
+// 						</div>
+
+// 						<div ref={statsRef} className="hm-hero-stats absolute bottom-[59px] right-[160px] flex flex-col items-start w-[230px]">
+// 							<span className="h2 text-[#ed0180]">{activeStage.statsnumber}</span>
+// 							<p className="font-medium text-14">{activeStage.statsdesc}</p>
+// 						</div>
+// 					</div>
+// 				</div>
+// 			</div>
+// 		</section>
+// 	);
+// };
+
+// export default Hero;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./hero.css";
@@ -11,33 +513,36 @@ import UiSvg from "./HeroSvg/UiSvg";
 import WebSvg from "./HeroSvg/WebSvg";
 import { BrandSvg } from "./HeroSvg/BrandSvg";
 import SocialSvg from "./HeroSvg/SocialSvg";
+import { SvgShatterOverlay } from "./SvgShatterOverlay";
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface StageIllustrationProps {
 	stageIndex: number;
 	className?: string;
+	onAnimationComplete?: () => void;
 }
 
 const StageIllustration = ({
 	stageIndex,
 	className = "",
+	onAnimationComplete,
 }: StageIllustrationProps) => {
 	switch (stageIndex) {
 		case 0:
-			return <UiSvg className={className} />;
+			return <UiSvg className={className} onAnimationComplete={onAnimationComplete} />;
 
 		case 1:
-			return <WebSvg className={className} />;
+			return <WebSvg className={className} onAnimationComplete={onAnimationComplete} />;
 
 		case 2:
-			return <BrandSvg className={className} />;
+			return <BrandSvg className={className} onAnimationComplete={onAnimationComplete} />;
 
 		case 3:
-			return <SocialSvg className={className} />;
+			return <SocialSvg className={className} onAnimationComplete={onAnimationComplete} />;
 
 		default:
-			return <UiSvg className={className} />;
+			return <UiSvg className={className} onAnimationComplete={onAnimationComplete} />;
 	}
 };
 
@@ -67,7 +572,7 @@ const HERO_STAGES = [
 		subtitle: "Original marks, visual systems, and brand architectures conceived from scratch and owned entirely by you.",
 		imageClass: "brand-ui-svg",
 		statsnumber: "3300+",
-		statsdesc: "Hours of Brand Identity Design ",
+		statsdesc: "Hours of Brand Identity Design\u00A0",
 	},
 	{
 		index: 3,
@@ -258,15 +763,19 @@ const Hero = () => {
 	const [activeIndex, setActiveIndex] = useState<number>(0);
 	const currentIndexRef = useRef<number>(0);
 
-	// Controls which SVG is currently mounted
+	// Controls which SVG is currently mounted & whether its draw animation has completed
 	const [displayedSvgIndex, setDisplayedSvgIndex] = useState<number>(0);
+	const [isSvgAnimComplete, setIsSvgAnimComplete] = useState<boolean>(false);
 
 	const illustrationRef = useRef<HTMLDivElement>(null);
 	const illustrationTimelineRef = useRef<gsap.core.Timeline | null>(null);
 
 	const subtitleRef = useRef<HTMLParagraphElement>(null);
-
 	const statsRef = useRef<HTMLDivElement>(null);
+
+	const handleSvgAnimationComplete = useCallback(() => {
+		setIsSvgAnimComplete(true);
+	}, []);
 
 	useEffect(() => {
 		const section = sectionRef.current;
@@ -319,8 +828,8 @@ const Hero = () => {
 
 		gsap.fromTo(
 			subtitleRef.current,
-			{ y: 100, opacity: 0, },
-			{ y: 0, opacity: 1, duration: 2, ease: "power3.out", }
+			{ y: 100, opacity: 0 },
+			{ y: 0, opacity: 1, duration: 2, ease: "power3.out" }
 		);
 	}, [activeIndex]);
 
@@ -329,8 +838,8 @@ const Hero = () => {
 
 		gsap.fromTo(
 			statsRef.current,
-			{ y: 100, opacity: 0, },
-			{ y: 0, opacity: 1, duration: 2, ease: "power3.out", }
+			{ y: 100, opacity: 0 },
+			{ y: 0, opacity: 1, duration: 2, ease: "power3.out" }
 		);
 	}, [activeIndex]);
 
@@ -340,10 +849,11 @@ const Hero = () => {
 		if (!illustration) return;
 		if (activeIndex === displayedSvgIndex) return;
 
+		// Lock shatter interaction immediately when transitioning to a new SVG stage
+		setIsSvgAnimComplete(false);
 		illustrationTimelineRef.current?.kill();
 
 		const timeline = gsap.timeline();
-
 		illustrationTimelineRef.current = timeline;
 
 		timeline.to(illustration, {
@@ -353,7 +863,6 @@ const Hero = () => {
 			filter: "blur(8px)",
 			duration: 0.4,
 			ease: "power2.inOut",
-
 			onComplete: () => {
 				setDisplayedSvgIndex(activeIndex);
 
@@ -361,8 +870,16 @@ const Hero = () => {
 					if (!illustrationRef.current) return;
 					gsap.fromTo(
 						illustrationRef.current,
-						{ autoAlpha: 0, scale: 0.88, rotation: 10, filter: "blur(8px)", },
-						{ autoAlpha: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.65, ease: "power3.out", clearProps: "filter", }
+						{ autoAlpha: 0, scale: 0.88, rotation: 10, filter: "blur(8px)" },
+						{
+							autoAlpha: 1,
+							scale: 1,
+							rotation: 0,
+							filter: "blur(0px)",
+							duration: 0.65,
+							ease: "power3.out",
+							clearProps: "filter",
+						}
 					);
 				});
 			},
@@ -378,6 +895,14 @@ const Hero = () => {
 	return (
 		<section ref={sectionRef} id="first-section" className="home-hero overflow-x-clip">
 			<div ref={pinInnerRef} className="hm-hero-sticky-inner">
+				{/* Full-screen shatter canvas active ONLY after the current SVG finishes drawing */}
+				<SvgShatterOverlay
+					containerRef={pinInnerRef}
+					svgWrapperRef={illustrationRef}
+					enabled={isSvgAnimComplete}
+					stageKey={displayedSvgIndex}
+				/>
+
 				<div className="hm-hero-wrapper">
 					<div className="hm-hero-btm-wrapper bg-[#040E36] pt-[100px] pb-[100px] relative">
 						<div className="container">
@@ -407,52 +932,21 @@ const Hero = () => {
 											<span className="cyber-pink-box cyber-pink-sm" />
 										</span>
 									</Link>
-
-									{/* <div className="hm-hero-stats hm-hero-stats-mobile hidden flex items-start justify-between mt-[30px]">
-										<div className="hm-stat-card">
-											<div className="hm-stat-num flex items-center gap-[12px]">
-												<span className="h5 font-semibold text-[#ed0180]">100+</span>
-
-												<div className="w-[20px] h-[20px] object-contain">
-													<Image className="" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic1-graph.gif" alt="brand-transform" width={20} height={20} />
-												</div>
-											</div>
-
-											<p className="text-[12px] text-[#C6C6C6]">Brands Transformed</p>
-										</div>
-
-										<div className="hm-stat-card">
-											<div className="hm-stat-num flex items-center gap-[12px]">
-												<span className="h5 font-semibold text-[#ed0180]">6000+</span>
-
-												<div className="w-[20px] h-[20px] object-contain">
-													<Image className="" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic2-clock.gif" alt="brand-transform" width={20} height={20} />
-												</div>
-											</div>
-
-											<p className="text-[12px] text-[#C6C6C6]">Hours of Strategic Design</p>
-										</div>
-
-										<div className="hm-stat-card">
-											<div className="hm-stat-num flex items-center gap-[12px]">
-												<span className="h5 font-semibold text-[#ed0180]">50+</span>
-
-												<div className="w-[20px] h-[20px] object-contain">
-													<Image className="" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic3-engineer.gif" alt="brand-transform" width={20} height={20} />
-												</div>
-											</div>
-
-											<p className="text-[12px] text-[#C6C6C6]">Digital Products Engineered</p>
-										</div>
-									</div> */}
 								</div>
 
 								<div className="hm-3d-model-artboard w-[500px] h-[500px] flex items-center justify-center absolute left-[50%] translate-x-[-50%] top-[-130px] overflow-visible z-[999]">
-									<div ref={illustrationRef} className="hero-illustration-transition flex h-full w-full items-center justify-center" >
-										<StageIllustration key={displayedSvgIndex} stageIndex={displayedSvgIndex} className={`h-full w-full object-contain ${HERO_STAGES[displayedSvgIndex]?.imageClass ?? ""}`} />
+									<div
+										ref={illustrationRef}
+										className="hm-hero-svg-stage hero-illustration-transition flex h-full w-full items-center justify-center"
+									>
+										<StageIllustration
+											key={displayedSvgIndex}
+											stageIndex={displayedSvgIndex}
+											className={`hm-stage-svg h-full w-full object-contain ${HERO_STAGES[displayedSvgIndex]?.imageClass ?? ""}`}
+											onAnimationComplete={handleSvgAnimationComplete}
+										/>
 									</div>
 								</div>
-
 
 								<div className="hm-hero-btm-text-right w-[459px]">
 									<p className="text-18 flex flex-col gap-[18px] text-[#C6C6C6]">
@@ -468,44 +962,6 @@ const Hero = () => {
 											Rare Pixels designs and builds UI/UX, websites, apps, brand identities and social media. Every project starts with your goals, your audience and a blank page.
 										</span>
 									</p>
-
-									{/* <div className="hm-hero-stats hm-hero-stats-desktop flex items-start justify-between mt-[30px]">
-										<div className="hm-stat-card">
-											<div className="hm-stat-num flex items-center gap-[12px]">
-												<span className="h5 font-semibold text-[#ed0180]">100+</span>
-
-												<div className="w-[20px] h-[20px] object-contain">
-													<Image className="" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic1-graph.gif" alt="brand-transform" width={20} height={20} />
-												</div>
-											</div>
-
-											<p className="text-[12px] text-[#C6C6C6]">Brands Transformed</p>
-										</div>
-
-										<div className="hm-stat-card">
-											<div className="hm-stat-num flex items-center gap-[12px]">
-												<span className="h5 font-semibold text-[#ed0180]">6000+</span>
-
-												<div className="w-[20px] h-[20px] object-contain">
-													<Image className="" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic2-clock.gif" alt="brand-transform" width={20} height={20} />
-												</div>
-											</div>
-
-											<p className="text-[12px] text-[#C6C6C6]">Hours of Strategic Design</p>
-										</div>
-
-										<div className="hm-stat-card">
-											<div className="hm-stat-num flex items-center gap-[12px]">
-												<span className="h5 font-semibold text-[#ed0180]">50+</span>
-
-												<div className="w-[20px] h-[20px] object-contain">
-													<Image className="" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/hero/statistic3-engineer.gif" alt="brand-transform" width={20} height={20} />
-												</div>
-											</div>
-
-											<p className="text-[12px] text-[#C6C6C6]">Digital Products Engineered</p>
-										</div>
-									</div> */}
 								</div>
 							</div>
 						</div>

@@ -5,20 +5,20 @@ import { useSvgDrawAnimation } from "./useSvgDrawAnimation";
 
 interface WebSvgProps {
     className?: string;
+    onAnimationComplete?: () => void;
 }
 
-export default function WebSvg({
-    className = "",
-}: WebSvgProps) {
+export default function WebSvg({ className = "", onAnimationComplete }: WebSvgProps) {
     const svgRef = useRef<SVGSVGElement | null>(null);
 
     useSvgDrawAnimation(svgRef, {
         selector: ".web-arc",
-        drawDuration: 15,
-        drawStagger: 20,
-        fillDuration: 0.1,
-        fillStagger: 0.1,
-        removeStroke: true,
+        drawDuration: 2,
+        // drawStagger: 0.02,
+        fillDuration: 0.2,
+        fillStagger: 0,
+        removeStroke: false,
+        onComplete: onAnimationComplete,
         delay: 0.1,
     });
 

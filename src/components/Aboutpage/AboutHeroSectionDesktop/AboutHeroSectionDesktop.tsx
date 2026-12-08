@@ -182,7 +182,7 @@ export default function AboutHeroSectionDesktop() {
             imgSize = [img.naturalWidth || 1000, img.naturalHeight || 667];
             resize();
         };
-        img.src = "/images/glassy-neon.jpg";
+        img.src = "/images/about-us-team.png";
         // img.src = "https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-hero/about-hero-thumbnail.png";
 
         resize();

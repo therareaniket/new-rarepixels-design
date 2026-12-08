@@ -5,17 +5,19 @@ import { useSvgDrawAnimation } from "./useSvgDrawAnimation";
 
 interface SocialSvgProps {
     className?: string;
+    onAnimationComplete?: () => void;
 }
 
 export default function SocialSvg({
-    className = "",
+    className = "", onAnimationComplete
 }: SocialSvgProps) {
     const svgRef = useRef<SVGSVGElement | null>(null);
 
     useSvgDrawAnimation(svgRef, {
         selector: ".social-arc",
-        drawDuration: 4,
+        drawDuration: 2,
         drawStagger: 0.025,
+        onComplete: onAnimationComplete,
     });
 
     return (
