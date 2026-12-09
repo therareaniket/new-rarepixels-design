@@ -318,13 +318,13 @@ const ServicesSection = () => {
 											<span>Every line of code has a purpose. Every feature solves a problem. And every product is built with the flexibility to evolve as your business grows.</span>
 										</p>
 
-										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap bg-[#ed0180]">
-											<Link href="#" title="Web & Platform Engineering" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Web & Platform Engineering</Link>
+										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
+											<Link href="#" title="Web & Platform Engineering" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Web Engineering</Link>
 											<Link href="#" title="SaaS & Product Development" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">SaaS & Product Development</Link>
-											<Link href="#" title="E-commerce & Marketplace Builds" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">E-commerce & Marketplace Builds</Link>
+											<Link href="#" title="E-commerce & Marketplace Builds" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">E-commerce Builds</Link>
 											<Link href="#" title="Mobile App Development" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Mobile Apps</Link>
-											<Link href="#" title="API & Systems Integration" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">API & Systems Integration</Link>
-											<Link href="#" title="Progressive & Headless Web" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Progressive & Headless Web</Link>
+											<Link href="#" title="API & Systems Integration" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">API Integration</Link>
+											<Link href="#" title="Progressive & Headless Web" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">PWA & Headless Web</Link>
 											<Link href="#" title="AI Integration & Automation" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">AI & Automation</Link>
 										</div>
 									</div>
@@ -336,12 +336,12 @@ const ServicesSection = () => {
 											<span>From visual identity to the smallest brand detail, every element works together to tell a consistent story. So your brand doesn’t just show up. It stands out, connects with the right people, and stays with them.  </span>
 										</p>
 
-										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap bg-[#ed0180]">
-											<Link href="#" title="Brand Strategy & Positioning" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Brand Strategy & Positioning</Link>
-											<Link href="#" title="Visual Identity Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Visual Identity Design</Link>
-											<Link href="#" title="Brand Architecture & Guidelines" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Brand Architecture & Guidelines</Link>
-											<Link href="#" title="Packaging & Product Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Packaging & Product Design</Link>
-											<Link href="#" title="Rebranding & Brand Evolution" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Rebranding & Brand Evolution</Link>
+										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
+											<Link href="#" title="Brand Strategy & Positioning" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Brand Strategy</Link>
+											<Link href="#" title="Visual Identity Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Visual Identity</Link>
+											<Link href="#" title="Brand Architecture & Guidelines" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Brand Guidelines</Link>
+											<Link href="#" title="Packaging & Product Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Packaging Design</Link>
+											<Link href="#" title="Rebranding & Brand Evolution" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Rebranding</Link>
 											<Link href="#" title="Presentation & Collateral Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Brand Collateral</Link>
 											<Link href="#" title="Graphics & Print Media Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full ">Print & Graphic Design</Link>
 										</div>

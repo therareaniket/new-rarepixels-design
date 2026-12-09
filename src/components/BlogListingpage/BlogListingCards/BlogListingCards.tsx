@@ -32,7 +32,7 @@ const BlogListingCards = () => {
 		return blogs.filter((blog) => blog.category === selectedCategory);
 	}, [selectedCategory]);
 
-	useLayoutEffect(() => {
+useLayoutEffect(() => {
 		const section = sectionRef.current;
 		const tabWrapper = tabWrapperRef.current;
 
@@ -46,6 +46,8 @@ const BlogListingCards = () => {
 		let lastWrapperHeight = -1;
 		let lastMobileState = isMobile();
 		let resizeRafId: number | null = null;
+		let rafId1: number | null = null;
+		let rafId2: number | null = null;
 
 		const calculateBottomTop = (bottomGap: number) => {
 			const wrapperHeight = tabWrapper.offsetHeight;
@@ -69,6 +71,22 @@ const BlogListingCards = () => {
 				"--tab-bottom-space",
 				`${wrapperHeight + gap + SAFETY_GAP}px`
 			);
+		};
+
+		// 1. Add syncActiveState here (inside useLayoutEffect, before gsap.context)
+		const syncActiveState = (self: ScrollTrigger) => {
+			updateBottomSpace(true);
+
+			if (self.isActive) {
+				hasReachedStickyPosition = true;
+				currentBottomGap = getBottomGap();
+				gsap.set(tabWrapper, {
+					top: calculateBottomTop(currentBottomGap),
+				});
+			} else if (self.scroll() <= self.start) {
+				hasReachedStickyPosition = false;
+				gsap.set(tabWrapper, { top: 0 });
+			}
 		};
 
 		const handleResize = () => {
@@ -143,7 +161,23 @@ const BlogListingCards = () => {
 			});
 
 			tabScrollTriggerRef.current = scrollTrigger;
+
+			// 2. Reset scroll if entering from a lower section and sync initial state
+			if (!window.location.hash && window.scrollY > 0) {
+				window.scrollTo({ top: 0, behavior: "auto" });
+			}
+			syncActiveState(scrollTrigger);
 		}, section);
+
+		// 3. Re-sync after route transition layout settles
+		rafId1 = window.requestAnimationFrame(() => {
+			rafId2 = window.requestAnimationFrame(() => {
+				ScrollTrigger.refresh();
+				if (tabScrollTriggerRef.current) {
+					syncActiveState(tabScrollTriggerRef.current);
+				}
+			});
+		});
 
 		window.addEventListener("resize", handleResize, { passive: true });
 		window.visualViewport?.addEventListener("resize", handleResize, { passive: true });
@@ -154,6 +188,12 @@ const BlogListingCards = () => {
 
 			if (resizeRafId !== null) {
 				window.cancelAnimationFrame(resizeRafId);
+			}
+			if (rafId1 !== null) {
+				window.cancelAnimationFrame(rafId1);
+			}
+			if (rafId2 !== null) {
+				window.cancelAnimationFrame(rafId2);
 			}
 			if (scrollResetTimerRef.current !== null) {
 				window.clearTimeout(scrollResetTimerRef.current);

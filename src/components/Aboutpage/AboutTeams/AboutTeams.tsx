@@ -81,7 +81,7 @@ const AboutTeams = () => {
                                                 </div>
                                             </div>
 
-                                            <div className="abt-author-image relative z-[2]">
+                                            <div className="abt-author-image relative z-[-1]">
                                                 <Image src={member.image} alt={member.name} width={417} height={516} draggable={false} />
                                             </div>
                                         </div>

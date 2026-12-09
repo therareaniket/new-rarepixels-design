@@ -1,6 +1,7 @@
 import ScrollToTopButton from "@/components/Global/ScrollToTop/ScrollToTopButton";
 import About from "@/components/Homepage/About/About";
 import Blog from "@/components/Homepage/Blog/Blog";
+import Clientele from "@/components/Homepage/Clientele/Clientele";
 import FAQ from "@/components/Homepage/FAQ/FAQ";
 import GooeyHero from "@/components/Homepage/GooeyHero/GooeyHero";
 import Hero from "@/components/Homepage/Hero/Hero";
@@ -20,6 +21,7 @@ export default function Home() {
             <Hero />   
             {/* <GooeyHero /> */}
             <Testimonials />
+            <Clientele />
             <About />
             <Services />
             <Industries />

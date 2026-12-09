@@ -28,7 +28,9 @@
 .tablet-mobile-structure { display: none; }
 
 
-
+@media (max-width: 1799px) {
+    /* .timeline-desktop-image-art { width: 205px; height: 205px; }  */
+}
 
 @media (max-width: 1599px) {
     .year-timeline-line { margin-top: 120px; }

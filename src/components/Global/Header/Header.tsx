@@ -184,7 +184,7 @@ const Header = () => {
 
                             <div className="mm-services-link my-[30px] py-[30px] border-y-[1px] border-[#D9D9D9] flex justify-between">
                                 <div className="sub-service-list w-[330px] flex gap-[10px]">
-                                    <span className="block link-icon flex justify-center items-center w-[52px] h-[52px] rounded-[20px] bg-[#ECF2EC]"><span className="mm-icon icon-draw"></span></span>
+                                    <span className="block link-icon flex justify-center items-center w-[52px] h-[52px] rounded-[20px] bg-[#ECF2EC]" style={linkStyleIcon('/Servicesdetail/ui-ux-design')}><span className="mm-icon icon-draw"></span></span>
 
                                     <div className="link-info">
                                         <p className="mm-service-title text-18 h-[52px] font-medium flex items-center"><Link href="/Servicesdetail/ui-ux-design" onClick={closeMegaMenu} style={linkStyle('/Servicesdetail/ui-ux-design')}>UI/UX Design</Link></p>

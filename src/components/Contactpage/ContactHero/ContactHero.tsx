@@ -231,7 +231,7 @@ const ContactHero = () => {
             <div className="container">
                 <div className="contact-title-wrapper pt-[60px] pb-[40px] flex items-center justify-between">
                     <div className="contact-title-left">
-                        <h1 className="w-[838px]">
+                        <h1 className="text-90 w-[838px]">
                             Something Great In Mind? <span>Let&apos;s Build It.</span>
                         </h1>
                     </div>

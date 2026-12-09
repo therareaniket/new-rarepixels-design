@@ -29,11 +29,11 @@ const ServiceHero = () => {
                         </div>
 
                         <div className="services-hero-right w-[744px]">
-                            <h1 className='text-[white]'>Your <span className='text-[#ED0180]'>Brand</span> Needs to Move Forward.</h1>
+                            <h1 className='text-90 text-[white]'>Your <span className='text-[#ED0180]'>Brand</span> Needs to Move Forward.</h1>
 
                             <p className='text-18 font-normal text-[white] mt-[30px] services-hero-subtitile'>From brand identity and digital design to development and social media, we bring strategy and creativity together to build solutions that solve real problems and create meaningful business impact.</p>
                            
-                            <p className='text-18 font-normal text-[white] mt-[30px] services-hero-subtitile bg-[#ed0180]'>Rare Pixels offers UI/UX design, web and app development, brand identity design and social media management. Every project is made for one business.</p>
+                            <p className='text-18 font-normal text-[white] mt-[30px] services-hero-subtitile'>Rare Pixels offers UI/UX design, web and app development, brand identity design and social media management. Every project is made for one business.</p>
 
                             <div className="services-hero-left services-hero-video-tablet hidden w-[790] h-[760px]">
                                 <video className='services-video' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-listing/globe-video-4.mp4" autoPlay muted loop playsInline width={790} height={760}></video>

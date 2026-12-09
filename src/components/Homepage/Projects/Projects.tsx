@@ -142,7 +142,7 @@ export default function Projects() {
 
                     <div className="active-project-name flex flex-wrap gap-2">
                         {PROJECT_DATA[settledIndex].servicesChip.split(",").map((chip, i) => (
-                            <span key={i} className="inline-block bg-[#ED0180] text-white font-semibold px-[14px] py-[6px] rounded-[18px] text-18">
+                            <span key={i} className="inline-block border border-[#ed0180] text-white font-semibold px-[14px] py-[6px] rounded-[18px] text-18">
                                 {chip.trim()}
                             </span>
                         ))}
@@ -207,7 +207,7 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(({ project, ind
 
             <div className={`absolute left-[20px] bottom-[20px] flex flex-wrap gap-2 z-10 active-project-chip-wrapper transition-all duration-500 ease-in-out ${isActive ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-2 pointer-events-none"}`}>
                 {project.servicesChip.split(",").map((chip, i) => (
-                    <span key={i} className="bg-[#ED0180] text-white font-semibold px-[14px] py-[6px] rounded-[18px] text-18">
+                    <span key={i} className="project-section-name-chip bg-[#ed0180] text-white mix-blend-difference font-semibold px-[14px] py-[6px] rounded-[18px] text-18">
                         {chip.trim()}
                     </span>
                 ))}

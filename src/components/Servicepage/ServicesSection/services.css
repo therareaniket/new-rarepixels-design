@@ -395,4 +395,15 @@
     .services-section-wrapper { gap: 0; }
 }
 
+@media (max-width: 374px) and (max-height: 670px) { 
+    .services-element-wrapper { width: 230px; height: 230px; }
+    .services-text-pointers h2 { font-size: 24px; line-height: 32px; }
+
+    .services-text-wrapper { height: 410px; }
+    .services-section-wrapper { gap: 0; }
+
+    .services-circle-wrapper { --circle-size: 400px; --number-distance: calc((var(--circle-size) / 2) + 28px); top: -329px; }
+    .services-element-wrapper { width: 190px; height: 190px; }
+}
+
 @media (max-width: 359px) { }
