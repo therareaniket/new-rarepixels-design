@@ -321,7 +321,7 @@ export default function AboutTimeline() {
 
                                     <div className="details-info-text">
                                         <div className="timeline-desktop-image-art">
-                                            <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/element_202_new.svg" alt="timeline-2024" width={290} height={170} draggable={false} className="timeline-image"></Image>
+                                            <Image src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-timeline/element_2025_new.svg" alt="timeline-2024" width={290} height={170} draggable={false} className="timeline-image"></Image>
                                         </div>
 
                                         <p className="text-18 text-white">Every project brought new challenges, fresh perspectives, and valuable opportunities to grow. As RarePixels expanded its reach, we continued refining our approach and strengthening our expertise across multiple disciplines. The trust placed in us by growing brands allowed us to take on more ambitious projects, and create experiences that combined creativity, strategy, and technology.</p>
