@@ -1,6 +1,6 @@
 // "use client";
 
-// import { useEffect, useRef, useState } from "react";
+// import { useCallback, useEffect, useRef, useState } from "react";
 // import Link from "next/link";
 // import gsap from "gsap";
 // import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,33 +10,39 @@
 // import WebSvg from "./HeroSvg/WebSvg";
 // import { BrandSvg } from "./HeroSvg/BrandSvg";
 // import SocialSvg from "./HeroSvg/SocialSvg";
+// import {
+// 	SvgShatterOverlay,
+// 	type SvgShatterOverlayHandle,
+// } from "./SvgShatterOverlay";
 
 // gsap.registerPlugin(ScrollTrigger);
 
 // interface StageIllustrationProps {
 // 	stageIndex: number;
 // 	className?: string;
+// 	onAnimationComplete?: () => void;
 // }
 
 // const StageIllustration = ({
 // 	stageIndex,
 // 	className = "",
+// 	onAnimationComplete,
 // }: StageIllustrationProps) => {
 // 	switch (stageIndex) {
 // 		case 0:
-// 			return <UiSvg className={className} />;
+// 			return <UiSvg className={className} onAnimationComplete={onAnimationComplete} />;
 
 // 		case 1:
-// 			return <WebSvg className={className} />;
+// 			return <WebSvg className={className} onAnimationComplete={onAnimationComplete} />;
 
 // 		case 2:
-// 			return <BrandSvg className={className} />;
+// 			return <BrandSvg className={className} onAnimationComplete={onAnimationComplete} />;
 
 // 		case 3:
-// 			return <SocialSvg className={className} />;
+// 			return <SocialSvg className={className} onAnimationComplete={onAnimationComplete} />;
 
 // 		default:
-// 			return <UiSvg className={className} />;
+// 			return <UiSvg className={className} onAnimationComplete={onAnimationComplete} />;
 // 	}
 // };
 
@@ -66,7 +72,7 @@
 // 		subtitle: "Original marks, visual systems, and brand architectures conceived from scratch and owned entirely by you.",
 // 		imageClass: "brand-ui-svg",
 // 		statsnumber: "3300+",
-// 		statsdesc: "Hours of Brand Identity Design ",
+// 		statsdesc: "Hours of Brand Identity Design\u00A0",
 // 	},
 // 	{
 // 		index: 3,
@@ -253,19 +259,47 @@
 // const Hero = () => {
 // 	const sectionRef = useRef<HTMLElement>(null);
 // 	const pinInnerRef = useRef<HTMLDivElement>(null);
+// 	const shatterOverlayRef = useRef<SvgShatterOverlayHandle | null>(null);
 
 // 	const [activeIndex, setActiveIndex] = useState<number>(0);
-// 	const currentIndexRef = useRef<number>(0);
+// 	const committedIndexRef = useRef<number>(0);
+// 	const targetIndexRef = useRef<number>(0);
+// 	const pendingScrollSwapRef = useRef<boolean>(false);
 
-// 	// Controls which SVG is currently mounted
+// 	// Controls which SVG is currently mounted & whether its draw + entrance animations have completed
 // 	const [displayedSvgIndex, setDisplayedSvgIndex] = useState<number>(0);
+// 	const [isSvgAnimComplete, setIsSvgAnimComplete] = useState<boolean>(false);
+
+// 	const isDrawCompleteRef = useRef<boolean>(false);
+// 	const isEntranceCompleteRef = useRef<boolean>(true);
 
 // 	const illustrationRef = useRef<HTMLDivElement>(null);
 // 	const illustrationTimelineRef = useRef<gsap.core.Timeline | null>(null);
 
 // 	const subtitleRef = useRef<HTMLParagraphElement>(null);
-
 // 	const statsRef = useRef<HTMLDivElement>(null);
+
+// 	const syncSvgReadyState = useCallback(() => {
+// 		if (isDrawCompleteRef.current && isEntranceCompleteRef.current) {
+// 			setIsSvgAnimComplete(true);
+// 		}
+// 	}, []);
+
+// 	const handleSvgAnimationComplete = useCallback(() => {
+// 		isDrawCompleteRef.current = true;
+// 		syncSvgReadyState();
+// 	}, [syncSvgReadyState]);
+
+// 	const handleReassembleComplete = useCallback(() => {
+// 		if (!pendingScrollSwapRef.current) return;
+// 		pendingScrollSwapRef.current = false;
+
+// 		const nextStage = targetIndexRef.current;
+// 		if (nextStage !== committedIndexRef.current) {
+// 			committedIndexRef.current = nextStage;
+// 			setActiveIndex(nextStage);
+// 		}
+// 	}, []);
 
 // 	useEffect(() => {
 // 		const section = sectionRef.current;
@@ -289,9 +323,24 @@
 // 						Math.max(0, Math.floor(clampedProgress * total))
 // 					);
 
-// 					if (nextIndex !== currentIndexRef.current) {
-// 						currentIndexRef.current = nextIndex;
-// 						setActiveIndex(nextIndex);
+// 					targetIndexRef.current = nextIndex;
+
+// 					if (pendingScrollSwapRef.current) {
+// 						return;
+// 					}
+
+// 					if (nextIndex !== committedIndexRef.current) {
+// 						const currentlyShattered =
+// 							shatterOverlayRef.current?.isShattered() ?? false;
+
+// 						if (currentlyShattered) {
+// 							// Hold heading, subtitle, stats, and SVG on current stage until shards gather back
+// 							pendingScrollSwapRef.current = true;
+// 							shatterOverlayRef.current?.forceReassemble();
+// 						} else {
+// 							committedIndexRef.current = nextIndex;
+// 							setActiveIndex(nextIndex);
+// 						}
 // 					}
 // 				},
 // 			});
@@ -318,8 +367,8 @@
 
 // 		gsap.fromTo(
 // 			subtitleRef.current,
-// 			{ y: 100, opacity: 0, },
-// 			{ y: 0, opacity: 1, duration: 2, ease: "power3.out", }
+// 			{ y: 100, opacity: 0 },
+// 			{ y: 0, opacity: 1, duration: 2, ease: "power3.out", overwrite: "auto" }
 // 		);
 // 	}, [activeIndex]);
 
@@ -328,8 +377,8 @@
 
 // 		gsap.fromTo(
 // 			statsRef.current,
-// 			{ y: 100, opacity: 0, },
-// 			{ y: 0, opacity: 1, duration: 2, ease: "power3.out", }
+// 			{ y: 100, opacity: 0 },
+// 			{ y: 0, opacity: 1, duration: 2, ease: "power3.out", overwrite: "auto" }
 // 		);
 // 	}, [activeIndex]);
 
@@ -339,10 +388,13 @@
 // 		if (!illustration) return;
 // 		if (activeIndex === displayedSvgIndex) return;
 
+// 		// Lock shatter interaction immediately when transitioning to a new SVG stage
+// 		isDrawCompleteRef.current = false;
+// 		isEntranceCompleteRef.current = false;
+// 		setIsSvgAnimComplete(false);
 // 		illustrationTimelineRef.current?.kill();
 
 // 		const timeline = gsap.timeline();
-
 // 		illustrationTimelineRef.current = timeline;
 
 // 		timeline.to(illustration, {
@@ -352,7 +404,6 @@
 // 			filter: "blur(8px)",
 // 			duration: 0.4,
 // 			ease: "power2.inOut",
-
 // 			onComplete: () => {
 // 				setDisplayedSvgIndex(activeIndex);
 
@@ -360,8 +411,20 @@
 // 					if (!illustrationRef.current) return;
 // 					gsap.fromTo(
 // 						illustrationRef.current,
-// 						{ autoAlpha: 0, scale: 0.88, rotation: 10, filter: "blur(8px)", },
-// 						{ autoAlpha: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.65, ease: "power3.out", clearProps: "filter", }
+// 						{ autoAlpha: 0, scale: 0.88, rotation: 10, filter: "blur(8px)" },
+// 						{
+// 							autoAlpha: 1,
+// 							scale: 1,
+// 							rotation: 0,
+// 							filter: "blur(0px)",
+// 							duration: 0.65,
+// 							ease: "power3.out",
+// 							clearProps: "filter",
+// 							onComplete: () => {
+// 								isEntranceCompleteRef.current = true;
+// 								syncSvgReadyState();
+// 							},
+// 						}
 // 					);
 // 				});
 // 			},
@@ -370,13 +433,23 @@
 // 		return () => {
 // 			timeline.kill();
 // 		};
-// 	}, [activeIndex, displayedSvgIndex]);
+// 	}, [activeIndex, displayedSvgIndex, syncSvgReadyState]);
 
 // 	const activeStage = HERO_STAGES[activeIndex] ?? HERO_STAGES[0];
 
 // 	return (
 // 		<section ref={sectionRef} id="first-section" className="home-hero overflow-x-clip">
 // 			<div ref={pinInnerRef} className="hm-hero-sticky-inner">
+// 				{/* Full-screen shatter canvas active ONLY after the current SVG finishes drawing */}
+// 				<SvgShatterOverlay
+// 					ref={shatterOverlayRef}
+// 					containerRef={pinInnerRef}
+// 					svgWrapperRef={illustrationRef}
+// 					enabled={isSvgAnimComplete}
+// 					stageKey={displayedSvgIndex}
+// 					onReassembleComplete={handleReassembleComplete}
+// 				/>
+
 // 				<div className="hm-hero-wrapper">
 // 					<div className="hm-hero-btm-wrapper bg-[#040E36] pt-[100px] pb-[100px] relative">
 // 						<div className="container">
@@ -409,11 +482,18 @@
 // 								</div>
 
 // 								<div className="hm-3d-model-artboard w-[500px] h-[500px] flex items-center justify-center absolute left-[50%] translate-x-[-50%] top-[-130px] overflow-visible z-[999]">
-// 									<div ref={illustrationRef} className="hero-illustration-transition flex h-full w-full items-center justify-center" >
-// 										<StageIllustration key={displayedSvgIndex} stageIndex={displayedSvgIndex} className={`h-full w-full object-contain ${HERO_STAGES[displayedSvgIndex]?.imageClass ?? ""}`} />
+// 									<div
+// 										ref={illustrationRef}
+// 										className="hm-hero-svg-stage hero-illustration-transition flex h-full w-full items-center justify-center"
+// 									>
+// 										<StageIllustration
+// 											key={displayedSvgIndex}
+// 											stageIndex={displayedSvgIndex}
+// 											className={`hm-stage-svg h-full w-full object-contain ${HERO_STAGES[displayedSvgIndex]?.imageClass ?? ""}`}
+// 											onAnimationComplete={handleSvgAnimationComplete}
+// 										/>
 // 									</div>
 // 								</div>
-
 
 // 								<div className="hm-hero-btm-text-right w-[459px]">
 // 									<p className="text-18 flex flex-col gap-[18px] text-[#C6C6C6]">
@@ -426,7 +506,7 @@
 // 										</span>
 
 // 										<span className="font-normal bg-[#ED0180]">
-// 											Nothing off the shelf. Nothing assembled from parts that existed before you walked in. Everything built for you.
+// 											Rare Pixels designs and builds UI/UX, websites, apps, brand identities and social media. Every project starts with your goals, your audience and a blank page.
 // 										</span>
 // 									</p>
 // 								</div>
@@ -501,6 +581,23 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -513,7 +610,10 @@ import UiSvg from "./HeroSvg/UiSvg";
 import WebSvg from "./HeroSvg/WebSvg";
 import { BrandSvg } from "./HeroSvg/BrandSvg";
 import SocialSvg from "./HeroSvg/SocialSvg";
-import { SvgShatterOverlay } from "./SvgShatterOverlay";
+import {
+	SvgShatterOverlay,
+	type SvgShatterOverlayHandle,
+} from "./SvgShatterOverlay";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -759,13 +859,23 @@ const DiscWaveText = ({ text }: { text: string }) => {
 const Hero = () => {
 	const sectionRef = useRef<HTMLElement>(null);
 	const pinInnerRef = useRef<HTMLDivElement>(null);
+	const shatterOverlayRef = useRef<SvgShatterOverlayHandle | null>(null);
 
+	// Immediate stage index for heading, subtitle, and stats
 	const [activeIndex, setActiveIndex] = useState<number>(0);
 	const currentIndexRef = useRef<number>(0);
 
-	// Controls which SVG is currently mounted & whether its draw animation has completed
+	// Gated target stage index for the SVG (waits for reassembly when shattered)
+	const [svgTargetIndex, setSvgTargetIndex] = useState<number>(0);
+	const svgTargetIndexRef = useRef<number>(0);
+	const pendingSvgSwapRef = useRef<boolean>(false);
+
+	// Controls which SVG is currently mounted & whether its draw + entrance animations have completed
 	const [displayedSvgIndex, setDisplayedSvgIndex] = useState<number>(0);
 	const [isSvgAnimComplete, setIsSvgAnimComplete] = useState<boolean>(false);
+
+	const isDrawCompleteRef = useRef<boolean>(false);
+	const isEntranceCompleteRef = useRef<boolean>(true);
 
 	const illustrationRef = useRef<HTMLDivElement>(null);
 	const illustrationTimelineRef = useRef<gsap.core.Timeline | null>(null);
@@ -773,8 +883,24 @@ const Hero = () => {
 	const subtitleRef = useRef<HTMLParagraphElement>(null);
 	const statsRef = useRef<HTMLDivElement>(null);
 
+	const syncSvgReadyState = useCallback(() => {
+		if (isDrawCompleteRef.current && isEntranceCompleteRef.current) {
+			setIsSvgAnimComplete(true);
+		}
+	}, []);
+
 	const handleSvgAnimationComplete = useCallback(() => {
-		setIsSvgAnimComplete(true);
+		isDrawCompleteRef.current = true;
+		syncSvgReadyState();
+	}, [syncSvgReadyState]);
+
+	const handleReassembleComplete = useCallback(() => {
+		if (!pendingSvgSwapRef.current) return;
+		pendingSvgSwapRef.current = false;
+
+		const latestStage = currentIndexRef.current;
+		svgTargetIndexRef.current = latestStage;
+		setSvgTargetIndex(latestStage);
 	}, []);
 
 	useEffect(() => {
@@ -801,7 +927,26 @@ const Hero = () => {
 
 					if (nextIndex !== currentIndexRef.current) {
 						currentIndexRef.current = nextIndex;
+						// Update heading, subtitle, and stats immediately on scroll
 						setActiveIndex(nextIndex);
+
+						if (pendingSvgSwapRef.current) {
+							return;
+						}
+
+						if (nextIndex !== svgTargetIndexRef.current) {
+							const currentlyShattered =
+								shatterOverlayRef.current?.isShattered() ?? false;
+
+							if (currentlyShattered) {
+								// Hold only the SVG swap until shattered pieces gather back
+								pendingSvgSwapRef.current = true;
+								shatterOverlayRef.current?.forceReassemble();
+							} else {
+								svgTargetIndexRef.current = nextIndex;
+								setSvgTargetIndex(nextIndex);
+							}
+						}
 					}
 				},
 			});
@@ -829,7 +974,7 @@ const Hero = () => {
 		gsap.fromTo(
 			subtitleRef.current,
 			{ y: 100, opacity: 0 },
-			{ y: 0, opacity: 1, duration: 2, ease: "power3.out" }
+			{ y: 0, opacity: 1, duration: 2, ease: "power3.out", overwrite: "auto" }
 		);
 	}, [activeIndex]);
 
@@ -839,17 +984,36 @@ const Hero = () => {
 		gsap.fromTo(
 			statsRef.current,
 			{ y: 100, opacity: 0 },
-			{ y: 0, opacity: 1, duration: 2, ease: "power3.out" }
+			{ y: 0, opacity: 1, duration: 2, ease: "power3.out", overwrite: "auto" }
 		);
 	}, [activeIndex]);
 
 	useEffect(() => {
 		const illustration = illustrationRef.current;
-
 		if (!illustration) return;
-		if (activeIndex === displayedSvgIndex) return;
+
+		if (svgTargetIndex === displayedSvgIndex) {
+			// If user scrolled back to the currently displayed SVG mid-exit, restore it cleanly
+			illustrationTimelineRef.current?.kill();
+			gsap.to(illustration, {
+				autoAlpha: 1,
+				scale: 1,
+				rotation: 0,
+				filter: "blur(0px)",
+				duration: 0.35,
+				ease: "power2.out",
+				clearProps: "filter",
+				onComplete: () => {
+					isEntranceCompleteRef.current = true;
+					syncSvgReadyState();
+				},
+			});
+			return;
+		}
 
 		// Lock shatter interaction immediately when transitioning to a new SVG stage
+		isDrawCompleteRef.current = false;
+		isEntranceCompleteRef.current = false;
 		setIsSvgAnimComplete(false);
 		illustrationTimelineRef.current?.kill();
 
@@ -864,7 +1028,7 @@ const Hero = () => {
 			duration: 0.4,
 			ease: "power2.inOut",
 			onComplete: () => {
-				setDisplayedSvgIndex(activeIndex);
+				setDisplayedSvgIndex(svgTargetIndex);
 
 				requestAnimationFrame(() => {
 					if (!illustrationRef.current) return;
@@ -879,6 +1043,10 @@ const Hero = () => {
 							duration: 0.65,
 							ease: "power3.out",
 							clearProps: "filter",
+							onComplete: () => {
+								isEntranceCompleteRef.current = true;
+								syncSvgReadyState();
+							},
 						}
 					);
 				});
@@ -888,7 +1056,7 @@ const Hero = () => {
 		return () => {
 			timeline.kill();
 		};
-	}, [activeIndex, displayedSvgIndex]);
+	}, [svgTargetIndex, displayedSvgIndex, syncSvgReadyState]);
 
 	const activeStage = HERO_STAGES[activeIndex] ?? HERO_STAGES[0];
 
@@ -897,10 +1065,12 @@ const Hero = () => {
 			<div ref={pinInnerRef} className="hm-hero-sticky-inner">
 				{/* Full-screen shatter canvas active ONLY after the current SVG finishes drawing */}
 				<SvgShatterOverlay
+					ref={shatterOverlayRef}
 					containerRef={pinInnerRef}
 					svgWrapperRef={illustrationRef}
 					enabled={isSvgAnimComplete}
 					stageKey={displayedSvgIndex}
+					onReassembleComplete={handleReassembleComplete}
 				/>
 
 				<div className="hm-hero-wrapper">

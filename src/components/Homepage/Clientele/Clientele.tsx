@@ -8,9 +8,9 @@ const Clientele = () => {
         <section className="section clientele-section" style={{ paddingTop: 0 }}>
             <div className="container relative">
                 <div className="clientele-text absolute top-[0]">
-                    <h2 className="font-semibold">Discover Our Valued Clients</h2>
+                    <h2 className="font-semibold">Brands We Partnered With Last Year</h2>
 
-                    {/* <p className="text-18 font-normal w-[585px] mt-[20px]">Anybody can talk about creativity. Our clients tell the story better. Behind every successful outcome is a partnership built on trust, collaboration, and shared ambition.</p> */}
+                    <p className="text-18 font-normal w-[585px] mt-[20px]">A selection of the businesses Rare Pixels designed and built for over the past year, across UI/UX, development, branding and social media.</p>
                 </div>
 
                 <div className="clientele-logos-wrapper clientele-logos-desktop flex items-end">

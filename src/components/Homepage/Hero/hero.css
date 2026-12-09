@@ -3,15 +3,12 @@
 .hm-hero-btm-wrapper { height: calc(100vh - 413px); }
 
 .home-hero { display: flex; flex-direction: column; justify-content: flex-end; }
-/* .hm-hero-sticky-inner { height: 100vh; }  */
 .home-hero .hm-hero-wrapper { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .disc-wave-title { font-size: 90px; line-height: 1; margin-bottom: 0; }
 .hm-hero-text-wrapper h2 { font-weight: bolder; }
 
-/* .disc-wave-title { font-weight: 500; } */
-/* .hero-ui-svg { width: 80%; } */
-.web-ui-svg { width: 75%; rotate: 20deg; }
-/* .web-ui-svg { width: 75%; } */
+
+.web-ui-svg { width: 75%; }
 .brand-ui-svg { width: 75%; }
 .social-ui-svg { width: 85%; }
 
