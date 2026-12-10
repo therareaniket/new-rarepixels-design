@@ -335,6 +335,7 @@
 //         startLoop();
 //       } else if (fastScrollReturn) {
 //         state.forceReturning = false;
+//         state.lockedForScroll = false;
 //         setDomSvgHidden(false);
 //         onReassembleCompleteRef.current?.();
 //       }
@@ -711,6 +712,7 @@
 //       if (!anyActive && state.domHidden) {
 //         const wasForcedScrollReturn = state.forceReturning;
 //         state.forceReturning = false;
+//         state.lockedForScroll = false;
 //         setDomSvgHidden(false);
 
 //         if (wasForcedScrollReturn) {
@@ -996,8 +998,6 @@
 
 
 
-
-
 "use client";
 
 import {
@@ -1175,7 +1175,7 @@ export const SvgShatterOverlay = forwardRef<
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    // Reset DOM SVG visibility & clear canvas whenever locked or stage changes
+    // Reset DOM SVG visibility & clear canvas whenever paused, locked, or stage changes
     if (svgEl) {
       svgEl.style.opacity = "1";
     }
@@ -1186,7 +1186,7 @@ export const SvgShatterOverlay = forwardRef<
       forceReassemble: () => {},
     };
 
-    // Strictly do not initialize shatter physics until draw & entrance animations complete
+    // Do not initialize shatter physics when paused (< 1000px) or before draw/entrance animations finish
     if (!enabled || !svgEl) {
       return;
     }

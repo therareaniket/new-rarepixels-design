@@ -15,10 +15,11 @@ export default function UiSvg({
 
     useSvgDrawAnimation(svgRef, {
         selector: "path",
-        drawDuration: 1,
+        // drawDuration: 1,
+        drawDuration: window.innerWidth <= 1000 ? 5: 1,
         drawStagger: 0,
-        fillDuration: 0.5,
-        fillStagger: 0,
+        fillDuration: window.innerWidth <= 1000 ? 0.5 : 0.5,
+        fillStagger: window.innerWidth <= 1000 ? 0.2 : 0,
         onComplete: onAnimationComplete,
         // fillStart: "-=0.8", 
     });
