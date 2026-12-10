@@ -145,8 +145,6 @@
     .details-info-text div { width: 450px; }
 
     .year-detail-info .h4 { width: 100%; }
-
-
 }
 
 
@@ -240,6 +238,16 @@
     .timeline-image-art img { height: auto !important; }
 }
 
-/* @media (max-width: 374px) { .timeline-image-art img { width: 280px !important; } } */
+@media (max-width: 374px)  and (max-height: 670px) {  
+    .timeline-subtitles { margin-top: 12px; }
+    .year-description-tablet .timeline-year-title { font-size: 22px; }
+
+    .timeline-image-art { width: 60% !important; height: auto; margin: 0 auto; }
+    .year-description-tablet .year-detail-info { height: 460px; }
+    /* .details-info-text p { font-size: 12px; line-height: 16px; } */
+    .year-description-tablet .details-info-text { gap: 10px !important; }
+}
+
+@media (max-width: 374px) {  }
 
 @media (max-width: 359px) {}

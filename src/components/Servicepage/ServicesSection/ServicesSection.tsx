@@ -43,7 +43,8 @@ const ServicesSection = () => {
 
 			const transitions = contentPanels.length - 1;
 			const holdDuration = 0.2; // adjust to control how long the final state lingers during scroll
-			const sectionColors = ["#D5D8E2", "#FBF9E9", "#FCD4E9", "#F5F8F5", "#D5D8E2"];
+			// const sectionColors = ["#D5D8E2", "#FBF9E9", "#FCD4E9", "#F5F8F5", "#D5D8E2"];
+			const sectionColors = ["#fff", "#fff", "#fff", "#fff", "#fff"];
 
 			const getPanelDistance = () => {
 				const trackStyles = window.getComputedStyle(contentTrack);

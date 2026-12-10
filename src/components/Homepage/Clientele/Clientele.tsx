@@ -45,14 +45,14 @@ const DESKTOP_COLUMNS: ClientLogoItem[][] = [
 
 const MOBILE_ROWS: ClientLogoItem[][] = [
     [
-        { name: "djk", width: 190, height: 56, borderClass: "border-b-0 rounded-tl-[20px] rounded-tr-[20px]", },
+        { name: "djk", width: 190, height: 56, borderClass: "border-b-0 rounded-tl-[10px] rounded-tr-[10px]", },
     ],
     [
-        { name: "vnc", width: 111, height: 130, borderClass: "border-r-0 border-b-0 rounded-tl-[20px]", },
+        { name: "vnc", width: 111, height: 130, borderClass: "border-r-0 border-b-0 rounded-tl-[10px]", },
         { name: "dfolds", width: 258, height: 58, borderClass: "border-b-0", },
     ],
     [
-        { name: "blupeak", width: 133, height: 125, borderClass: "border-r-0 border-b-0 rounded-tl-[20px]", },
+        { name: "blupeak", width: 133, height: 125, borderClass: "border-r-0 border-b-0 rounded-tl-[10px]", },
         { name: "achordix", width: 108, height: 110, borderClass: "border-r-0 border-b-0", },
         { name: "mugoray", width: 188, height: 121, borderClass: "border-b-0", },
     ],
@@ -67,9 +67,9 @@ const MOBILE_ROWS: ClientLogoItem[][] = [
         { name: "unipharma", width: 242, height: 62, borderClass: "border-t-0", },
     ],
     [
-        { name: "flashbook", width: 256, height: 31, borderClass: "border-t-0 rounded-bl-[20px] border-r-0", },
+        { name: "flashbook", width: 256, height: 31, borderClass: "border-t-0 rounded-bl-[10px] border-r-0", },
         { name: "love", width: 163, height: 138, borderClass: "border-t-0 border-r-0", },
-        { name: "ventek", width: 190, height: 56, borderClass: "border-t-0 rounded-br-[20px]", },
+        { name: "ventek", width: 190, height: 56, borderClass: "border-t-0 rounded-br-[10px]", },
     ],
 ]
 

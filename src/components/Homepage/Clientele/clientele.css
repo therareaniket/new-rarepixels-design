@@ -13,6 +13,7 @@
 
 
 /* responsive */
+
 @media (max-width: 1799px) { 
     .clientele-logo-card { width: 271px; }
     .client-logos-animate img { max-width: 65%; }
@@ -70,6 +71,15 @@
     .clientele-logos-wrapper { padding-top: 0; }
     .clientele-text { position: static; margin-bottom: 10px; }
     .clientele-logo-card { width: 140px; height: 76px; }
+
+    /* Start on front, then flip to back when section is visible from top */
+    /* .clientele-section:not(.is-flipped) .client-logos-animate {
+        transform: rotateY(180deg);
+    }
+
+    .clientele-section.is-flipped .client-logos-animate {
+        transform: rotateY(0deg);
+    } */
 }
 
 @media (max-width: 839px) { 

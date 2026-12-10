@@ -60,10 +60,14 @@ export default function AboutTimeline() {
 
                 .addLabel("third");
 
+				tl.to({}, { duration: 1 });
+
             return () => {
                 tl.scrollTrigger?.kill();
                 tl.kill();
             };
+
+            
         });
 
         mm.add(DESKTOP_QUERY, () => {

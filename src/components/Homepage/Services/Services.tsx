@@ -24,7 +24,8 @@ const Services = () => {
                 duration: 1,
                 scrollTrigger: {
                     trigger: '.serv-cards-wrapper',
-                    start: 'top 60%',
+                    // start: 'top 60%',
+                    start: () => (window.innerWidth > 1024 ? 'top 60%' : 'top 150%') ,
                     end: () => (window.innerWidth > 1199 ? 'top -50%' : 'top -20%'),
                     scrub: true
                 }
@@ -36,7 +37,8 @@ const Services = () => {
                 rotate: 0,
                 scrollTrigger: {
                     trigger: '.serv-cards-wrapper',
-                    start: 'top 70%',
+                    // start: 'top 70%',
+                    start: () => (window.innerWidth > 1024 ? 'top 60%' : 'top 150%') ,
                     end: () => (window.innerWidth > 1199 ? 'top -70%' : 'top -40%'),
                     scrub: true
                 }
@@ -48,9 +50,10 @@ const Services = () => {
                 rotate: 0,
                 scrollTrigger: {
                     trigger: '.serv-cards-wrapper',
-                    start: 'top 70%',
+                    // start: 'top 70%',
+                    start: () => (window.innerWidth > 1024 ? 'top 60%' : 'top 150%') ,
                     end: () => (window.innerWidth > 1199 ? 'top -90%' : 'top -60%'),
-                    scrub: true
+                    scrub: true,
                 }
             });
 
@@ -60,7 +63,8 @@ const Services = () => {
                 rotate: 0,
                 scrollTrigger: {
                     trigger: '.serv-cards-wrapper',
-                    start: 'top 70%',
+                    // start: 'top 70%',
+                    start: () => (window.innerWidth > 1024 ? 'top 60%' : 'top 150%') ,
                     end: () => (window.innerWidth > 1199 ? 'top -110%' : 'top -80%'),
                     scrub: true
                 }

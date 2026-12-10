@@ -12,14 +12,14 @@ const AboutWhyRarePixels = () => {
     useEffect(() => {
         if(typeof window !== 'undefined' && window.innerWidth >= 640) {
             const ctx = gsap.context(() => {
-                gsap.to('.abt-rare-tree', { '--clip': '100%', duration: 1.5, scrollTrigger: { trigger: sectionRef.current, start: 'top 20%', }, });
+                gsap.to('.abt-rare-tree', { '--clip': '100%', duration: 1.5, scrollTrigger: { trigger: sectionRef.current, start: 'top 60%', }, });
                 
                 gsap.fromTo(".abt-tree-poniter",
                     { opacity: 0, scale: 0.5, xPercent: 50, yPercent: 50 },
                     { opacity: 1, scale: 1, xPercent: 0, yPercent: 0, delay: 1.5, duration: 0.5, stagger: 0.5,
                         scrollTrigger: {
                             trigger: sectionRef.current,
-                            start: "top 20%",
+                            start: "top 50%",
                         }
                     } 
                 )
@@ -28,14 +28,14 @@ const AboutWhyRarePixels = () => {
             return () => ctx.revert();
         } else {
             const ctx = gsap.context(() => {
-                gsap.to('.abt-rare-tree', { '--clip': '100%', duration: 1, scrollTrigger: { trigger: sectionRef.current, start: 'top 40%', }, });
+                gsap.to('.abt-rare-tree', { '--clip': '100%', duration: 1, scrollTrigger: { trigger: sectionRef.current, start: 'top 60%', }, });
                 
                 gsap.fromTo(".abt-tree-poniter",
                     { opacity: 0, scale: 0.5, y: 100 },
                     { opacity: 1, scale: 1, y: 0, duration: 0.5, stagger: 0.5,
                         scrollTrigger: {
                             trigger: ".abt-tree-pointers-wrapper",
-                            start: "top 60%",
+                            start: "top 80%",
                         }
                     } 
                 )

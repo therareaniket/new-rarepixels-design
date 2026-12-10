@@ -315,13 +315,12 @@
 }
 
 @media (max-width: 374px) and (max-height: 665px) { 
-	.hm-3d-model-artboard {  }
 	.disc-wave-title { font-size: 28px; }
 
-	.hm-hero-btm-text-left { padding-bottom: 0; }
-	.hm-hero-btm-wrapper .text-18 { padding: 15px 0; gap: 8px; }
+	.hm-hero-btm-text-left { padding-bottom: 25px; }
+	.hm-hero-btm-wrapper .text-18 { padding: 12px 0; gap: 8px; }
 
-	.hm-3d-model-artboard { width: 180px; height: 180px; top: -70px; }
+	.hm-3d-model-artboard { width: 220px; height: 220px; top: -70px; }
 }
 
 @media (max-width: 359px) { }

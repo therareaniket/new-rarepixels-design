@@ -33,14 +33,14 @@ const AboutLifeAtRarePixels = () => {
         }
 
         else if (typeof window !== 'undefined' && window.innerWidth <= 479) {
-            gsap.fromTo(".life-at-tablet div .abt-life-card-1", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-1", start: "top 70%", once: true } })
-            gsap.fromTo(".life-at-tablet div .abt-life-card-2", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-2", start: "top 70%", once: true } })
-            gsap.fromTo(".life-at-tablet div .abt-life-card-3", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-3", start: "top 70%", once: true } })
-            gsap.fromTo(".life-at-tablet div .abt-life-card-4", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-4", start: "top 70%", once: true } })
-            gsap.fromTo(".life-at-tablet div .abt-life-card-5", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-5", start: "top 70%", once: true } })
-            gsap.fromTo(".life-at-tablet div .abt-life-card-6", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-6", start: "top 70%", once: true } })
-            gsap.fromTo(".life-at-tablet div .abt-life-card-7", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-7", start: "top 70%", once: true } })
-            gsap.fromTo(".life-at-tablet div .abt-life-card-8", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-8", start: "top 70%", once: true } })
+            gsap.fromTo(".life-at-tablet div .abt-life-card-1", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-1", start: "top 110%", once: true } })
+            gsap.fromTo(".life-at-tablet div .abt-life-card-2", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-2", start: "top 110%", once: true } })
+            gsap.fromTo(".life-at-tablet div .abt-life-card-3", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-3", start: "top 110%", once: true } })
+            gsap.fromTo(".life-at-tablet div .abt-life-card-4", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-4", start: "top 110%", once: true } })
+            gsap.fromTo(".life-at-tablet div .abt-life-card-5", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-5", start: "top 110%", once: true } })
+            gsap.fromTo(".life-at-tablet div .abt-life-card-6", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-6", start: "top 110%", once: true } })
+            gsap.fromTo(".life-at-tablet div .abt-life-card-7", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-7", start: "top 110%", once: true } })
+            gsap.fromTo(".life-at-tablet div .abt-life-card-8", { opacity: 0, scale: 0.5, y: 100 }, { opacity: 1, scale: 1, y: 0, scrollTrigger: { trigger: ".life-at-tablet div .abt-life-card-8", start: "top 110%", once: true } })
         }
     }, [])
 
