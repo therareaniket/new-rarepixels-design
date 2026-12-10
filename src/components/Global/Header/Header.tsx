@@ -3,7 +3,7 @@
 import "./header.css"
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from 'next/navigation';
 
 
@@ -12,28 +12,51 @@ const CDN_URL = "https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev";
 const Header = () => {
     const [megaMenuOpen, setMegaMenuOpen] = useState(false);
     const [isVisible, setIsVisible] = useState(true);
-    const [lastScrollY, setLastScrollY] = useState(0);
+    // const [lastScrollY, setLastScrollY] = useState(0);
+
+    const lastScrollY = useRef(0);
 
     const toggleMegaMenu = () => { setMegaMenuOpen((prev) => !prev); };
     const closeMegaMenu = () => { setTimeout(() => { setMegaMenuOpen(false); }, 100); };
+
+    const pathname = usePathname();
 
     // HEADER SCROLL HIDE & SHOW
     useEffect(() => {
         const handleScroll = () => {
             const currentScrollY = window.scrollY;
-            const heroHeight = 60;
 
-            if (currentScrollY > heroHeight) {
-                if (currentScrollY > lastScrollY) { setIsVisible(false); }
-                else { setIsVisible(true); }
-            } else { setIsVisible(true); }
+            const heroSection = document.getElementById("first-section");
 
-            setLastScrollY(currentScrollY);
+            const heroBottom = heroSection
+                ? heroSection.getBoundingClientRect().bottom + window.scrollY
+                : 60;
+
+            // Keep header visible inside hero section
+            if (currentScrollY < heroBottom) {
+                setIsVisible(true);
+            } else {
+                // After hero section, enable scroll animation
+                if (currentScrollY > lastScrollY.current) {
+                    setIsVisible(false);
+                } else if (currentScrollY < lastScrollY.current) {
+                    setIsVisible(true);
+                }
+            }
+
+            lastScrollY.current = currentScrollY;
         };
 
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, [lastScrollY]);
+        window.addEventListener("scroll", handleScroll, {
+            passive: true,
+        });
+
+        handleScroll();
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
+    }, [pathname]);
 
     // MEGAMENU OPEN & CLOSE
     useEffect(() => {
@@ -43,7 +66,7 @@ const Header = () => {
     }, [megaMenuOpen]);
 
     // ACTIVE LINK PATH CHANGE
-    const pathname = usePathname();
+    // const pathname = usePathname();
     const isActive = (href: string) => pathname === href;
     const linkStyle = (href: string) => ({
         color: isActive(href) ? '#ED0180' : undefined,

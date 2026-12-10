@@ -5,7 +5,7 @@ import './uiuxdesign.css'
 
 const UiUxDesignpage = () => {
 	return (
-		<section className='services-detail-hero-wrapper h-[700px] mt-[68px] relative '>
+		<section id='first-section' className='services-detail-hero-wrapper h-[700px] mt-[68px] relative '>
 			<div className="container">
 				<div className="servies-detail-hero-title w-[1052] text-center m-auto pt-[80px]">
 					<h1 className='font-[700] text-90'>Research-Led Interfaces People Keep Using</h1>
