@@ -30,6 +30,8 @@
 
 @media (max-width: 1799px) {
     /* .timeline-desktop-image-art { width: 205px; height: 205px; }  */
+
+    .year-detail-info .h4 { width: 30%; }
 }
 
 @media (max-width: 1599px) {
@@ -128,6 +130,7 @@
     }
     
     .timeline-image-art img { width: 500px !important; max-width: 90vw !important; height: auto !important; }
+
 }
 
 @media (min-width: 768px) and (max-width: 1024px) and (max-height: 770px) {
@@ -140,6 +143,9 @@
     .year-detail-info { width: 100%; position: absolute; margin: none; padding: 0; margin-top: 50px; height: auto; border-radius: 0px; border: none; }
     .details-info-text div h3:first-child { display: none; }
     .details-info-text div { width: 450px; }
+
+    .year-detail-info .h4 { width: 100%; }
+
 
 }
 
@@ -157,6 +163,7 @@
     .details-info-text div { width: 400px; }
     .year-detail-info { padding: 20px; }
     .details-info-text div h3:first-child { display: block; }
+
 }
 
 @media (max-width: 839px) {
