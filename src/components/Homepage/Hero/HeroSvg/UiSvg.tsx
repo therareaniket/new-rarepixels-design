@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSvgDrawAnimation } from "./useSvgDrawAnimation";
 
 interface UiSvgProps {
@@ -13,15 +13,20 @@ export default function UiSvg({
 }: UiSvgProps) {
     const svgRef = useRef<SVGSVGElement | null>(null);
 
+    const [isMobile, setIsMobile] = useState(false);
+    useEffect(() => {
+            setIsMobile(window.innerWidth <= 1000);
+    }, []);
+
     useSvgDrawAnimation(svgRef, {
         selector: "path",
         // drawDuration: 1,
-        drawDuration: window.innerWidth <= 1000 ? 2 : 1,
+        drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 2 : 1,
         drawStagger: 0,
-        fillDuration: window.innerWidth <= 1000 ? 0.25 : 0.5,
-        fillStagger: window.innerWidth <= 1000 ? 0.05 : 0,
+        fillDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.25 : 0.5,
+        fillStagger: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.05 : 0,
         onComplete: onAnimationComplete,
-        // fillStart: "-=0.8", 
+        // fillStart: "-=0.8",
     });
 
     return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSvgDrawAnimation } from "./useSvgDrawAnimation";
 
 interface WebSvgProps {
@@ -11,13 +11,18 @@ interface WebSvgProps {
 export default function WebSvg({ className = "", onAnimationComplete }: WebSvgProps) {
     const svgRef = useRef<SVGSVGElement | null>(null);
 
+    const [isMobile, setIsMobile] = useState(false);
+    useEffect(() => {
+            setIsMobile(window.innerWidth <= 1000);
+    }, []);
+
     useSvgDrawAnimation(svgRef, {
         selector: ".web-arc",
         // drawDuration: 2,
-        drawDuration: window.innerWidth <= 1000 ? 3 : 0,
+        drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 3 : 0,
         drawStagger: 0,
-        fillDuration: window.innerWidth <= 1000 ? 0.25 : 0.2,
-        fillStagger:window.innerWidth <= 1000 ? 0.05 : 0,
+        fillDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.25 : 0.2,
+        fillStagger: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.05 : 0,
         removeStroke: false,
         onComplete: onAnimationComplete,
         delay: 0.1,

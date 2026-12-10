@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSvgDrawAnimation } from "./useSvgDrawAnimation";
 
 interface BrandSvgProps {
@@ -11,12 +11,17 @@ interface BrandSvgProps {
 export function BrandSvg({ className = "", onAnimationComplete }: BrandSvgProps) {
     const svgRef = useRef<SVGSVGElement | null>(null);
 
+    const [isMobile, setIsMobile] = useState(false);
+    useEffect(() => {
+            setIsMobile(window.innerWidth <= 1000);
+    }, []);
+
     useSvgDrawAnimation(svgRef, {
         selector: ".brand-arc",
-        drawDuration: window.innerWidth <= 1000 ? 1 : 0,
+        drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 1 : 0,
         drawStagger: 0.03,
-        fillDuration: window.innerWidth <= 1000 ? 0.5 : 0,
-        fillStagger: window.innerWidth <= 1000 ? 0.05 : 0,
+        fillDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.5 : 0,
+        fillStagger: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.05 : 0,
         onComplete: onAnimationComplete,
     });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSvgDrawAnimation } from "./useSvgDrawAnimation";
 
 interface SocialSvgProps {
@@ -12,10 +12,15 @@ export default function SocialSvg({
     className = "", onAnimationComplete
 }: SocialSvgProps) {
     const svgRef = useRef<SVGSVGElement | null>(null);
+    
+    const [isMobile, setIsMobile] = useState(false);
+    useEffect(() => {
+            setIsMobile(window.innerWidth <= 1000);
+    }, []);
 
     useSvgDrawAnimation(svgRef, {
         selector: ".social-arc",
-        drawDuration: window.innerWidth <= 1000 ? 2 : 0,
+        drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 2 : 0,
         drawStagger: 0.025,
         onComplete: onAnimationComplete,
     });
