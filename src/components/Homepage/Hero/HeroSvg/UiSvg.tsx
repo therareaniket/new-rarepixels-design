@@ -24,7 +24,7 @@ export default function UiSvg({
         drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 2 : 1,
         drawStagger: 0,
         fillDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.25 : 0.5,
-        fillStagger: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.05 : 0,
+        fillStagger: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.05 : 0.02,
         onComplete: onAnimationComplete,
         // fillStart: "-=0.8",
     });

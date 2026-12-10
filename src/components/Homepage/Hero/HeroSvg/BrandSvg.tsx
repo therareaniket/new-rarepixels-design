@@ -18,10 +18,10 @@ export function BrandSvg({ className = "", onAnimationComplete }: BrandSvgProps)
 
     useSvgDrawAnimation(svgRef, {
         selector: ".brand-arc",
-        drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 1 : 0,
+        drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 1 : 0.2,
         drawStagger: 0.03,
-        fillDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.5 : 0,
-        fillStagger: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.05 : 0,
+        fillDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.5 : 0.5,
+        fillStagger: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.05 : 0.02,
         onComplete: onAnimationComplete,
     });
 
