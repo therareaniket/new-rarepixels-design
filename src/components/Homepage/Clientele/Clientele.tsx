@@ -94,7 +94,7 @@ const Clientele = () => {
                     <h2 className="font-semibold">Brands We Partnered With Last Year</h2>
 
                     <p className="text-18 font-normal w-[585px] mt-[20px]">
-                        A selection of the businesses Rare Pixels designed and built for over the past year, across UI/UX, development, branding and social media.
+                        A selection of the businesses RarePixels designed and built for over the past year, across UI/UX, development, branding and social media.
                     </p>
                 </div>
 

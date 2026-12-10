@@ -200,6 +200,8 @@ export default function AboutTimeline() {
                 }
             )
 
+            gsap.to({}, { duration: 3 });
+
             // FOR TIMELINE OF YEAR 2026
             gsap.to(".years-dot-2026",
                 {
@@ -273,7 +275,7 @@ export default function AboutTimeline() {
                 }
             )
         });
-
+        
         const timer = setTimeout(() => { ScrollTrigger.refresh(); }, 100);
         return () => { clearTimeout(timer); mm.revert(); }
     });
