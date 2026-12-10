@@ -60,7 +60,7 @@ export default function AboutTimeline() {
 
                 .addLabel("third");
 
-				tl.to({}, { duration: 1 });
+				tl.to({}, { duration: 0.5 });
 
             return () => {
                 tl.scrollTrigger?.kill();
