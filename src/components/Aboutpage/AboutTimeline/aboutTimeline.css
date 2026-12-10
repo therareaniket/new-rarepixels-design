@@ -163,7 +163,7 @@
     .details-info-text div { width: 400px; }
     .year-detail-info { padding: 20px; }
     .details-info-text div h3:first-child { display: block; }
-
+    .year-detail-info .h4 { width: 100% !important; }
 }
 
 @media (max-width: 839px) {
