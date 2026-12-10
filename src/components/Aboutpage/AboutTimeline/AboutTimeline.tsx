@@ -276,7 +276,7 @@ export default function AboutTimeline() {
 
     return (
         <>
-            <section className="timeline-section bg-[#040E36]">
+            <section id="second-section" className="timeline-section bg-[#040E36]">
                 <div className="abt-tl-sticky section">
                     <div className="container">
                         <div className="timeline-titles">

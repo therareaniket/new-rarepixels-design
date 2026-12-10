@@ -88,7 +88,7 @@ const LogoCard = ({ item }: LogoCardProps) => {
 
 const Clientele = () => {
     return (
-        <section className="section clientele-section pt-0">
+        <section className="section clientele-section" style={{ paddingTop: 0 }}>
             <div className="container relative">
                 <div className="clientele-text absolute top-0">
                     <h2 className="font-semibold">Brands We Partnered With Last Year</h2>

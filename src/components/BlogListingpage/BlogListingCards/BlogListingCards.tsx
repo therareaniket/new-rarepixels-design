@@ -271,7 +271,7 @@ useLayoutEffect(() => {
 	};
 
 	return (
-		<section ref={sectionRef} id="blog-listing-cate-section" className="section blog-listing-cate-section">
+		<section ref={sectionRef} id="blog-listing-cate-section second-section" className="section blog-listing-cate-section">
 			<div className="container-sm">
 				<div className="bloglisting-title-wrapper w-[780px]">
 					<h2 className="font-semibold">Top Picks</h2>

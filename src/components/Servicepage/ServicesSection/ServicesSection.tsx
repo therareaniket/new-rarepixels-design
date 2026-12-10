@@ -254,7 +254,7 @@ const ServicesSection = () => {
 	}, []);
 
 	return (
-		<section ref={sectionRef} className="py-[40px] services-circle-section">
+		<section ref={sectionRef} id="second-section" className="py-[40px] services-circle-section">
 			<div className="services-circle-inner">
 				<div className="container relative">
 					<div className="services-section-wrapper flex items-center w-[100%]">

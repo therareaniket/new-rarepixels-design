@@ -1,78 +1,52 @@
 "use client";
 
-import {
-    useCallback,
-    useEffect,
-    useState,
-    type CSSProperties,
-} from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import "./scrolltotop.css";
 
-type ScrollButtonStyle = CSSProperties & {
-    "--fill-height": string;
-};
-
 const ScrollToTopButton = () => {
-    const [scrollProgress, setScrollProgress] = useState(0);
+    const [isVisible, setIsVisible] = useState(false);
 
-    // const updateScrollProgress = useCallback(() => {
-    //     const firstSection = document.getElementById("first-section");
+    const updateVisibility = useCallback(() => {
+        const secondSection = document.getElementById("second-section");
 
-    //     const firstSectionTop = firstSection
-    //         ? firstSection.getBoundingClientRect().top + window.scrollY
-    //         : 0;
+        const sectionTop = secondSection
+            ? secondSection.getBoundingClientRect().top + window.scrollY
+            : 0;
 
-    //     const maximumScroll =
-    //         document.documentElement.scrollHeight - window.innerHeight;
+        setIsVisible(window.scrollY >= sectionTop);
+    }, []);
 
-    //     const scrollDistance = Math.max(
-    //         maximumScroll - firstSectionTop,
-    //         1
-    //     );
+    useEffect(() => {
+        let animationFrameId: number | null = null;
 
-    //     const currentScroll = Math.max(
-    //         window.scrollY - firstSectionTop,
-    //         0
-    //     );
+        const handleScrollOrResize = () => {
+            if (animationFrameId !== null) return;
 
-    //     const progress = Math.min(
-    //         Math.max(currentScroll / scrollDistance, 0),
-    //         1
-    //     );
+            animationFrameId = window.requestAnimationFrame(() => {
+                updateVisibility();
+                animationFrameId = null;
+            });
+        };
 
-    //     setScrollProgress(progress);
-    // }, []);
+        handleScrollOrResize();
 
-    // useEffect(() => {
-    //     let animationFrameId: number | null = null;
+        window.addEventListener("scroll", handleScrollOrResize, {
+            passive: true,
+        });
+        window.addEventListener("resize", handleScrollOrResize, {
+            passive: true,
+        });
 
-    //     const handleScroll = () => {
-    //         if (animationFrameId !== null) return;
+        return () => {
+            window.removeEventListener("scroll", handleScrollOrResize);
+            window.removeEventListener("resize", handleScrollOrResize);
 
-    //         animationFrameId = window.requestAnimationFrame(() => {
-    //             updateScrollProgress();
-    //             animationFrameId = null;
-    //         });
-    //     };
-
-    //     handleScroll();
-
-    //     window.addEventListener("scroll", handleScroll, {
-    //         passive: true,
-    //     });
-
-    //     window.addEventListener("resize", handleScroll);
-
-    //     return () => {
-    //         window.removeEventListener("scroll", handleScroll);
-    //         window.removeEventListener("resize", handleScroll);
-
-    //         if (animationFrameId !== null) {
-    //             window.cancelAnimationFrame(animationFrameId);
-    //         }
-    //     };
-    // }, [updateScrollProgress]);
+            if (animationFrameId !== null) {
+                window.cancelAnimationFrame(animationFrameId);
+            }
+        };
+    }, [updateVisibility]);
 
     const scrollToTop = () => {
         window.scrollTo({
@@ -81,22 +55,20 @@ const ScrollToTopButton = () => {
         });
     };
 
-    const buttonStyle: ScrollButtonStyle = {
-        "--fill-height": `${scrollProgress * 100}%`,
-    };
+    if (!isVisible) {
+        return null;
+    }
 
     return (
-        <button type="button" onClick={scrollToTop} className="scroll-top-btn" style={buttonStyle} aria-label="Scroll to top" >
+        <button
+            type="button"
+            onClick={scrollToTop}
+            className="scroll-top-btn"
+            aria-label="Scroll to top"
+        >
             <span className="scroll-top-btn__layer" aria-hidden="true">
                 <span className="scroll-top-btn__icon icon-hero-cta-arrow" />
             </span>
-
-
-            {/* <span className="scroll-top-btn__fill" aria-hidden="true">
-                <span className="scroll-top-btn__layer">
-                    <span className="scroll-top-btn__icon scroll-top-btn__icon--filled icon-hero-cta-arrow" />
-                </span>
-            </span> */}
         </button>
     );
 };

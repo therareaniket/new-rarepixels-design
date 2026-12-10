@@ -93,7 +93,7 @@ const ContactForm = () => {
     };
 
     return (
-        <section className="section">
+        <section id="second-section" className="section">
             <div className="container">
                 <div className="contact-form-wrapper flex items-start justify-between">
                     <div className="contact-form-left w-[562px]">
