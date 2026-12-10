@@ -21,7 +21,7 @@ const DESKTOP_COLUMNS: ClientLogoItem[][] = [
         { name: "pious", width: 203, height: 80, borderClass: "border-t-0 border-r-0 rounded-bl-[20px]", },
     ],
     [
-        { name: "coglateral", width: 270, height: 56, borderClass: "border-r-0", },
+        { name: "coglateral", width: 270, height: 63, borderClass: "border-r-0", },
         { name: "unipharma", width: 242, height: 62, borderClass: "border-t-0 border-r-0", },
     ],
     [
@@ -57,7 +57,7 @@ const MOBILE_ROWS: ClientLogoItem[][] = [
         { name: "mugoray", width: 188, height: 121, borderClass: "border-b-0", },
     ],
     [
-        { name: "coglateral", width: 270, height: 56, borderClass: "border-r-0", },
+        { name: "coglateral", width: 270, height: 63, borderClass: "border-r-0", },
         { name: "autobot", width: 266, height: 44, borderClass: "border-r-0", },
         { name: "seereen", width: 224, height: 36, borderClass: "", },
     ],

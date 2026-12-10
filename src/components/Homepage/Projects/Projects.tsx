@@ -142,25 +142,25 @@ export default function Projects() {
 					</div> */}
 
                     <div className="active-project-name flex flex-wrap gap-2">
-{(() => {
-    const chips = PROJECT_DATA[settledIndex].servicesChip
-        .split(",")
-        .map((c) => c.trim())
-        .filter(Boolean);
+                    {(() => {
+                        const chips = PROJECT_DATA[settledIndex].servicesChip
+                            .split(",")
+                            .map((c) => c.trim())
+                            .filter(Boolean);
 
-    return chips.map((chip, i) => (
-        <span key={i} className="inline-flex items-center gap-2">
-            <span className="inline-block text-white font-semibold rounded-[18px] text-18">
-                {chip}
-            </span>
-            {chips.length > 1 && i < chips.length - 1 && (
-                <span className="chip-separator" aria-hidden="true">
-                    |
-                </span>
-            )}
-        </span>
-    ));
-})()}
+                        return chips.map((chip, i) => (
+                            <span key={i} className="inline-flex items-center gap-2">
+                                <span className="inline-block text-white font-semibold rounded-[18px] text-18">
+                                    {chip}
+                                </span>
+                                {chips.length > 1 && i < chips.length - 1 && (
+                                    <span className="chip-separator" aria-hidden="true">
+                                        |
+                                    </span>
+                                )}
+                            </span>
+                        ));
+                    })()}
                     </div>
 
                     <div className="projects-controller w-max p-[2px] flex items-center gap-[6px] relative z-[10]" style={{ display: "flex" }}>
@@ -223,7 +223,7 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(({ project, ind
 
     return (
         <div ref={ref} onClick={handleClick} className={`project-list w-[1000px] h-[550px] rounded-[20px] relative overflow-hidden flex-shrink-0 ${isActive ? "active" : ""}`}>
-            <video ref={videoRef} className="project-video w-full h-full object-cover" src={armed ? project.videoSrc : undefined} preload={armed ? "auto" : "none"} poster={project.thumbNail} loop muted playsInline />
+            <video ref={videoRef} className="project-video w-full h-full object-cover" src={armed ? project.videoSrc : undefined} preload={armed ? "auto" : "none"} poster={armed ? project.thumbNail : undefined} loop muted playsInline />
 
             <div className={`absolute left-[20px] bottom-[20px] flex flex-wrap gap-2 z-10 active-project-chip-wrapper transition-all duration-500 ease-in-out ${isActive ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-2 pointer-events-none"}`}>
                 {project.servicesChip.split(",").map((chip, i) => (
