@@ -14,7 +14,6 @@ interface SvgDrawAnimationOptions {
   removeStroke?: boolean;
   delay?: number;
   onComplete?: () => void;
-  minViewportWidth?: number; // below this width, skip the draw-in
 }
 
 export function useSvgDrawAnimation(
@@ -29,7 +28,6 @@ export function useSvgDrawAnimation(
     removeStroke = false,
     delay = 0,
     onComplete,
-    minViewportWidth = 1001,
   }: SvgDrawAnimationOptions = {}
 ) {
   const onCompleteRef = useRef(onComplete);
@@ -56,11 +54,7 @@ export function useSvgDrawAnimation(
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      const isWideEnough = window.matchMedia(
-        `(min-width: ${minViewportWidth}px)`
-      ).matches;
-
-      if (prefersReducedMotion || !isWideEnough) {
+      if (prefersReducedMotion) {
         gsap.set(elements, {
           fillOpacity: 1,
           strokeOpacity: removeStroke ? 0 : 1,
@@ -178,7 +172,6 @@ export function useSvgDrawAnimation(
         fillStart,
         removeStroke,
         delay,
-        minViewportWidth,
       ],
     }
   );

@@ -12,7 +12,6 @@ export default function SocialSvg({
     className = "", onAnimationComplete
 }: SocialSvgProps) {
     const svgRef = useRef<SVGSVGElement | null>(null);
-    
 
     useSvgDrawAnimation(svgRef, {
         selector: ".social-arc",

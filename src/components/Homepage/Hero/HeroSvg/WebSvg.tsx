@@ -13,6 +13,7 @@ export default function WebSvg({ className = "", onAnimationComplete }: WebSvgPr
 
     useSvgDrawAnimation(svgRef, {
         selector: ".web-arc",
+        // drawDuration: 2,
         drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 3 : 1.5,
         drawStagger: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0 : 0.01,
         fillDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.25 : 0.1,

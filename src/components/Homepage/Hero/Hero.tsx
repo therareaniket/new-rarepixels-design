@@ -9,15 +9,11 @@ import "./hero.css";
 
 import UiSvg from "./HeroSvg/UiSvg";
 import type { SvgShatterOverlayHandle } from "./SvgShatterOverlay";
+
+const WebSvg = dynamic(() => import("./HeroSvg/WebSvg"), { ssr: false });
+const BrandSvg = dynamic(() => import("./HeroSvg/BrandSvg").then((mod) => mod.BrandSvg), { ssr: false });
+const SocialSvg = dynamic(() => import("./HeroSvg/SocialSvg"), { ssr: false });
 const SvgShatterOverlay = dynamic(() => import("./SvgShatterOverlay").then((mod) => mod.SvgShatterOverlay), { ssr: false });
-
-// const WebSvg = dynamic(() => import("./HeroSvg/WebSvg"), { ssr: false });
-// const BrandSvg = dynamic(() => import("./HeroSvg/BrandSvg").then((mod) => mod.BrandSvg),{ ssr: false });
-// const SocialSvg = dynamic(() => import("./HeroSvg/SocialSvg"), { ssr: false });
-
-const WebSvg = dynamic(() => import("./HeroSvg/WebSvg"));
-const BrandSvg = dynamic(() => import("./HeroSvg/BrandSvg").then((m) => m.BrandSvg));
-const SocialSvg = dynamic(() => import("./HeroSvg/SocialSvg"))
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -282,17 +278,6 @@ const DiscWaveText = ({
 };
 
 const Hero = () => {
-
-	useEffect(() => {
-		const id = window.setTimeout(() => {
-			import("./HeroSvg/WebSvg");
-			import("./HeroSvg/BrandSvg");
-			import("./HeroSvg/SocialSvg");
-		}, 3000);
-		return () => window.clearTimeout(id);
-	}, []);
-
-
 	const sectionRef = useRef<HTMLElement>(null);
 	const pinInnerRef = useRef<HTMLDivElement>(null);
 	const shatterOverlayRef = useRef<SvgShatterOverlayHandle | null>(null);
