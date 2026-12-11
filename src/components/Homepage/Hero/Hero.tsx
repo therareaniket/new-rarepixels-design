@@ -539,7 +539,7 @@ const Hero = () => {
 						<div className="container">
 							<div className="hm-hero-btm-text flex justify-between items-end">
 								<div className="hm-hero-btm-text-left w-[460px] text-[#fff]">
-									<h1 className="font-semibold h2">Building Brands People Choose First.</h1>
+									<h1 className="font-semibold h2 font-[var(--font-strichpunkt)] max-[479px]:font-sans">Building Brands People Choose First.</h1>
 									{/* <h1 className="font-semibold h2" style={{fontFamily: "Arial",}}>
   										Building Brands People Choose First.
 									</h1> */}
