@@ -522,18 +522,6 @@ const Hero = () => {
 	return (
 		<section ref={sectionRef} id="first-section" className="home-hero overflow-x-clip">
 			<div ref={pinInnerRef} className="hm-hero-sticky-inner">
-				{/* Only mount and load shatter overlay on desktop viewports (>= 1000px) */}
-				{isDesktopViewport && (
-					<SvgShatterOverlay
-						ref={shatterOverlayRef}
-						containerRef={pinInnerRef}
-						svgWrapperRef={illustrationRef}
-						enabled={isShatterEnabled}
-						stageKey={displayedSvgIndex}
-						onReassembleComplete={handleReassembleComplete}
-					/>
-				)}
-
 				<div className="hm-hero-wrapper">
 					<div className="hm-hero-btm-wrapper bg-[#040E36] pt-[100px] pb-[100px] relative">
 						<div className="container">
@@ -613,6 +601,18 @@ const Hero = () => {
 						</div>
 					</div>
 				</div>
+
+				{/* Only mount and load shatter overlay on desktop viewports (>= 1000px) */}
+				{isDesktopViewport && (
+					<SvgShatterOverlay
+						ref={shatterOverlayRef}
+						containerRef={pinInnerRef}
+						svgWrapperRef={illustrationRef}
+						enabled={isShatterEnabled}
+						stageKey={displayedSvgIndex}
+						onReassembleComplete={handleReassembleComplete}
+					/>
+				)}
 			</div>
 		</section>
 	);
