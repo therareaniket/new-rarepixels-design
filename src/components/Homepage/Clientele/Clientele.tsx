@@ -18,7 +18,7 @@ interface ClientLogoItem {
 
 interface LogoCardProps { item: ClientLogoItem }
 
-const BASE_PATH = "/hm-client-section"
+const BASE_PATH = "https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/clientele"
 const CARD_BASE_CLASS = "w-[320px] h-[174px] border-[2px] border-[#d8d8d8] clientele-logo-card"
 
 const DESKTOP_ROWS: ClientLogoItem[][] = [
