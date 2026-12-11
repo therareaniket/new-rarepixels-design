@@ -24,15 +24,19 @@
 
     .clientele-logo-card { width: 248px; height: 128px; }
 
-    .clientele-logos:nth-child(1) .clientele-logo-card .client-logo-img { max-width: 50%; }
+    .clientele-logos:nth-child(1) .clientele-logo-card:nth-child(1) .client-logo-img { max-width: 50%; }
+    .clientele-logos:nth-child(1) .clientele-logo-card:nth-child(2) .client-logo-img { max-width: 35%; }
 
-    .clientele-logos:nth-child(4) .clientele-logo-card:nth-child(1) .client-logo-img { max-width: 50%; }
-    .clientele-logos:nth-child(4) .clientele-logo-card:nth-child(2) .client-logo-img { max-width: 35%; }
+    .clientele-logos:nth-child(2) .clientele-logo-card:nth-child(2) .client-logo-img { max-width: 35%; }
+    .clientele-logos:nth-child(2) .clientele-logo-card:nth-child(3) .client-logo-img { max-width: 35%; }
+    
+    .clientele-logos:nth-child(3) .clientele-logo-card:nth-child(1) .client-logo-img { max-width: 45%; }
+
+    .clientele-logos:nth-child(4) .clientele-logo-card:nth-child(1) .client-logo-img { max-width:45%; }
     .clientele-logos:nth-child(4) .clientele-logo-card:nth-child(3) .client-logo-img { max-width: 60%; }
     .clientele-logos:nth-child(4) .clientele-logo-card:nth-child(4) .client-logo-img { max-width: 45%; }
 
-    .clientele-logos:nth-child(5) .clientele-logo-card:nth-child(1) .client-logo-img { max-width: 35%; }
-    .clientele-logos:nth-child(5) .clientele-logo-card:nth-child(2) .client-logo-img { max-width: 35%; }
+
 }
 
 @media (max-width: 1599px) and (max-height: 750px) {}
@@ -68,6 +72,7 @@
 }
 
 @media (max-width: 991px) {
+    .clientele-section { overflow-x: clip; }
     .clientele-logos-wrapper { padding-top: 0; }
     .clientele-text { position: static; margin-bottom: 10px; }
     .clientele-logo-card { width: 140px; height: 76px; }
