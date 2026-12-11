@@ -303,7 +303,7 @@ export default function AboutHeroSectionDesktop() {
                 <div className="abt-hero-video" style={{ position: "relative" }}>
                     <video
                         ref={videoRef}
-                        src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-hero/about-hero-video.mp4"
+                        src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-hero/about-hero-video-v2.mp4"
                         poster="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/about-hero/about-hero-vid-thumbnail.png"
                         preload="none"
                         playsInline

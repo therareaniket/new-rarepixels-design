@@ -400,7 +400,8 @@ const Hero = () => {
 				ScrollTrigger.create({
 					trigger: section,
 					start: "top top",
-					end: "+=300%",
+					// end: "+=300%",
+					end: () => (window.innerWidth < 480 ? "+=180%" : "+=300%"),
 					pin: pinTarget,
 					pinSpacing: true,
 					anticipatePin: 1,
