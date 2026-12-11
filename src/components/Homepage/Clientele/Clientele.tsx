@@ -104,7 +104,7 @@ const Clientele = () => {
             if (!rows.length) return
 
             gsap.from([...rows].reverse(), {
-                xPercent: -100,
+                yPercent: -100,
                 opacity: 0,
                 duration: 1,
                 ease: "power3.out",
@@ -112,18 +112,16 @@ const Clientele = () => {
                 clearProps: "transform,opacity",
                 scrollTrigger: {
                     trigger: wrapper,
-                    start: "top 40%",
+                    start: "top 60%",
                     once: true,
                 },
             })
         }
 
-        // 640px–839px uses desktop rows
         mm.add("(min-width: 640px) and (max-width: 839px)", () => {
             animateRowsFromBottom(".clientele-logos-desktop")
         })
 
-        // Below 640px uses mobile rows
         mm.add("(max-width: 639px)", () => {
             animateRowsFromBottom(".clientele-logos-mobile")
         })

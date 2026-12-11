@@ -17,7 +17,7 @@ const Rare1stAnniversary = () => {
                         <h1 className="text-[white] mb-[40px]">RarePixels Turns One - A Year of Pixels, People & Pure Magic</h1>
 
                                             <div className="blog-detail-cover-image w-[100%] h-[562] bg-[black]">
-                        <Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/articles-image-set/rarePixels-turns-one-a-year-of-pixels-people-pure-magic-final.webp" alt="blog-detail-image" width={1000} height={562}></Image>
+                        <Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/insights-image-set/rarePixels-turns-one-a-year-of-pixels-people-pure-magic-final.webp" alt="blog-detail-image" width={1000} height={562}></Image>
                     </div>
 
                         <div className="blod-detail-type blog-detail-type-desktop flex items-center justify-between mt-[40px]">
@@ -84,7 +84,7 @@ const Rare1stAnniversary = () => {
             <div className="section bg-[#FBF8F5] relative">
                 <div className="blog-detail-content-wrapper blog-container-sm">
                     {/* <div className="blog-detail-cover-image blog-detail-cover-image-for-desktop w-[100%] h-[562] bg-[black]">
-                        <Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/articles-image-set/rarePixels-turns-one-a-year-of-pixels-people-pure-magic-final.webp" alt="blog-detail-image" width={1000} height={562}></Image>
+                        <Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/insights-image-set/rarePixels-turns-one-a-year-of-pixels-people-pure-magic-final.webp" alt="blog-detail-image" width={1000} height={562}></Image>
                     </div> */}
 
                     <div className="blog-detail-reading-layout">

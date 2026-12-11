@@ -122,6 +122,7 @@ const DiscWaveText = ({
 	const lineRef = useRef<HTMLSpanElement>(null);
 	const rulerRef = useRef<HTMLSpanElement>(null);
 	const prevTextRef = useRef<string>(text);
+	const activeTargetTextRef = useRef<string | null>(null);
 	const hasMountedRef = useRef<boolean>(false);
 	const tlRef = useRef<gsap.core.Timeline | null>(null);
 	const onWaveCompleteRef = useRef(onWaveComplete);
@@ -141,7 +142,6 @@ const DiscWaveText = ({
 			return ruler.getBoundingClientRect().width;
 		};
 
-		// Render static glyphs without synchronous getBoundingClientRect() reflows
 		const renderStatic = (phrase: string) => {
 			line.innerHTML = "";
 			line.setAttribute("aria-label", phrase);
@@ -160,13 +160,17 @@ const DiscWaveText = ({
 			return;
 		}
 
+		if (activeTargetTextRef.current === text) {
+			return;
+		}
+
 		const fromPhrase = prevTextRef.current;
-		prevTextRef.current = text;
 		if (fromPhrase === text) {
 			onWaveCompleteRef.current?.();
 			return;
 		}
 
+		activeTargetTextRef.current = text;
 		tlRef.current?.kill();
 
 		const maxLen = Math.max(fromPhrase.length, text.length);
@@ -200,6 +204,8 @@ const DiscWaveText = ({
 
 		const masterTl = gsap.timeline({
 			onComplete: () => {
+				prevTextRef.current = text;
+				activeTargetTextRef.current = null;
 				renderStatic(text);
 				onWaveCompleteRef.current?.();
 			},
@@ -282,19 +288,16 @@ const Hero = () => {
 	const pinInnerRef = useRef<HTMLDivElement>(null);
 	const shatterOverlayRef = useRef<SvgShatterOverlayHandle | null>(null);
 
-	// Pause & skip loading shatter animation when viewport width is less than 1000px
 	const [isDesktopViewport, setIsDesktopViewport] = useState<boolean>(false);
 
-	// Immediate stage index for heading, subtitle, and stats
 	const [activeIndex, setActiveIndex] = useState<number>(0);
 	const currentIndexRef = useRef<number>(0);
+	const lastAnimatedStageRef = useRef<number | null>(null);
 
-	// Gated target stage index for the SVG (waits for reassembly when shattered)
 	const [svgTargetIndex, setSvgTargetIndex] = useState<number>(0);
 	const svgTargetIndexRef = useRef<number>(0);
 	const pendingSvgSwapRef = useRef<boolean>(false);
 
-	// Controls which SVG is currently mounted & whether its draw + entrance animations have completed
 	const [displayedSvgIndex, setDisplayedSvgIndex] = useState<number>(0);
 	const [isSvgAnimComplete, setIsSvgAnimComplete] = useState<boolean>(false);
 
@@ -322,7 +325,6 @@ const Hero = () => {
 		};
 	}, []);
 
-	// Flush any pending scroll SVG swap immediately if resized below 1000px mid-transition
 	useEffect(() => {
 		if (!isDesktopViewport && pendingSvgSwapRef.current) {
 			pendingSvgSwapRef.current = false;
@@ -332,8 +334,10 @@ const Hero = () => {
 		}
 	}, [isDesktopViewport]);
 
-	const handleTitleWaveComplete = useCallback(() => {
+	const animateDetailsIn = useCallback((stageKey: number) => {
 		if (!sectionRef.current) return;
+		if (lastAnimatedStageRef.current === stageKey) return;
+		lastAnimatedStageRef.current = stageKey;
 
 		const targets = [subtitleRef.current, statsRef.current].filter(Boolean);
 		if (!targets.length) return;
@@ -352,6 +356,10 @@ const Hero = () => {
 				}
 			);
 		}, sectionRef);
+	}, []);
+
+	const handleTitleWaveComplete = useCallback(() => {
+		// Subtitle and stats sync with the SVG element instead of the title wave
 	}, []);
 
 	const syncSvgReadyState = useCallback(() => {
@@ -387,7 +395,6 @@ const Hero = () => {
 			ScrollTrigger.refresh();
 		};
 
-		// Defer pin-spacer DOM mutation until after initial paint so LCP is not blocked
 		const rafId = window.requestAnimationFrame(() => {
 			ctx = gsap.context(() => {
 				ScrollTrigger.create({
@@ -408,6 +415,7 @@ const Hero = () => {
 
 						if (nextIndex !== currentIndexRef.current) {
 							currentIndexRef.current = nextIndex;
+							lastAnimatedStageRef.current = null;
 							const detailTargets = [subtitleRef.current, statsRef.current].filter(Boolean);
 							if (detailTargets.length) {
 								gsap.set(detailTargets, { opacity: 0, y: 40, overwrite: "auto" });
@@ -490,6 +498,8 @@ const Hero = () => {
 
 				requestAnimationFrame(() => {
 					if (!illustrationRef.current) return;
+					// Start subtitle & stats entrance right as the new element begins animating in
+					animateDetailsIn(svgTargetIndex);
 					gsap.fromTo(
 						illustrationRef.current,
 						{ autoAlpha: 0, scale: 0.88, rotation: 10, filter: "blur(8px)" },
@@ -514,7 +524,7 @@ const Hero = () => {
 		return () => {
 			timeline.kill();
 		};
-	}, [svgTargetIndex, displayedSvgIndex, syncSvgReadyState]);
+	}, [svgTargetIndex, displayedSvgIndex, syncSvgReadyState, animateDetailsIn]);
 
 	const activeStage = HERO_STAGES[activeIndex] ?? HERO_STAGES[0];
 	const isShatterEnabled = isSvgAnimComplete && isDesktopViewport;
@@ -522,7 +532,6 @@ const Hero = () => {
 	return (
 		<section ref={sectionRef} id="first-section" className="home-hero overflow-x-clip">
 			<div ref={pinInnerRef} className="hm-hero-sticky-inner">
-				{/* Only mount and load shatter overlay on desktop viewports (>= 1000px) */}
 				{isDesktopViewport && (
 					<SvgShatterOverlay
 						ref={shatterOverlayRef}

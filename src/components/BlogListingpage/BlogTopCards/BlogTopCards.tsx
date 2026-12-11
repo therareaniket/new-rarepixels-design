@@ -43,7 +43,7 @@ const BlogTopCards = () => {
 					<SwiperSlide className='blog-top-swiper'>
 						<Link href="/Blog/from-unknown-to-unforgettable-branding" title='from-unknown-to-unforgettable-branding'>
 							<div className="blog-top-card-image w-[785] h-[442] rounded-[20px] bg-[#040E36]">
-								<Image className='w-[100%] h-[100%] object-cover' loading='eager' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/articles-image-set/unknown-to-unforgettable-blog.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
+								<Image className='w-[100%] h-[100%] object-cover' loading='eager' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/insights-image-set/unknown-to-unforgettable-blog.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
 							</div>
 
 							<div className="blog-top-card-content">
@@ -80,7 +80,7 @@ const BlogTopCards = () => {
 					<SwiperSlide className='blog-top-swiper'>
 						<Link href="/Blog/diy-ui-ux-vs-experts-business-growth" title='diy-ui-ux-vs-experts-business-growth'>
 							<div className="blog-top-card-image w-[785] h-[442] rounded-[20px] bg-[#040E36]">
-								<Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/articles-image-set/ux-falls-short.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
+								<Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/insights-image-set/ux-falls-short.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
 							</div>
 
 							<div className="blog-top-card-content">
@@ -117,7 +117,7 @@ const BlogTopCards = () => {
 					<SwiperSlide className='blog-top-swiper'>
 						<Link href="/Blog/rarepixels-turns-2-the-big-game-is-still-loading" title='rarepixels-turns-2-the-big-game-is-still-loading'>
 							<div className="blog-top-card-image w-[785] h-[442] rounded-[20px] bg-[#040E36]">
-								<Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/articles-image-set/2nd-Anniversary-web.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
+								<Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/insights-image-set/2nd-Anniversary-web.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
 							</div>
 
 							<div className="blog-top-card-content">
@@ -154,7 +154,7 @@ const BlogTopCards = () => {
 					<SwiperSlide className='blog-top-swiper'>
 						<Link href="/Blog/why-businesses-need-ux-masters-not-just-creative-designers" title='why-businesses-need-ux-masters-not-just-creative-designers'>
 							<div className="blog-top-card-image w-[785] h-[442] rounded-[20px] bg-[#040E36]">
-								<Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/articles-image-set/Why-Serious-Businesses-Invest-in-UX-Masters.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
+								<Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/insights-image-set/Why-Serious-Businesses-Invest-in-UX-Masters.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
 							</div>
 
 							<div className="blog-top-card-content">
@@ -191,7 +191,7 @@ const BlogTopCards = () => {
 					<SwiperSlide className='blog-top-swiper'>
 						<Link href="/Blog/emotion-in-ui-ux-and-user-loyalty" title='emotion-in-ui-ux-and-user-loyalty'>
 							<div className="blog-top-card-image w-[785] h-[442] rounded-[20px] bg-[#040E36]">
-								<Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/articles-image-set/UX-Makes-Users-Lose-Interest.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
+								<Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/insights-image-set/UX-Makes-Users-Lose-Interest.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
 							</div>
 
 							<div className="blog-top-card-content">
@@ -228,7 +228,7 @@ const BlogTopCards = () => {
 					<SwiperSlide className='blog-top-swiper'>
 						<Link href="/Blog/ui-ux-strategies-client-retention" title='ui-ux-strategies-client-retention'>
 							<div className="blog-top-card-image w-[785] h-[442] rounded-[20px] bg-[#040E36]">
-								<Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/articles-image-set/UX-Strategies-That-Can-Double-Your-Client-Retention.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
+								<Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/insights-image-set/UX-Strategies-That-Can-Double-Your-Client-Retention.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
 							</div>
 
 							<div className="blog-top-card-content">
@@ -265,7 +265,7 @@ const BlogTopCards = () => {
 					<SwiperSlide className='blog-top-swiper'>
 						<Link href="/Blog/ui-ux-social-media-marketing-success" title='ui-ux-social-media-marketing-success'>
 							<div className="blog-top-card-image w-[785] h-[442] rounded-[20px] bg-[#040E36]">
-								<Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/articles-image-set/UX-Turns-Social-Media-Traffic-into-Result.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
+								<Image className='w-[100%] h-[100%] object-cover' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/insights-image-set/UX-Turns-Social-Media-Traffic-into-Result.webp" alt="blog-detail-image" width={1000} height={562} draggable={false}></Image>
 							</div>
 
 							<div className="blog-top-card-content">

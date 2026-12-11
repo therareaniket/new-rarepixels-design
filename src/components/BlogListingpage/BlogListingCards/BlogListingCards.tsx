@@ -5,7 +5,8 @@ import Link from 'next/link';
 import './bloglistingcard.css';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { blogs } from '@/data/blogs';
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { SlidersHorizontal } from 'lucide-react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,37 +15,94 @@ gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORIES = ["All", "UI/UX", "Technical", "Life at Rarepixels", "Branding", "Comic"] as const;
 
-const DESKTOP_BOTTOM_GAP = 50;
-const MOBILE_BOTTOM_GAP = 30;
+const BOTTOM_GAP = 50;
 const SAFETY_GAP = 30;
+const MOBILE_DOCK_BREAKPOINT = 480;
+
+const isBelow480 = () => typeof window !== "undefined" && window.innerWidth < MOBILE_DOCK_BREAKPOINT;
 
 const BlogListingCards = () => {
 	const [selectedCategory, setSelectedCategory] = useState<string>("All");
+	const [isDockedButton, setIsDockedButton] = useState<boolean>(false);
+	const [isExpandedFromButton, setIsExpandedFromButton] = useState<boolean>(false);
 
 	const sectionRef = useRef<HTMLElement | null>(null);
 	const tabWrapperRef = useRef<HTMLDivElement | null>(null);
 	const tabScrollTriggerRef = useRef<ScrollTrigger | null>(null);
 	const scrollResetTimerRef = useRef<number | null>(null);
 	const scrollListenerRef = useRef<(() => void) | null>(null);
+	const isDockedRef = useRef<boolean>(false);
+	const isExpandedRef = useRef<boolean>(false);
+	const isCollapsingRef = useRef<boolean>(false);
+
+	const setDockedState = (docked: boolean, expanded: boolean) => {
+		isDockedRef.current = docked;
+		isExpandedRef.current = expanded;
+		setIsDockedButton(docked);
+		setIsExpandedFromButton(expanded);
+	};
+
+	const setExpandedState = (expanded: boolean) => {
+		isExpandedRef.current = expanded;
+		setIsExpandedFromButton(expanded);
+	};
+
+	const collapseExpandedTabsToButton = useCallback(() => {
+		const tabWrapper = tabWrapperRef.current;
+		if (!tabWrapper || isCollapsingRef.current) return;
+
+		isCollapsingRef.current = true;
+		gsap.killTweensOf(tabWrapper);
+		gsap.set(tabWrapper, { clearProps: "top" });
+
+		// Slide expanded tabs to the right edge first, then morph back into button
+		gsap.to(tabWrapper, {
+			x: window.innerWidth,
+			duration: 0.35,
+			ease: "power2.in",
+			overwrite: true,
+			onComplete: () => {
+				setExpandedState(false);
+				requestAnimationFrame(() => {
+					const rect = tabWrapper.getBoundingClientRect();
+					const currentWidth = rect.width || tabWrapper.offsetWidth;
+					const targetLeft = window.innerWidth - currentWidth - 16;
+					const baseLeft = rect.left - ((gsap.getProperty(tabWrapper, "x") as number) || 0);
+					const finalX = Math.max(0, targetLeft - baseLeft);
+
+					gsap.fromTo(
+						tabWrapper,
+						{ x: finalX + 35, opacity: 0.7 },
+						{
+							x: finalX,
+							opacity: 1,
+							duration: 0.28,
+							ease: "power3.out",
+							overwrite: true,
+							onComplete: () => {
+								isCollapsingRef.current = false;
+							},
+						}
+					);
+				});
+			},
+		});
+	}, []);
 
 	const filteredBlogs = useMemo(() => {
 		if (selectedCategory === "All") return blogs;
 		return blogs.filter((blog) => blog.category === selectedCategory);
 	}, [selectedCategory]);
 
-useLayoutEffect(() => {
+	useLayoutEffect(() => {
 		const section = sectionRef.current;
 		const tabWrapper = tabWrapperRef.current;
 
 		if (!section || !tabWrapper) return;
 
-		const isMobile = () => window.matchMedia("(max-width: 575px)").matches;
-		const getBottomGap = () => (isMobile() ? MOBILE_BOTTOM_GAP : DESKTOP_BOTTOM_GAP);
-
 		let hasReachedStickyPosition = false;
-		let currentBottomGap = getBottomGap();
+		let currentBottomGap = BOTTOM_GAP;
 		let lastWrapperHeight = -1;
-		let lastMobileState = isMobile();
 		let resizeRafId: number | null = null;
 		let rafId1: number | null = null;
 		let rafId2: number | null = null;
@@ -55,37 +113,155 @@ useLayoutEffect(() => {
 			return Math.max(0, viewportHeight - wrapperHeight - bottomGap);
 		};
 
-		const updateBottomSpace = (force = false) => {
-			const mobile = isMobile();
-			const wrapperHeight = tabWrapper.offsetHeight;
+		const calculateRightOffset = () => {
+			const rect = tabWrapper.getBoundingClientRect();
+			const currentWidth = rect.width || tabWrapper.offsetWidth;
+			const rightEdgePadding = 16;
+			const targetLeft = window.innerWidth - currentWidth - rightEdgePadding;
+			const baseLeft = rect.left - ((gsap.getProperty(tabWrapper, "x") as number) || 0);
+			return Math.max(0, targetLeft - baseLeft);
+		};
 
-			if (!force && mobile === lastMobileState && wrapperHeight === lastWrapperHeight) {
+		const alignButtonRightEdge = () => {
+			requestAnimationFrame(() => {
+				if (!tabWrapper) return;
+				const targetX = calculateRightOffset();
+				gsap.set(tabWrapper, { x: targetX });
+			});
+		};
+
+		const clearMobileDockState = () => {
+			hasReachedStickyPosition = false;
+			isCollapsingRef.current = false;
+			gsap.killTweensOf(tabWrapper);
+			gsap.set(tabWrapper, { clearProps: "x" });
+			setDockedState(false, false);
+		};
+
+		// Step 1: Slide full tab bar to the right first; Step 2: Morph into button onComplete
+		const applyMobileDocked = (animate: boolean) => {
+			if (isCollapsingRef.current) return;
+			gsap.killTweensOf(tabWrapper);
+			gsap.set(tabWrapper, { clearProps: "top" });
+
+			if (!animate) {
+				setDockedState(true, false);
+				alignButtonRightEdge();
 				return;
 			}
 
-			lastMobileState = mobile;
+			// Keep TabsList rendered during the slide so the tab slides right first
+			setDockedState(false, false);
+
+			requestAnimationFrame(() => {
+				const slideOutX = window.innerWidth;
+
+				gsap.to(tabWrapper, {
+					x: slideOutX,
+					duration: 0.45,
+					ease: "power2.in",
+					overwrite: true,
+					onComplete: () => {
+						if (!isBelow480() || !hasReachedStickyPosition) return;
+
+						// Now morph into the button and bring it cleanly to the right corner
+						setDockedState(true, false);
+
+						requestAnimationFrame(() => {
+							const finalButtonX = calculateRightOffset();
+							gsap.fromTo(
+								tabWrapper,
+								{ x: finalButtonX + 40, opacity: 0.7 },
+								{
+									x: finalButtonX,
+									opacity: 1,
+									duration: 0.3,
+									ease: "power3.out",
+									overwrite: true,
+								}
+							);
+						});
+					},
+				});
+			});
+		};
+
+		const applyMobileExpandedDocked = () => {
+			setDockedState(true, true);
+			gsap.set(tabWrapper, { clearProps: "top,opacity" });
+
+			requestAnimationFrame(() => {
+				const targetX = calculateRightOffset();
+				gsap.to(tabWrapper, {
+					x: targetX,
+					duration: 1,
+					ease: "power2.out",
+					overwrite: true,
+				});
+			});
+		};
+
+		const applyMobileUndocked = (animate: boolean) => {
+			hasReachedStickyPosition = false;
+			isCollapsingRef.current = false;
+			gsap.killTweensOf(tabWrapper);
+			setDockedState(false, false);
+			gsap.set(tabWrapper, { clearProps: "top,opacity" });
+
+			if (animate) {
+				gsap.to(tabWrapper, {
+					x: 0,
+					duration: 1,
+					ease: "power2.out",
+					overwrite: true,
+				});
+			} else {
+				gsap.set(tabWrapper, {
+					x: 0,
+				});
+			}
+		};
+
+		const updateBottomSpace = (force = false) => {
+			const wrapperHeight = tabWrapper.offsetHeight;
+
+			if (!force && wrapperHeight === lastWrapperHeight) {
+				return;
+			}
+
 			lastWrapperHeight = wrapperHeight;
 
-			const gap = mobile ? MOBILE_BOTTOM_GAP : DESKTOP_BOTTOM_GAP;
 			section.style.setProperty(
 				"--tab-bottom-space",
-				`${wrapperHeight + gap + SAFETY_GAP}px`
+				`${wrapperHeight + BOTTOM_GAP + SAFETY_GAP}px`
 			);
 		};
 
-		// 1. Add syncActiveState here (inside useLayoutEffect, before gsap.context)
 		const syncActiveState = (self: ScrollTrigger) => {
 			updateBottomSpace(true);
 
+			if (!isBelow480()) {
+				clearMobileDockState();
+				if (self.isActive) {
+					hasReachedStickyPosition = true;
+					currentBottomGap = BOTTOM_GAP;
+					gsap.set(tabWrapper, {
+						top: calculateBottomTop(currentBottomGap),
+						x: 0,
+					});
+				} else if (self.scroll() <= self.start) {
+					hasReachedStickyPosition = false;
+					gsap.set(tabWrapper, { top: 0, x: 0 });
+				}
+				return;
+			}
+
+			gsap.set(tabWrapper, { clearProps: "top" });
 			if (self.isActive) {
 				hasReachedStickyPosition = true;
-				currentBottomGap = getBottomGap();
-				gsap.set(tabWrapper, {
-					top: calculateBottomTop(currentBottomGap),
-				});
+				applyMobileDocked(false);
 			} else if (self.scroll() <= self.start) {
-				hasReachedStickyPosition = false;
-				gsap.set(tabWrapper, { top: 0 });
+				applyMobileUndocked(false);
 			}
 		};
 
@@ -98,12 +274,31 @@ useLayoutEffect(() => {
 				resizeRafId = null;
 				updateBottomSpace();
 
-				if (!hasReachedStickyPosition) return;
+				if (!isBelow480()) {
+					clearMobileDockState();
+					if (!hasReachedStickyPosition) {
+						gsap.set(tabWrapper, { x: 0 });
+						return;
+					}
+					currentBottomGap = BOTTOM_GAP;
+					gsap.set(tabWrapper, {
+						top: calculateBottomTop(currentBottomGap),
+						x: 0,
+					});
+					return;
+				}
 
-				currentBottomGap = getBottomGap();
-				gsap.set(tabWrapper, {
-					top: calculateBottomTop(currentBottomGap),
-				});
+				gsap.set(tabWrapper, { clearProps: "top" });
+				if (!hasReachedStickyPosition) {
+					gsap.set(tabWrapper, { x: 0 });
+					return;
+				}
+
+				if (isExpandedRef.current) {
+					applyMobileExpandedDocked();
+				} else {
+					applyMobileDocked(false);
+				}
 			});
 		};
 
@@ -118,11 +313,17 @@ useLayoutEffect(() => {
 
 				onEnter: () => {
 					hasReachedStickyPosition = true;
-					currentBottomGap = getBottomGap();
 
+					if (isBelow480()) {
+						applyMobileDocked(true);
+						return;
+					}
+
+					currentBottomGap = BOTTOM_GAP;
+					gsap.set(tabWrapper, { x: 0 });
 					gsap.to(tabWrapper, {
 						top: calculateBottomTop(currentBottomGap),
-						duration: isMobile() ? 0.6 : 1.1,
+						duration: 1.1,
 						ease: "power2.out",
 						overwrite: true,
 					});
@@ -130,13 +331,23 @@ useLayoutEffect(() => {
 
 				onEnterBack: () => {
 					hasReachedStickyPosition = true;
+					if (isBelow480()) {
+						applyMobileDocked(true);
+					}
 				},
 
 				onLeaveBack: () => {
 					hasReachedStickyPosition = false;
 
+					if (isBelow480()) {
+						applyMobileUndocked(true);
+						return;
+					}
+
+					setDockedState(false, false);
 					gsap.to(tabWrapper, {
 						top: 0,
+						x: 0,
 						duration: 0.6,
 						ease: "power2.out",
 						overwrite: true,
@@ -148,28 +359,42 @@ useLayoutEffect(() => {
 				onRefresh: (self) => {
 					updateBottomSpace(true);
 
+					if (!isBelow480()) {
+						clearMobileDockState();
+						if (self.isActive && hasReachedStickyPosition) {
+							currentBottomGap = BOTTOM_GAP;
+							gsap.set(tabWrapper, {
+								top: calculateBottomTop(currentBottomGap),
+								x: 0,
+							});
+						} else if (self.scroll() <= self.start) {
+							hasReachedStickyPosition = false;
+							gsap.set(tabWrapper, { top: 0, x: 0 });
+						}
+						return;
+					}
+
+					gsap.set(tabWrapper, { clearProps: "top" });
 					if (self.isActive && hasReachedStickyPosition) {
-						currentBottomGap = getBottomGap();
-						gsap.set(tabWrapper, {
-							top: calculateBottomTop(currentBottomGap),
-						});
+						if (isExpandedRef.current) {
+							applyMobileExpandedDocked();
+						} else {
+							applyMobileDocked(false);
+						}
 					} else if (self.scroll() <= self.start) {
-						hasReachedStickyPosition = false;
-						gsap.set(tabWrapper, { top: 0 });
+						applyMobileUndocked(false);
 					}
 				},
 			});
 
 			tabScrollTriggerRef.current = scrollTrigger;
 
-			// 2. Reset scroll if entering from a lower section and sync initial state
 			if (!window.location.hash && window.scrollY > 0) {
 				window.scrollTo({ top: 0, behavior: "auto" });
 			}
 			syncActiveState(scrollTrigger);
 		}, section);
 
-		// 3. Re-sync after route transition layout settles
 		rafId1 = window.requestAnimationFrame(() => {
 			rafId2 = window.requestAnimationFrame(() => {
 				ScrollTrigger.refresh();
@@ -209,6 +434,67 @@ useLayoutEffect(() => {
 		};
 	}, []);
 
+	// Close expanded mobile tabs when user scrolls or clicks outside
+	useEffect(() => {
+		if (!isBelow480() || !isDockedButton || !isExpandedFromButton) return;
+
+		const initialScrollY = window.scrollY;
+
+		const handleOutsideClick = (event: MouseEvent) => {
+			const tabWrapper = tabWrapperRef.current;
+			if (!tabWrapper) return;
+			if (!tabWrapper.contains(event.target as Node)) {
+				collapseExpandedTabsToButton();
+			}
+		};
+
+		const handleMobileScrollClose = () => {
+			if (!isBelow480() || !isDockedRef.current || !isExpandedRef.current || isCollapsingRef.current) {
+				return;
+			}
+			if (Math.abs(window.scrollY - initialScrollY) > 4) {
+				collapseExpandedTabsToButton();
+			}
+		};
+
+		document.addEventListener("mousedown", handleOutsideClick);
+		window.addEventListener("scroll", handleMobileScrollClose, { passive: true });
+
+		return () => {
+			document.removeEventListener("mousedown", handleOutsideClick);
+			window.removeEventListener("scroll", handleMobileScrollClose);
+		};
+	}, [isDockedButton, isExpandedFromButton, collapseExpandedTabsToButton]);
+
+	const handleDockButtonClick = () => {
+		if (!isBelow480()) return;
+		const tabWrapper = tabWrapperRef.current;
+		isCollapsingRef.current = false;
+		setExpandedState(true);
+
+		if (tabWrapper) {
+			gsap.set(tabWrapper, { clearProps: "top,opacity" });
+			requestAnimationFrame(() => {
+				const rect = tabWrapper.getBoundingClientRect();
+				const currentWidth = rect.width || tabWrapper.offsetWidth;
+				const targetLeft = window.innerWidth - currentWidth - 16;
+				const baseLeft = rect.left - ((gsap.getProperty(tabWrapper, "x") as number) || 0);
+				const targetX = Math.max(0, targetLeft - baseLeft);
+
+				gsap.fromTo(
+					tabWrapper,
+					{ x: window.innerWidth * 0.5 },
+					{
+						x: targetX,
+						duration: 0.38,
+						ease: "power3.out",
+						overwrite: true,
+					}
+				);
+			});
+		}
+	};
+
 	const handleCategoryChange = (value: string) => {
 		setSelectedCategory(value);
 
@@ -227,9 +513,15 @@ useLayoutEffect(() => {
 			scrollListenerRef.current = null;
 		}
 
+		if (isBelow480() && isDockedRef.current && isExpandedRef.current) {
+			collapseExpandedTabsToButton();
+			return;
+		}
+
 		scrollTrigger?.disable(false);
 		gsap.killTweensOf(tabWrapper);
-		gsap.set(tabWrapper, { top: 0 });
+		gsap.set(tabWrapper, isBelow480() ? { x: 0, clearProps: "top,opacity" } : { top: 0, x: 0 });
+		setDockedState(false, false);
 
 		const sectionTop = section.getBoundingClientRect().top + window.scrollY;
 		if (window.scrollY > sectionTop) {
@@ -246,7 +538,7 @@ useLayoutEffect(() => {
 			}
 
 			requestAnimationFrame(() => {
-				gsap.set(tabWrapper, { top: 0 });
+				gsap.set(tabWrapper, isBelow480() ? { x: 0, clearProps: "top,opacity" } : { top: 0, x: 0 });
 				ScrollTrigger.refresh();
 
 				if (scrollTrigger) {
@@ -270,6 +562,8 @@ useLayoutEffect(() => {
 		scrollResetTimerRef.current = window.setTimeout(finalizeReset, 120);
 	};
 
+	const showMobileCollapsedButton = isBelow480() && isDockedButton && !isExpandedFromButton;
+
 	return (
 		<section ref={sectionRef} id="blog-listing-cate-section second-section" className="section blog-listing-cate-section">
 			<div className="container-sm">
@@ -281,18 +575,32 @@ useLayoutEffect(() => {
 				</div>
 
 				<Tabs value={selectedCategory} onValueChange={handleCategoryChange} className="bloglisting-layout">
-					<div ref={tabWrapperRef} className="bloglisting-tab-sticky-wrap">
-						<TabsList className="bloglisting-tab-wrapper">
-							{CATEGORIES.map((category) => (
-								<TabsTrigger
-									key={category}
-									value={category}
-									className="blog-listing-tab text-18 font-normal py-[6px] px-[18px] rounded-[20px] cursor-pointer"
-								>
-									{category}
-								</TabsTrigger>
-							))}
-						</TabsList>
+					<div
+						ref={tabWrapperRef}
+						className={`bloglisting-tab-sticky-wrap ${showMobileCollapsedButton ? "is-docked-button" : ""} ${isBelow480() && isDockedButton && isExpandedFromButton ? "is-docked-expanded" : ""}`}
+					>
+						{showMobileCollapsedButton ? (
+							<button
+								type="button"
+								onClick={handleDockButtonClick}
+								className="bloglisting-docked-btn"
+								aria-label={`Filter categories. Current: ${selectedCategory}`}
+							>
+								<SlidersHorizontal size={15} />
+							</button>
+						) : (
+							<TabsList className="bloglisting-tab-wrapper">
+								{CATEGORIES.map((category) => (
+									<TabsTrigger
+										key={category}
+										value={category}
+										className="blog-listing-tab text-18 font-normal py-[6px] px-[18px] rounded-[20px] cursor-pointer"
+									>
+										{category}
+									</TabsTrigger>
+								))}
+							</TabsList>
+						)}
 					</div>
 
 					<div className="bloglisting-content-wrapper">
