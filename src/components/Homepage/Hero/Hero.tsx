@@ -1256,13 +1256,10 @@ const Hero = () => {
 
 					<div className="hm-hero-text-wrapper relative overflow-hidden bg-white text-center pt-[152px] pb-[115px]">
 						<h2 className="h1 font-semibold disc-wave-title">
-							<DiscWaveText
-								text={activeStage.title}
-								onWaveComplete={handleTitleWaveComplete}
-							/>
+							<DiscWaveText text={activeStage.title} onWaveComplete={handleTitleWaveComplete} />
 						</h2>
 
-						<div className="mt-[32px] hm-hero-'top 150%'-text">
+						<div className="mt-[32px] hm-hero-subtitle-text">
 							<p ref={subtitleRef} className="text-18 font-normal">{activeStage.subtitle}</p>
 						</div>
 
