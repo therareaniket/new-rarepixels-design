@@ -27,6 +27,7 @@ const BlogListingCards = () => {
 	const [isExpandedFromButton, setIsExpandedFromButton] = useState<boolean>(false);
 
 	const sectionRef = useRef<HTMLElement | null>(null);
+	const triggerSentinelRef = useRef<HTMLDivElement | null>(null);
 	const tabWrapperRef = useRef<HTMLDivElement | null>(null);
 	const tabScrollTriggerRef = useRef<ScrollTrigger | null>(null);
 	const scrollResetTimerRef = useRef<number | null>(null);
@@ -49,7 +50,7 @@ const BlogListingCards = () => {
 
 	const collapseExpandedTabsToButton = useCallback(() => {
 		const tabWrapper = tabWrapperRef.current;
-		if (!tabWrapper || isCollapsingRef.current) return;
+		if (!tabWrapper || isCollapsingRef.current || !isDockedRef.current) return;
 
 		isCollapsingRef.current = true;
 		gsap.killTweensOf(tabWrapper);
@@ -62,6 +63,13 @@ const BlogListingCards = () => {
 			ease: "power2.in",
 			overwrite: true,
 			onComplete: () => {
+				// If user scrolled back to the top while collapsing, stay undocked at top
+				if (!isDockedRef.current) {
+					isCollapsingRef.current = false;
+					gsap.set(tabWrapper, { x: 0, opacity: 1 });
+					return;
+				}
+
 				setExpandedState(false);
 				requestAnimationFrame(() => {
 					const rect = tabWrapper.getBoundingClientRect();
@@ -96,9 +104,10 @@ const BlogListingCards = () => {
 
 	useLayoutEffect(() => {
 		const section = sectionRef.current;
+		const sentinel = triggerSentinelRef.current;
 		const tabWrapper = tabWrapperRef.current;
 
-		if (!section || !tabWrapper) return;
+		if (!section || !sentinel || !tabWrapper) return;
 
 		let hasReachedStickyPosition = false;
 		let currentBottomGap = BOTTOM_GAP;
@@ -134,11 +143,10 @@ const BlogListingCards = () => {
 			hasReachedStickyPosition = false;
 			isCollapsingRef.current = false;
 			gsap.killTweensOf(tabWrapper);
-			gsap.set(tabWrapper, { clearProps: "x" });
+			gsap.set(tabWrapper, { clearProps: "x,opacity" });
 			setDockedState(false, false);
 		};
 
-		// Step 1: Slide full tab bar to the right first; Step 2: Morph into button onComplete
 		const applyMobileDocked = (animate: boolean) => {
 			if (isCollapsingRef.current) return;
 			gsap.killTweensOf(tabWrapper);
@@ -150,7 +158,6 @@ const BlogListingCards = () => {
 				return;
 			}
 
-			// Keep TabsList rendered during the slide so the tab slides right first
 			setDockedState(false, false);
 
 			requestAnimationFrame(() => {
@@ -164,7 +171,6 @@ const BlogListingCards = () => {
 					onComplete: () => {
 						if (!isBelow480() || !hasReachedStickyPosition) return;
 
-						// Now morph into the button and bring it cleanly to the right corner
 						setDockedState(true, false);
 
 						requestAnimationFrame(() => {
@@ -194,7 +200,7 @@ const BlogListingCards = () => {
 				const targetX = calculateRightOffset();
 				gsap.to(tabWrapper, {
 					x: targetX,
-					duration: 1,
+					duration: 0.38,
 					ease: "power2.out",
 					overwrite: true,
 				});
@@ -211,7 +217,7 @@ const BlogListingCards = () => {
 			if (animate) {
 				gsap.to(tabWrapper, {
 					x: 0,
-					duration: 1,
+					duration: 0.45,
 					ease: "power2.out",
 					overwrite: true,
 				});
@@ -259,7 +265,9 @@ const BlogListingCards = () => {
 			gsap.set(tabWrapper, { clearProps: "top" });
 			if (self.isActive) {
 				hasReachedStickyPosition = true;
-				applyMobileDocked(false);
+				if (!isExpandedRef.current) {
+					applyMobileDocked(false);
+				}
 			} else if (self.scroll() <= self.start) {
 				applyMobileUndocked(false);
 			}
@@ -306,7 +314,8 @@ const BlogListingCards = () => {
 
 		const context = gsap.context(() => {
 			const scrollTrigger = ScrollTrigger.create({
-				trigger: tabWrapper,
+				// Use the non-sticky sentinel so start position never drifts when tabs stick/morph
+				trigger: sentinel,
 				start: "top top",
 				endTrigger: section,
 				end: "bottom bottom",
@@ -434,11 +443,12 @@ const BlogListingCards = () => {
 		};
 	}, []);
 
-	// Close expanded mobile tabs when user scrolls or clicks outside
+	// Close expanded mobile tabs when user scrolls down/up or clicks outside
 	useEffect(() => {
 		if (!isBelow480() || !isDockedButton || !isExpandedFromButton) return;
 
-		const initialScrollY = window.scrollY;
+		let lastScrollY = window.scrollY;
+		let totalDelta = 0;
 
 		const handleOutsideClick = (event: MouseEvent) => {
 			const tabWrapper = tabWrapperRef.current;
@@ -452,7 +462,11 @@ const BlogListingCards = () => {
 			if (!isBelow480() || !isDockedRef.current || !isExpandedRef.current || isCollapsingRef.current) {
 				return;
 			}
-			if (Math.abs(window.scrollY - initialScrollY) > 4) {
+			const currentScrollY = window.scrollY;
+			totalDelta += Math.abs(currentScrollY - lastScrollY);
+			lastScrollY = currentScrollY;
+
+			if (totalDelta > 6) {
 				collapseExpandedTabsToButton();
 			}
 		};
@@ -470,9 +484,10 @@ const BlogListingCards = () => {
 		if (!isBelow480()) return;
 		const tabWrapper = tabWrapperRef.current;
 		isCollapsingRef.current = false;
-		setExpandedState(true);
+		setDockedState(true, true);
 
 		if (tabWrapper) {
+			gsap.killTweensOf(tabWrapper);
 			gsap.set(tabWrapper, { clearProps: "top,opacity" });
 			requestAnimationFrame(() => {
 				const rect = tabWrapper.getBoundingClientRect();
@@ -513,15 +528,12 @@ const BlogListingCards = () => {
 			scrollListenerRef.current = null;
 		}
 
-		if (isBelow480() && isDockedRef.current && isExpandedRef.current) {
-			collapseExpandedTabsToButton();
-			return;
-		}
-
+		// Reset back to open tabs at the top of the section (for both desktop & mobile)
+		isCollapsingRef.current = false;
 		scrollTrigger?.disable(false);
 		gsap.killTweensOf(tabWrapper);
-		gsap.set(tabWrapper, isBelow480() ? { x: 0, clearProps: "top,opacity" } : { top: 0, x: 0 });
 		setDockedState(false, false);
+		gsap.set(tabWrapper, isBelow480() ? { x: 0, clearProps: "top,opacity" } : { top: 0, x: 0 });
 
 		const sectionTop = section.getBoundingClientRect().top + window.scrollY;
 		if (window.scrollY > sectionTop) {
@@ -538,14 +550,13 @@ const BlogListingCards = () => {
 			}
 
 			requestAnimationFrame(() => {
+				setDockedState(false, false);
 				gsap.set(tabWrapper, isBelow480() ? { x: 0, clearProps: "top,opacity" } : { top: 0, x: 0 });
 				ScrollTrigger.refresh();
 
 				if (scrollTrigger) {
 					scrollTrigger.enable();
-					if (window.scrollY > scrollTrigger.start && window.scrollY < scrollTrigger.end) {
-						scrollTrigger.refresh();
-					}
+					ScrollTrigger.refresh();
 				}
 			});
 		};
@@ -575,6 +586,9 @@ const BlogListingCards = () => {
 				</div>
 
 				<Tabs value={selectedCategory} onValueChange={handleCategoryChange} className="bloglisting-layout">
+					{/* Non-sticky sentinel so ScrollTrigger start stays anchored to the natural top position */}
+					<div ref={triggerSentinelRef} aria-hidden="true" className="w-full h-0 pointer-events-none" />
+
 					<div
 						ref={tabWrapperRef}
 						className={`bloglisting-tab-sticky-wrap ${showMobileCollapsedButton ? "is-docked-button" : ""} ${isBelow480() && isDockedButton && isExpandedFromButton ? "is-docked-expanded" : ""}`}

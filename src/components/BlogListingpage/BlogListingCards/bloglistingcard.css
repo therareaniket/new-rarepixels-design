@@ -15,7 +15,7 @@
     top: 0;
     width: max-content;
     max-width: calc(100vw - 40px);
-    margin-top: 70px;
+    margin-top: 20px;
     margin-left: auto;
     margin-right: auto;
     z-index: 20;
@@ -140,7 +140,7 @@
 @media (max-width: 575px) {
     .blog-listing-cate-section { overflow-x: clip; }
 
-    .bloglisting-tab-sticky-wrap { width: 100%; max-width: none; margin-top: 40px; margin-left: 0; margin-right: -20px; overflow: visible; }
+    .bloglisting-tab-sticky-wrap { width: 100%; max-width: none; margin-top: 10px; margin-left: 0; margin-right: -20px; overflow: visible; }
 
     .bloglisting-tab-wrapper {
         display: flex;
@@ -213,7 +213,7 @@
     .blog-listing-image { height: 190px; }
 
     .blog-listing-cate-section { padding-bottom: 75px; }
-    .bloglisting-content-wrapper { --tab-bottom-space: 100px; }
+    .bloglisting-content-wrapper { --tab-bottom-space: 0; }
 }
 
 @media (max-width: 374px) { }

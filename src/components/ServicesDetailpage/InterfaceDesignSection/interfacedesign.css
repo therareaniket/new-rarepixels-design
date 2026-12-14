@@ -1,0 +1,67 @@
+/* custom */
+
+/* responsive */
+
+@media (max-width: 1799px) { 
+    .interface-design-text p { width: 710px; gap: 25px; }
+}
+
+@media (max-width: 1599px) { 
+    .interface-design-text p { width: 630px; gap: 20px; }
+}
+
+@media (max-width: 1599px) and (max-height: 750px) {}
+
+@media (max-width: 1439px) { 
+    .interface-design-text h2 { width: 380px; }
+    .interface-design-text p { width: 580px; }
+}
+
+@media (max-width: 1359px) { 
+    .interface-design-text p { width: 620px; }
+}
+
+@media (max-width: 1359px) and (max-height: 600px) { }
+
+@media (max-width: 1199px) { 
+    .interface-design-text p { width: 525px; }
+}
+
+@media (max-width: 1024px) { 
+    .interface-design-text p { width: 500px; }
+}
+
+@media (max-width: 1024px) and (max-height: 770px) { }
+
+@media (max-width: 991px) { 
+    .interface-design-text { flex-direction: column; gap: 25px; text-align: center; margin: 0 auto; }
+    .interface-design-text h2 { width: 100%; }
+    .interface-design-text p { width: 85%; margin: 0 auto; gap: 15px; }
+}
+
+@media (max-width: 839px) { }
+
+@media (max-width: 767px) { }
+
+@media (max-width: 639px) { 
+    .interface-design-text p { width: 100%; }
+
+    .interface-design-text { gap: 20px; }
+}
+
+@media (max-width: 575px) { }
+
+@media (max-width: 479px) { }
+
+@media (max-width: 439px) { 
+    .interface-design-text { text-align: left; gap: 20px; }
+}
+
+@media (max-width: 400px) { 
+    .interface-design-text { gap: 15px; }
+    .interface-design-text p { gap: 10px; }
+}
+
+@media (max-width: 374px) { }
+
+@media (max-width: 359px) { }

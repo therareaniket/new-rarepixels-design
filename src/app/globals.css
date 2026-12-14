@@ -295,6 +295,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
     .text-20  { font-size: 18px; line-height: 26px; }
     /* .text-18  { font-size: 16px; line-height: 24px; } */
     .text-16  { font-size: 14px; line-height: 22px; }
+
+    .text-90 { font-size: 52px; line-height: 58px; }
 }
 
 @media (max-width: 839px) {
@@ -307,7 +309,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
     /* .text-18  { font-size: 16px; line-height: 24px; } */
     .text-16  { font-size: 14px; line-height: 22px; }
 
-    .text-90 { font-size: 52px; line-height: 58px; }
+    .text-90 { font-size: 50px; line-height: 56px; }
 }
 
 @media (max-width: 767px) {

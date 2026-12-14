@@ -7,11 +7,11 @@ const UiUxDesignpage = () => {
 	return (
 		<section id='first-section' className='services-detail-hero-wrapper h-[700px] mt-[68px] relative '>
 			<div className="container">
-				<div className="servies-detail-hero-title w-[1052] text-center m-auto pt-[80px]">
-					<h1 className='font-[700] text-90'>Research-Led Interfaces People Keep Using</h1>
+				<div className="servies-detail-hero-title w-[1115] text-center m-auto pt-[80px]">
+					<h1 className='font-[700] text-90'>Interfaces That Feel Right. Experiences That Work.</h1>
 				</div>
 
-				<div className="services-detailsub-paragraph services-detailsub-paragraph-for-tablet w-[416px] hidden">
+				<div className="services-detailsub-paragraph services-detailsub-paragraph-for-tablet w-[416px] hidden bg-[#]">
 					<p className='text-18'>Experience strategy, interface design, interaction design, design systems, and product design, covering the disciplines needed to build digital products people choose to use.</p>
 				</div>
 
