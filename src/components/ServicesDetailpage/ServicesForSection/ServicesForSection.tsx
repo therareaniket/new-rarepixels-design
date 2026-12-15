@@ -4,14 +4,14 @@ import './servicesforsection.css'
 
 const ServicesForSection = () => {
     return (
-        <section className='section bg-[#D5D8E2]'>
+        <section className='services-for-section section bg-[#D5D8E2]'>
             <div className="container">
                 <div className="services-for-section-text w-[820px]">
                     <h2 className='font-semibold'>Who We Build UI/UX Work For</h2>
                     <p className='text-18 font-normal mt-[20px]'>Not every business needs the same digital experience. Whether you&apos;re starting something new, fixing what&apos;s not working or preparing to grow, we design around where you are and what you need next.</p>
                 </div>
 
-                <div className="services-for-card-wrapper h-[430px] mt-[60px] flex justify-between items-end">
+                <div className="services-for-card-wrapper services-for-card-wrapper-desktop h-[430px] mt-[60px] flex justify-between items-end">
                     <div className="services-for-card services-for-card-1 w-[340px] h-[340px] rounded-[20px] bg-[#FFFFFF] p-[30px]">
                         <h3 className='h4 font-semibold'>Businesses Launching a New Product</h3>
                         <p className='text-18 font-normal mt-[20px]'>Have an idea ready to take shape? We help turn early concepts into well-planned digital products, building the right foundation through research, strategy and thoughtful design. </p>
