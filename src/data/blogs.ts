@@ -6,6 +6,12 @@ export type Blog = {
 };
 
 export const blogs: Blog[] = [
+        {
+        title: "Why Do We Trust Some Websites Within 5 Seconds?",
+        href: "/Blog/why-people-trust-some-websites",
+        image: "",
+        category: "UI/UX",
+    },
     {
         title: "From Unknown to Unforgettable: How Branding Makes Businesses Recognisable",
         href: "/Blog/from-unknown-to-unforgettable-branding",
