@@ -11,8 +11,8 @@ const ServicesProcessSection = () => {
                     <p className="text-18 font-normal mt-[20px]">Eight stages, each building on the one before it, with research completed before design decisions are made. The same process guides every UI/UX engagement, from a single-screen redesign to a full product build. Scope decides how much time each stage takes.</p>
                 </div>
 
-                <div className="services-process-card-wrapper w-[100%] flex flex-col items-center mt-[60px] h-[800px] relative overflow-hidden">
-                    <div className="services-process-card services-process-card-1 w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
+                <div className="services-process-card-wrapper w-[100%] flex flex-col items-center mt-[60px] h-[800px] relative ">
+                    <div className="services-process-card services-process-card-1 services-process-active w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
                         <span className="services-process-number h3 font-semibold ">01</span>
 
                         <div className="services-process-card-text">
@@ -24,7 +24,7 @@ const ServicesProcessSection = () => {
                         </div>
                     </div>
 
-                    <div className="services-process-card services-process-card-2 w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
+                    <div className="services-process-card services-process-card-2 services-process-active w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
                         <span className="services-process-number h3 font-semibold ">02</span>
 
                         <div className="services-process-card-text">
@@ -36,7 +36,7 @@ const ServicesProcessSection = () => {
                         </div>
                     </div>
 
-                    <div className="services-process-card services-process-card-3 w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
+                    <div className="services-process-card services-process-card-3 services-process-active w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
                         <span className="services-process-number h3 font-semibold ">03</span>
 
                         <div className="services-process-card-text">
@@ -48,7 +48,7 @@ const ServicesProcessSection = () => {
                         </div>
                     </div>
 
-                    <div className="services-process-card services-process-card-4 w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
+                    <div className="services-process-card services-process-card-4 services-process-active w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
                         <span className="services-process-number h3 font-semibold ">04</span>
 
                         <div className="services-process-card-text">
@@ -60,7 +60,7 @@ const ServicesProcessSection = () => {
                         </div>
                     </div>
 
-                    <div className="services-process-card services-process-card-5 w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
+                    <div className="services-process-card services-process-card-5 services-process-active w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
                         <span className="services-process-number h3 font-semibold ">05</span>
 
                         <div className="services-process-card-text">
@@ -72,7 +72,7 @@ const ServicesProcessSection = () => {
                         </div>
                     </div>
 
-                    <div className="services-process-card services-process-car6 w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
+                    <div className="services-process-card services-process-car6 services-process-active w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
                         <span className="services-process-number h3 font-semibold ">06</span>
 
                         <div className="services-process-card-text">
@@ -84,7 +84,7 @@ const ServicesProcessSection = () => {
                         </div>
                     </div>
 
-                    <div className="services-process-card services-process-card-7 w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
+                    <div className="services-process-card services-process-card-7 services-process-active w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
                         <span className="services-process-number h3 font-semibold ">07</span>
 
                         <div className="services-process-card-text">
@@ -96,7 +96,7 @@ const ServicesProcessSection = () => {
                         </div>
                     </div>
 
-                    <div className="services-process-card services-process-card-8 w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
+                    <div className="services-process-card services-process-card-8 services-process-active w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
                         <span className="services-process-number h3 font-semibold ">08</span>
 
                         <div className="services-process-card-text">

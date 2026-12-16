@@ -1,9 +1,9 @@
 "use client";
 
 import Image from 'next/image';
-import './uiuxdesign.css'
+import './servicesdetailhero.css'
 
-const UiUxDesignpage = () => {
+const ServicesDetailHeroSection = () => {
 	return (
 		<section id='first-section' className='services-detail-hero-wrapper h-[700px] mt-[68px] relative '>
 			<div className="container">
@@ -31,4 +31,4 @@ const UiUxDesignpage = () => {
 	)
 }
 
-export default UiUxDesignpage
+export default ServicesDetailHeroSection
