@@ -5,7 +5,7 @@ import { RoundedChevronCard } from "./RoundedChevronCard";
 
 const SubServicesSection = () => {
     return (
-        <section className="section bg-[#061651]">
+        <section className="section bg-[#040E36]">
             <div className="container">
                 <div className="sub-services-text text-[#fff] m-auto text-center">
                     <h2>Seven Disciplines. One Connected Design Approach.</h2>

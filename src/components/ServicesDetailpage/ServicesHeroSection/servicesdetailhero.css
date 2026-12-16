@@ -1,6 +1,6 @@
 /* custom */
 
-.services-detail-hero-wrapper { background-image: url('/services-detail/services-detail-hero-bg.svg'); background-position: center; background-size: contain; }
+/* .services-detail-hero-wrapper { background-image: url('/services-detail/services-detail-hero-bg.svg'); background-position: center; background-size: contain; } */
 
 .services-detail-heromasktext { left: 50%; transform: translateX(-50%); }
 .services-detail-heromasktext span { font-size: 120px; line-height: 90px; }

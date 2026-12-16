@@ -7,7 +7,7 @@ const ServicesProcessSection = () => {
         <section className="section" style={{ paddingBottom: 0 }}>
             <div className="container">
                 <div className="services-process-title-text w-[1118px] text-center m-auto">
-                    <h2 className="font-semibold">Our UI/UX Design Process</h2>
+                    <h2 className="font-semibold">UI/UX Design Process</h2>
                     <p className="text-18 font-normal mt-[20px]">Eight stages, each building on the one before it, with research completed before design decisions are made. The same process guides every UI/UX engagement, from a single-screen redesign to a full product build. Scope decides how much time each stage takes.</p>
                 </div>
 
