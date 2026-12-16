@@ -90,45 +90,51 @@
 @media (max-width: 1199px) { }
 
 @media (max-width: 1024px) { 
+    .services-for-section { overflow: hidden; }
     .services-for-card-wrapper { width: max-content; gap: 20px; }
-    .services-for-section .container { overflow: hidden; }
+    /* .services-for-section .container { overflow: hidden; } */
 
-    .services-for-number-2 { right: 360px; }
-    .services-for-number-3 { right: 235px; }
-    .services-for-number-4 { right: 115px; }
+    /* .services-for-number-2 { right: 360px; } */
+    /* .services-for-number-3 { right: 235px; } */
+    /* .services-for-number-4 { right: 115px; } */
 }
 
 @media (max-width: 1024px) and (max-height: 770px) { 
     .services-for-card-wrapper { width: 100%; gap: 0; }
-    .services-for-card-1 { width: 190px; height: 310px; }
-    .services-for-card-2 { width: 210px; height: 330px; }
-    .services-for-card-3 { width: 230px; height: 350px; }
-    .services-for-card-4 { width: 250px; height: 370px; }
+    .services-for-card-1 { width: 190px; height: 280px; }
+    .services-for-card-2 { width: 210px; height: 290px; }
+    .services-for-card-3 { width: 230px; height: 300px; }
+    .services-for-card-4 { width: 250px; height: 310px; }
 
     .services-for-card .h4 { font-size: 20px; line-height: 26px; }
     .services-for-card-number-wrapper { height: 34px; }
-    .services-for-number { font-size: 20px; line-height: 24px; }
+    /* .services-for-number { font-size: 20px; line-height: 24px; } */
 
-    .services-for-number-2 { right: 430px; }
-    .services-for-number-3 { right: 325px; }
-    .services-for-number-4 { right: 225px; }
+    /* .services-for-number-2 { right: 430px; } */
+    /* .services-for-number-3 { right: 325px; } */
+    /* .services-for-number-4 { right: 225px; } */
+
+    .services-for-card p { height: 180px; }
+    .services-for-card h3 { height: 48px; }
 }
 
 @media (max-width: 991px) { 
     .services-for-card-wrapper { width: max-content; gap: 20px; height: 340px; overflow-x: scroll; }
-    .services-for-section .container { overflow: hidden; }
+    /* .services-for-section .container { overflow: hidden; } */
 
     .services-for-card-1 { width: 280px; height: 280px; }
     .services-for-card-2 { width: 300px; height: 300px; }
     .services-for-card-3 { width: 320px; height: 320px; }
     .services-for-card-4 { width: 340px; height: 340px; }
 
-    .services-for-number-2 { right: 305px; }
-    .services-for-number-3 { right: 215px; }
-    .services-for-number-4 { right: 125px; }
+    /* .services-for-number-2 { right: 305px; } */
+    /* .services-for-number-3 { right: 215px; } */
+    /* .services-for-number-4 { right: 125px; } */
 
-    .services-for-number { font-size: 20px; line-height: 26px; padding: 4px 24px; }
-    .services-for-card-number-wrapper { height: 36px; }
+    /* .services-for-number { font-size: 20px; line-height: 26px; padding: 4px 24px; } */
+    .services-for-card-number-wrapper { height: 33px; }
+    .services-for-number-3 { right: 60px; }
+    .services-for-card p { height: 120px; }
 }
 
 @media (max-width: 839px) { 
@@ -150,12 +156,15 @@
     .services-for-card-wrapper { height: 310px; }
 
     .services-for-section-text { width: 100%; }
+
+    .services-for-card p { height: 140px; }
+    .services-for-card h3 { height: 45px; }
 }
 
 @media (max-width: 639px) { 
-    .services-for-number-2 { right: 184px; }
+    /* .services-for-number-2 { right: 184px; }
     .services-for-number-3 { right: 102px; }
-    .services-for-number-4 { right: 20px; }
+    .services-for-number-4 { right: 20px; } */
 }
 
 @media (max-width: 575px) { 
@@ -164,13 +173,13 @@
     .services-for-card-3 { width: 290px; height: 290px; }
     .services-for-card-4 { width: 310px; height: 310px; }
 
-    .services-for-number { padding: 4px 20px; font-size: 18px; line-height: 22px; }
+    /* .services-for-number { padding: 4px 20px; font-size: 18px; line-height: 22px; } */
 
     .services-for-card-number-wrapper { height: 32px; }
 
-    .services-for-number-2 { right: 164px; }
+    /* .services-for-number-2 { right: 164px; }
     .services-for-number-3 { right: 92px; }
-    .services-for-number-4 { right: 20px; }
+    .services-for-number-4 { right: 20px; } */
 }
 
 @media (max-width: 479px) { }

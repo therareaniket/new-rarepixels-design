@@ -20,7 +20,7 @@
     .interface-design-text h2 { width: 380px; }
     .interface-design-text p { width: 580px; }
 
-        .what-uiux-covers-text h2 { width: 430px; }
+    .what-uiux-covers-text h2 { width: 430px; }
     .what-uiux-covers-text p { width: 580px; }
 }
 
@@ -41,7 +41,7 @@
 
 @media (max-width: 1024px) { 
     .interface-design-text p { width: 500px; }
-        .what-uiux-covers-text p { width: 500px; }
+    .what-uiux-covers-text p { width: 500px; }
 }
 
 @media (max-width: 1024px) and (max-height: 770px) { }

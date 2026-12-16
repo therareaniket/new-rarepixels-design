@@ -6,6 +6,7 @@ import SubServicesSection from "@/components/ServicesDetailpage/SubServicesSecti
 import UiUxProjectSection from "@/components/ServicesDetailpage/UIUXProjectSection/UiUxProjectSection";
 import WhatUIUXDesignCovers from "@/components/ServicesDetailpage/WhatUiUxDesignCovers/WhatUIUXDesignCovers";
 import ServicesDetailHeroSection from "@/components/ServicesDetailpage/ServicesHeroSection/ServicesDetailHeroSection";
+import ServicesToolsSection from "@/components/ServicesDetailpage/ServicesToolsSection/ServicesToolsSection";
 
 
 export default function UiUxDesign() {
@@ -17,6 +18,7 @@ export default function UiUxDesign() {
             <SubServicesSection />
             <ServicesForSection />
             <ServicesProcessSection />
+            <ServicesToolsSection />
             <UiUxProjectSection />
             <Faq />
         </>

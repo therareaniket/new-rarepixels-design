@@ -66,12 +66,12 @@
 }
 
 @media (max-width: 991px) { 
-    .services-detail-hero-wrapper { height: 560px; }
+    .services-detail-hero-wrapper { height: 500px; }
     .servies-detail-hero-title { width: 100%; }
     .services-detailsub-paragraph-for-desktop { display: none; }
     .services-detailsub-paragraph-for-tablet { display: block; width: 80%; text-align: center; margin: 20px auto 0; }
 
-    .services-detail-heromasktext span { font-size: 96px; }
+    .services-detail-heromasktext span { font-size: 70px; }
 }
 
 @media (max-width: 839px) { 
