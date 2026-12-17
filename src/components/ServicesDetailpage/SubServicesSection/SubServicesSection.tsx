@@ -5,7 +5,7 @@ import { RoundedChevronCard } from "./RoundedChevronCard";
 
 const SubServicesSection = () => {
     return (
-        <section className="section bg-[#040E36]">
+        <section className="section bg-[#061651]">
             <div className="container">
                 <div className="sub-services-text text-[#fff] m-auto text-center">
                     <h2>Seven Disciplines. One Connected Design Approach.</h2>
@@ -32,7 +32,7 @@ const SubServicesSection = () => {
                             </div>
                         </RoundedChevronCard>
 
-                        <div className="sub-services-card sub-services-card-2 rounded-[20px] rounded-tr-[60px] bg-[#F8F8FA] p-[30px]">
+                        <div className="sub-services-card sub-services-card-2 rounded-[20px] rounded-tr-[60px] bg-[#FFFFFF] p-[30px]">
                             <h3 className="font-semibold w-[80%]">Website Design</h3>
 
                             <p className="text-18 font-normal mt-[20px]">
@@ -42,7 +42,7 @@ const SubServicesSection = () => {
                     </div>
 
                     <div className="sub-services-card-row flex gap-[30px]">
-                        <div className="sub-services-card sub-services-card-3 rounded-[20px] rounded-tl-[60px] bg-[#ACB1C5] p-[30px]">
+                        <div className="sub-services-card sub-services-card-3 rounded-[20px] rounded-tl-[60px] bg-[#D3E9FF] p-[30px]">
                             <h3 className="font-semibold w-[80%]">Product &amp; App Design</h3>
 
                             <p className="text-18 font-normal mt-[20px]">
@@ -50,7 +50,7 @@ const SubServicesSection = () => {
                             </p>
                         </div>
 
-                        <div className="sub-services-card sub-services-card-4 rounded-[20px] bg-[#F8F8FA] p-[30px]">
+                        <div className="sub-services-card sub-services-card-4 rounded-[20px] bg-[#FFFFFF] p-[30px]">
                             <h3 className="font-semibold w-[80%]">Prototype &amp; Validation</h3>
 
                             <p className="text-18 font-normal mt-[20px]">
@@ -58,7 +58,7 @@ const SubServicesSection = () => {
                             </p>
                         </div>
 
-                        <div className="sub-services-card sub-services-card-5 rounded-[20px] rounded-br-[60px] bg-[#ACB1C5] p-[30px]">
+                        <div className="sub-services-card sub-services-card-5 rounded-[20px] rounded-br-[60px] bg-[#D3E9FF] p-[30px]">
                             <h3 className="font-semibold w-[80%]">Design Systems</h3>
 
                             <p className="text-18 font-normal mt-[20px]">
@@ -68,7 +68,7 @@ const SubServicesSection = () => {
                     </div>
 
                     <div className="sub-services-card-row flex gap-[30px]">
-                        <div className="sub-services-card sub-services-card-6 rounded-[20px] rounded-bl-[60px] bg-[#F8F8FA] p-[30px]">
+                        <div className="sub-services-card sub-services-card-6 rounded-[20px] rounded-bl-[60px] bg-[#FFFFFF] p-[30px]">
                             <h3 className="font-semibold w-[80%]">Interface Design</h3>
 
                             <p className="text-18 font-normal mt-[20px]">

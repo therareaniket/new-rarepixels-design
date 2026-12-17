@@ -91,7 +91,7 @@ const InquiryForm = () => {
     };
 
     return (
-        <section className="section bg-[#FBF9E9]">
+        <section className="section bg-[#FCFBEE]">
             <div className="container-sm">
                 <div className="hm-inquiry-form-title">
                     <h2 className="font-semibold ">Project Inquiry Form</h2>

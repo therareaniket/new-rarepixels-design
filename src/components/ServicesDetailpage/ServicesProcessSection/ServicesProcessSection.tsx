@@ -12,7 +12,7 @@ const ServicesProcessSection = () => {
                 </div>
 
                 <div className="services-process-card-wrapper w-[100%] flex flex-col items-center mt-[60px] h-[800px] relative ">
-                    <div className="services-process-card services-process-card-1 services-process-active w-[1000px] h-[250px] bg-[#F1F2F5] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
+                    <div className="services-process-card services-process-card-1 services-process-active w-[1000px] h-[250px]  rounded-[20px] py-[30px] px-[92px] flex gap-[20px]">
                         <span className="services-process-number h3 font-semibold ">01</span>
 
                         <div className="services-process-card-text">

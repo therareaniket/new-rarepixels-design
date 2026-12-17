@@ -9,7 +9,7 @@
 .regular-subtitle { width: 500px; }
 .year-timeline-line { margin-top: 150px; }
 .tl-baseline { width: 100%; height: 1px; position: relative; background-color: rgba(198, 198, 198, 0.5); }
-.years-dot { width: max-content; height: max-content; transform: translateX(100%); position: absolute; bottom: 1px; right: auto; margin-bottom: 0; background-color: #040E36; color: rgba(253, 253, 253, 0.2); }
+.years-dot { width: max-content; height: max-content; transform: translateX(100%); position: absolute; bottom: 1px; right: auto; margin-bottom: 0; background-color: #061651; color: rgba(253, 253, 253, 0.2); }
 .the-dot { display: block; width: 10px; height: 10px; border-radius: 50%; transform: translate(0%, 50%); }
 .years-dot.active { right: 500px; color: rgba(253, 253, 253, 1); }
 .years-dot.active .the-dot { background-color: #ED0180; }
@@ -100,18 +100,18 @@
 
     .year-description-tablet { position: relative; display: block; }
     .year-description-tablet .year-detail-info { position: relative; z-index: 1; }
-    .year-description-tablet .timeline-year-title { position: relative; background-color: #040E36; }
-    .year-description-tablet .year-detail-info-2025, .year-description-tablet .year-detail-info-2026 { background-color: #040E36; position: absolute; top: 0px; left: 0; margin-top: 0; }
+    .year-description-tablet .timeline-year-title { position: relative; background-color: #061651; }
+    .year-description-tablet .year-detail-info-2025, .year-description-tablet .year-detail-info-2026 { background-color: #061651; position: absolute; top: 0px; left: 0; margin-top: 0; }
 
     .details-info-text .h1 { width: 100%;  }
     .timeline-line-tab { display: block; position: absolute; top: 50%; z-index: 1; width: 100%; height: 2px; background-color: #ED0180;  }
 
-    .year-description-tablet .timeline-year-title { position: relative; width: 100%; background-color: #040e36; }
+    .year-description-tablet .timeline-year-title { position: relative; width: 100%; background-color: #061651; }
     .year-description-tablet .timeline-year-title > span:first-child { 
         position: relative; 
         display: inline-block;
         z-index: 2;
-        background-color: #040e36;
+        background-color: #061651;
         padding-right: 10px;
         white-space: nowrap;
         will-change: transform;

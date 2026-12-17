@@ -4,7 +4,7 @@ import './servicesforsection.css'
 
 const ServicesForSection = () => {
     return (
-        <section className='services-for-section section bg-[#D5D8E2]'>
+        <section className='services-for-section section bg-[#FFFFFF]'>
             <div className="container">
                 <div className="services-for-section-text w-[820px]">
                     <h2 className='font-semibold'>Who We Build UI/UX Work For</h2>
@@ -12,23 +12,23 @@ const ServicesForSection = () => {
                 </div>
 
                 <div className="services-for-card-wrapper services-for-card-wrapper-desktop h-[430px] mt-[60px] flex justify-between items-end">
-                    <div className="services-for-card services-for-card-1 w-[340px] h-[340px] rounded-[20px] bg-[#FFFFFF] p-[30px]">
+                    <div className="services-for-card services-for-card-1 w-[340px] h-[340px] rounded-[20px] bg-[#E7F3FF] p-[30px]">
                         <h3 className='h4 font-semibold'>Launching a New Product</h3>
                         <p className='text-18 font-normal mt-[20px]'>Have an idea ready to take shape? We help turn early concepts into well-planned digital products, building the right foundation through research, strategy and thoughtful design. </p>
                     </div>
 
-                    <div className="services-for-card services-for-card-2 w-[370px] h-[370px] rounded-[20px] bg-[#FFFFFF] p-[30px]">
+                    <div className="services-for-card services-for-card-2 w-[370px] h-[370px] rounded-[20px] bg-[#D3E9FF] p-[30px]">
                         <h3 className='h4 font-semibold'> Underperforming Product</h3>
                         {/* <h3 className='h4 font-semibold'>Businesses With an Underperforming Product</h3> */}
                         <p className='text-18 font-normal mt-[20px]'>Getting visitors but not enough action? If users are dropping off, struggling to navigate or missing important features, we help identify what&apos;s going wrong and make the experience work better. </p>
                     </div>
 
-                    <div className="services-for-card services-for-card-3 w-[400px] h-[400px] rounded-[20px] bg-[#FFFFFF] p-[30px]">
+                    <div className="services-for-card services-for-card-3 w-[400px] h-[400px] rounded-[20px] bg-[#B0D6FF] p-[30px]">
                         <h3 className='h4 font-semibold'>Scale-ups and Product Teams</h3>
                         <p className='text-18 font-normal mt-[20px]'>Growing faster than your product can keep up? We help bring structure to evolving products through scalable design systems, consistent experiences and design support that grows with your team. </p>
                     </div>
 
-                    <div className="services-for-card services-for-card-4 w-[430px] h-[430px] rounded-[20px] bg-[#FFFFFF] p-[30px]">
+                    <div className="services-for-card services-for-card-4 w-[430px] h-[430px] rounded-[20px] bg-[#81B9FF] p-[30px]">
                         <h3 className='h4 font-semibold'>Rebuilding or Migrations Website</h3>
                         <p className='text-18 font-normal mt-[20px]'>Outgrown your current digital experience? Whether you&apos;re redesigning, migrating platforms or rethinking your product, we help make the transition smoother without losing sight of what already works. </p>
                     </div>

@@ -41,7 +41,7 @@ const About = () => {
     }, []);
 
     return (
-        <section className="section bg-[#040E36]">
+        <section className="section bg-[#061651]">
             <div className="container">
                 <div className="hm-abt-wrapper">
                     <div className="hm-abt-title-wrapper flex justify-between text-[white]">

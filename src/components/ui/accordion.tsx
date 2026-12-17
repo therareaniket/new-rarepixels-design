@@ -43,7 +43,7 @@ function AccordionTrigger({
 
         <ChevronDownIcon
           data-slot="accordion-trigger-icon"
-          className="pointer-events-none mt-1 shrink-0 transition-transform duration-500 ease-in-out group-data-[panel-open]:rotate-180 "
+          className="pointer-events-none mt-1 shrink-0 transition-transform duration-500 ease-in-out group-data-[panel-open]:rotate-180 text-[#81A782]"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

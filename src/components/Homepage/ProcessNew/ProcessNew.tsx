@@ -26,7 +26,7 @@ const ProcessNew = () => {
     }, [])
 
     return (
-        <section className="section bg-[#FBF9E9]">
+        <section className="section bg-[#FCFBEE]">
             <div className="container">
                 <div className="process-headings mb-[60px] flex items-center justify-between">
                     <h2>Work Process We Follow</h2>

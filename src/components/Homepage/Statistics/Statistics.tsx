@@ -54,7 +54,7 @@ const Statistics = () => {
 	}, []);
 	
 	return (
-		<section className="section bg-[#040E36]">
+		<section className="section bg-[#061651]">
 			<div className="container">
 				<div className="stats-card-wrapper stats-desktop-structure">
 					<div className="stats-card-row flex items-start">

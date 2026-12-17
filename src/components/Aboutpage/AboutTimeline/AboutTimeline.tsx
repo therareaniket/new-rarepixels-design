@@ -282,7 +282,7 @@ export default function AboutTimeline() {
 
     return (
         <>
-            <section id="second-section" className="timeline-section bg-[#040E36]">
+            <section id="second-section" className="timeline-section bg-[#061651]">
                 <div className="abt-tl-sticky section">
                     <div className="container">
                         <div className="timeline-titles">
@@ -356,7 +356,7 @@ export default function AboutTimeline() {
 
                                         <div>
                                             <h3 className="timeline-year-title timeline-year-title-2024 h1 text-white mb-[20px] relative">
-                                                <span className="relative z-2 bg-[#040E36] pr-[10px]">2024</span>
+                                                <span className="relative z-2 bg-[#061651] pr-[10px]">2024</span>
                                                 <span className="timeline-line-tab timeline-line-tab-2024"></span>
                                             </h3>
 
@@ -375,7 +375,7 @@ export default function AboutTimeline() {
 
                                         <div>
                                             <h3 className="timeline-year-title timeline-year-title-2025 h1 text-white mb-[20px] relative">
-                                                <span className="relative z-2 bg-[#040E36] pr-[10px]">2025</span>
+                                                <span className="relative z-2 bg-[#061651] pr-[10px]">2025</span>
                                                 <span className="timeline-line-tab timeline-line-tab-2025"></span>
                                             </h3>
 
@@ -394,7 +394,7 @@ export default function AboutTimeline() {
 
                                         <div>
                                             <h3 className="timeline-year-title timeline-year-title-2026 h1 text-white mb-[20px] relative">
-                                                <span className="relative z-2 bg-[#040E36] pr-[10px]">2026</span>
+                                                <span className="relative z-2 bg-[#061651] pr-[10px]">2026</span>
                                                 <span className="timeline-line-tab timeline-line-tab-2026"></span>
                                             </h3>
 

@@ -332,7 +332,7 @@ const testimonialsData = [
 	{
 		id: 2,
 		quote: "Rarepixels enhanced our online presence with their outstanding website design and development services. From concept to launch, their team delivered a fully responsive, SEO-optimized site that boosted our traffic. Their creativity, technical expertise, and seamless collaboration made the process effortless.",
-		bgClass: "bg-[#FBF9E9]",
+		bgClass: "bg-[#FCFBEE]",
 		initials: "ES",
 		name: "Edvin Simon",
 		role: "Senior Manager",
@@ -340,7 +340,7 @@ const testimonialsData = [
 	{
 		id: 3,
 		quote: "The RarePixels team is indeed working in the line of their brand. I came across many teams during my professional journey but the Team RarePixels are indeed rarest RARE! I have seen them growing as a team and it's really commendable the freedom and spirit with which they enjoy working and that reflects through their creativity, makes their work very special and unique by matching the present trend & technologies.",
-		bgClass: "bg-[#FCD4E9]",
+		bgClass: "bg-[#FFF0FA]",
 		initials: "AD",
 		name: "Ami Desai",
 		role: "Founder",
@@ -348,7 +348,7 @@ const testimonialsData = [
 	{
 		id: 4,
 		quote: "Working with RarePixels team is awesome. They are a highly professional team experts in design, development and digital marketing. They analysed and integrated our needs and translated them into proposals and results that exceeded our expectations. I highly recommend this team.",
-		bgClass: "bg-[#D5D8E2]",
+		bgClass: "bg-[#E7F3FF]",
 		initials: "BY",
 		name: "Bernard Saint Yves",
 		role: "Director",
@@ -356,7 +356,7 @@ const testimonialsData = [
 	{
 		id: 5,
 		quote: "RarePixels has delivered their services with outstanding professionalism throughout. Their work is consistently creative, fresh, and always on time. They maintain clear and transparent communication. Every detail is handled with care and explained upfront. Truly a dependable and highly recommended team.",
-		bgClass: "bg-[#FBF8F5]",
+		bgClass: "bg-[#F7F2EC]",
 		initials: "CP",
 		name: "Chintan Patel",
 		role: "Managing Director",
@@ -481,11 +481,7 @@ const Testimonials = () => {
 
 	return (
 		<>
-			<section
-				ref={sectionRef}
-				id="second-section"
-				className="section hm-testimonial-section py-[60px]"
-			>
+			<section ref={sectionRef} id="second-section" className="section hm-testimonial-section py-[60px]">
 				<div className="container">
 					<div className="hm-testimonial-title w-[850px] max-w-full">
 						<h2 className="font-semibold"> Proof Over Promises </h2>

@@ -22,7 +22,7 @@
 .services-process-card:nth-child(1) {
   position: relative;
   z-index: 0;
-  background-color: #040E36;
+  background-color: #061651;
   color: #ffffff;
   box-shadow: 0 12px 30px rgba(6, 22, 81, 0.25);
 }

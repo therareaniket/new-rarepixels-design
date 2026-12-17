@@ -134,10 +134,10 @@
     stroke-dashoffset: var(--svg-dash-length);
     will-change: stroke-dashoffset, fill;
 }
-.services-ui-ux { --svg-path-color: rgba(164, 171, 199, 0.5); --svg-dash-length: 2000; --svg-draw-duration: 8s; --svg-stroke-width: 0.8px; }
-.services-web-development { --svg-path-color: rgba(239, 231, 168, 0.8); --svg-fill-color: rgba(239, 231, 168, 0.8); --svg-dash-length: 15000; --svg-draw-duration: 50s; --svg-stroke-width: 1px; }
-.services-brand-identity { --svg-path-color: rgba(249, 170, 212, 0.5); --svg-fill-color: rgba(249, 170, 212, 0.5); --svg-dash-length: 3000; --svg-draw-duration: 7s; --svg-stroke-width: 1px; }
-.services-social-media { --svg-path-color: #cfdfcf; --svg-fill-color: #cfdfcf; --svg-dash-length: 1200; --svg-draw-duration: 6s; --svg-stroke-width: 1px; }
+.services-ui-ux { --svg-path-color: rgba(176, 214, 255); --svg-dash-length: 2000; --svg-draw-duration: 8s; --svg-stroke-width: 0.8px; }
+.services-web-development { --svg-path-color: #EDE69A; --svg-fill-color: rgba(239, 231, 168, 0.8); --svg-dash-length: 15000; --svg-draw-duration: 50s; --svg-stroke-width: 1px; }
+.services-brand-identity { --svg-path-color: #FFC6EC; --svg-fill-color: rgba(249, 170, 212, 0.5); --svg-dash-length: 3000; --svg-draw-duration: 7s; --svg-stroke-width: 1px; }
+.services-social-media { --svg-path-color: #C6D9C6; --svg-fill-color: #cfdfcf; --svg-dash-length: 1200; --svg-draw-duration: 6s; --svg-stroke-width: 1px; }
 .services-visuals-items.is-drawing svg path {
     animation-name: services-draw-path;
     animation-duration: var(--svg-draw-duration);

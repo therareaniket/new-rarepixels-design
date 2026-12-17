@@ -16,7 +16,7 @@ export const uiUxDesignService: ServicePageData = {
         backgroundColor: "#FFFFFF",
         headingColor: "#111111",
         textColor: "#4A4A4A",
-        watermarkColor: "#F2F2F7",
+        watermarkColor: "#E7F3FF",
         backgroundSvg: (
             <svg viewBox="0 0 1440 700" fill="none" className="w-full h-full">
                 {/* Paste your services-detail-hero-bg.svg paths here */}

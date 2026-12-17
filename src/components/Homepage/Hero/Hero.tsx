@@ -545,7 +545,7 @@ const Hero = () => {
 				)}
 
 				<div className="hm-hero-wrapper">
-					<div className="hm-hero-btm-wrapper bg-[#040E36] pt-[100px] pb-[100px] relative">
+					<div className="hm-hero-btm-wrapper bg-[#061651] pt-[100px] pb-[100px] relative">
 						<div className="container">
 							<div className="hm-hero-btm-text flex justify-between items-end">
 								<div className="hm-hero-btm-text-left w-[460px] text-[#fff]">

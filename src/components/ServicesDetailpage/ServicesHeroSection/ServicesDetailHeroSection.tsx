@@ -24,7 +24,7 @@ const ServicesDetailHeroSection = () => {
 				</div>
 
 				<div className='services-detail-heromasktext absolute z-[0] bottom-[29px] whitespace-nowrap'>
-					<span className='font-[900] text-[#F2F2F7]'>UX/UI Design</span>
+					<span className='font-[900] text-[#E7F3FF]'>UX/UI Design</span>
 				</div>
 			</div>
 		</section>

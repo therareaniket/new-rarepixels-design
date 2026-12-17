@@ -1,6 +1,6 @@
 /*  custom */
 .abt-tree-img { width: 100%; height: 100%; object-fit: contain; }
-.abt-tree-poniter { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); background-color: #040e3699; border: 1px solid #8490841a; }
+.abt-tree-poniter { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); background-color: #01030D; border: 1px solid #8490841a; }
 .abt-rare-tree { position: relative; --clip: 0%; }
 .abt-rare-tree::before {
     content: "";
@@ -9,7 +9,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: #040E36;
+    background-color: #01030D;
     z-index: 2;
     clip-path: inset(0 0 var(--clip) 0);
     will-change: clip-path;

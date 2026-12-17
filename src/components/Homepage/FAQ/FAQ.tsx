@@ -5,12 +5,7 @@ import { flushSync } from "react-dom";
 import Image from 'next/image';
 import Link from 'next/link';
 import gsap from "gsap";
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, } from "@/components/ui/accordion";
 
 const faqs = [
     {

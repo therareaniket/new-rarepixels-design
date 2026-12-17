@@ -51,7 +51,7 @@ function buildRoundedPolygonPath(points: Pt[], radius: number): string {
 
 export const RoundedChevronCard = ({
   variant,
-  fill = "#D5D8E2",
+  fill = "#E7F3FF",
   radius = 18,
   notchDepth,
   className = "",

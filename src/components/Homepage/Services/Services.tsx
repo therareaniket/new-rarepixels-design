@@ -136,7 +136,7 @@ const Services = () => {
                     </div>
 
                     <div className="serv-cards-wrapper mt-[60px] flex flex-wrap items-center justify-between">
-                        <div className="serv-card serv-uiux w-[385px] h-[410px] relative bg-[#D5D8E2] rounded-[20px] p-[30px] cursor-[pointer]">
+                        <div className="serv-card serv-uiux w-[385px] h-[410px] relative bg-[#E7F3FF] rounded-[20px] p-[30px] cursor-[pointer]">
                             <div className="card-heading relative z-[2]">
                                 <h3 className="font-semibold uppercase mb-[10px]">Clarity</h3>
 
@@ -172,7 +172,7 @@ const Services = () => {
                             </div>
                         </div>
 
-                        <div className="serv-card serv-card-dev w-[385px] h-[410px] relative bg-[#FBF9E9] rounded-[20px] p-[30px] cursor-[pointer]">
+                        <div className="serv-card serv-card-dev w-[385px] h-[410px] relative bg-[#FCFBEE] rounded-[20px] p-[30px] cursor-[pointer]">
                             <div className="card-heading relative z-[2]">
                                 <h3 className="font-semibold uppercase mb-[10px]">Momentum</h3>
 
@@ -212,7 +212,7 @@ const Services = () => {
                             </div>
                         </div>
 
-                        <div className="serv-card serv-brand-desi w-[385px] h-[410px] relative bg-[#FCD4E9] rounded-[20px] p-[30px] cursor-[pointer]">
+                        <div className="serv-card serv-brand-desi w-[385px] h-[410px] relative bg-[#FFF0FA] rounded-[20px] p-[30px] cursor-[pointer]">
                             <div className="card-heading relative z-[2]">
                                 <h3 className="font-semibold uppercase mb-[10px]">Perception</h3>
 

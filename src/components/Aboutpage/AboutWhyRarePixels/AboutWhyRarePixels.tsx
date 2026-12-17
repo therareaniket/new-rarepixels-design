@@ -47,7 +47,7 @@ const AboutWhyRarePixels = () => {
     }, []);
 
     return (
-        <section ref={sectionRef} className='section bg-[#040E36] overflow-hidden'>
+        <section ref={sectionRef} className='section bg-[#01030D] overflow-hidden'>
             <div className="container">
                 <div className="abt-why-rare-title flex items-start justify-between">
                     <h2 className='w-[575px] font-semibold text-[white]'>Why You’d Love to Work at RarePixels</h2>
@@ -65,23 +65,23 @@ const AboutWhyRarePixels = () => {
                                 <path d="M525.001 214.156H491.896V247.268H525.001V214.156Z" fill="#C6D9C6" />
                                 <path d="M409.588 123.344H383.725V149.207H409.588V123.344Z" fill="#ED0180" />
                                 <path d="M443 202H431V214H443V202Z" fill="#C6D9C6" />
-                                <path d="M447 311H428V330H447V311Z" fill="#2F3C6E" />
+                                <path d="M447 311H428V330H447V311Z" fill="#443F46" />
                                 <path d="M422.1 281.219H416.309V287.011H422.1V281.219Z" fill="#ED0180" />
-                                <path d="M316.436 88.4141H307.6V97.2525H316.436V88.4141Z" fill="#CDC9C4" />
+                                <path d="M316.436 88.4141H307.6V97.2525H316.436V88.4141Z" fill="#B0D6FF" />
                                 <path d="M136 128H121V143H136V128Z" fill="#ED0180" />
-                                <path d="M398.652 184.891H389.588V193.963H398.652V184.891Z" fill="#2F3C6E" />
-                                <path d="M100 279H76V303H100V279Z" fill="#2F3C6E" />
-                                <path d="M171.678 317.43H159.373V329.741H171.678V317.43Z" fill="#2F3C6E" />
+                                <path d="M398.652 184.891H389.588V193.963H398.652V184.891Z" fill="#443F46" />
+                                <path d="M100 279H76V303H100V279Z" fill="#443F46" />
+                                <path d="M171.678 317.43H159.373V329.741H171.678V317.43Z" fill="#443F46" />
                                 <path d="M217.397 88.4141H208.561V97.2525H217.397V88.4141Z" fill="#ED0180" />
                                 <path d="M180.574 60.4141H166.576V74.4153H180.574V60.4141Z" fill="#E8DB7D" />
-                                <path d="M359.869 60.4141H373.867V74.4153H359.869V60.4141Z" fill="#CDC9C4" />
+                                <path d="M359.869 60.4141H373.867V74.4153H359.869V60.4141Z" fill="#B0D6FF" />
                                 <path d="M142.999 26.5273H113.541V55.9919H142.999V26.5273Z" fill="#E8DB7D" />
-                                <path d="M397.445 26.5273H426.902V55.9919H397.445V26.5273Z" fill="#CDC9C4" />
+                                <path d="M397.445 26.5273H426.902V55.9919H397.445V26.5273Z" fill="#B0D6FF" />
                                 <path d="M242.443 0H224.764V17.6831H242.443V0Z" fill="#E8DB7D" />
-                                <path d="M298.001 0H315.68V17.6831H298.001V0Z" fill="#CDC9C4" />
+                                <path d="M298.001 0H315.68V17.6831H298.001V0Z" fill="#B0D6FF" />
                                 <path d="M504.589 114.543L454.267 152.123L509.862 229.689L507.029 231.725L449.436 151.372L502.507 111.75L504.589 114.543Z" fill="#C6D9C6" />
                                 <path d="M234.819 10.0878L173.85 69.5782L127.408 42.7667L129.135 39.7551L173.298 65.2509L232.394 7.59375L234.819 10.0878Z" fill="#E8DB7D" />
-                                <path d="M305.625 10.0878L366.594 69.5782L413.035 42.7667L411.308 39.7551L367.145 65.2509L308.05 7.59375L305.625 10.0878Z" fill="#CDC9C4" />
+                                <path d="M305.625 10.0878L366.594 69.5782L413.035 42.7667L411.308 39.7551L367.145 65.2509L308.05 7.59375L305.625 10.0878Z" fill="#B0D6FF" />
                                 <path d="M76.9623 165.18H102.926V191.092H76.9623V165.18Z" fill="#ED0180" />
                                 <path d="M18.1116 122H38.8809V142.728H18.1116V122Z" fill="#ED0180" />
                                 <path d="M2.99921 252.152H42.3457V291.422H2.99921V252.152Z" fill="#ED0180" />
@@ -89,7 +89,7 @@ const AboutWhyRarePixels = () => {
                             </g>
                             <defs>
                                 <linearGradient id="paint0_linear_4362_7205" x1="262.5" y1="356" x2="262.5" y2="507.5" gradientUnits="userSpaceOnUse">
-                                    <stop stopColor="#2F3C6E" />
+                                    <stop stopColor="#443F46" />
                                     <stop offset="1" stopColor="#040E36" />
                                 </linearGradient>
                                 <clipPath id="clip0_4362_7205">
@@ -110,10 +110,10 @@ const AboutWhyRarePixels = () => {
                         </div>
 
                         <div className="abt-tree-poniter abt-tree-poniter-2 flex items-start justify-between w-[396px] p-[20px] rounded-[20px] absolute top-[60px] right-[240px]">
-                            <span className='w-[8px] h-[8px] rounded-[1px] bg-[#CDC9C4] mt-[10px]'></span>
+                            <span className='w-[8px] h-[8px] rounded-[1px] bg-[#B0D6FF] mt-[10px]'></span>
 
                             <div className="abt-tree-text w-[338px]">
-                                <h3 className='h6 text-[#CDC9C4] font-semibold mb-[10px]'>Own Your Craft</h3>
+                                <h3 className='h6 text-[#B0D6FF] font-semibold mb-[10px]'>Own Your Craft</h3>
                                 <p className='text-18 font-normal text-[#FFFFFF]'> We trust people to take ownership of what they create, pay attention to the details, and keep raising their own creative bar.</p>
                             </div>
                         </div>
