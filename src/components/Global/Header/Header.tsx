@@ -138,11 +138,11 @@ const Header = () => {
                                     </li>
 
                                     <li>
-                                        <Link href="/Services" onClick={closeMegaMenu} className="w-[330px] flex gap-[10px]">
+                                        <Link href="/OurServices" onClick={closeMegaMenu} className="w-[330px] flex gap-[10px]">
                                             <span className="block link-icon flex justify-center items-center w-[52px] h-[52px] rounded-[20px] bg-[#ECF2EC]" style={linkStyleIcon('/Services')}><span className="mm-icon icon-conversion_path"></span></span>
 
                                             <div className="link-info">
-                                                <p className="link-title text-18 font-medium mb-[4px]" style={linkStyle('/Services')}>Services</p>
+                                                <p className="link-title text-18 font-medium mb-[4px]" style={linkStyle('/OurServices')}>Services</p>
                                                 <p className="link-subtitle text-[#585858]">How we turn vision into reality</p>
                                             </div>
                                         </Link>

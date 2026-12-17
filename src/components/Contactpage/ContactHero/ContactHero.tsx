@@ -151,8 +151,8 @@ const ContactHero = () => {
                         x: 400,
                         y: 200,
                         opacity: 0,
-                        duration: 1.2,
-                        delay: 1,
+                        duration: 1.4,
+                        delay: 0.3,
                         ease: "power3.out",
                         clearProps: "transform,opacity",
                     });

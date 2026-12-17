@@ -5,6 +5,8 @@
 
 .indust-details-wrapper .h1 { width: 85%; }
 
+
+
 @media (max-width: 1799px) {
     .indust-lists { width: 1360px; height: 680px; }
     .indust-video-wrapper { width: 800px; }
