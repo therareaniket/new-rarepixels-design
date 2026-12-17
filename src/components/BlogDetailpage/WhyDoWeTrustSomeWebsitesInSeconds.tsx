@@ -15,7 +15,7 @@ const WhyDoWeTrustSomeWebsitesInSeconds = () => {
                         <h1 className="text-[white] mb-[40px]">Why Do We Trust Some Websites Within 5 Seconds?</h1>
 
                         <div className="blog-detail-cover-image w-[100%] h-[562] bg-[black]">
-                            {/* <Image className="w-[100%] h-[100%] object-cover" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/insights-image-set/why-even-the-best-designs-fail-and-what-that-teaches-us-about-the-creative-mindset.webp" alt="blog-detail-image" width={1000} height={562} /> */}
+                            <Image className="w-[100%] h-[100%] object-cover" src="/blog-image/why-do-we-trust-some-websites-within-5-seconds-but-doubt-others-instantly.webp" alt="blog-detail-image" width={1000} height={562} />
                         </div>
 
                         <div className="blod-detail-type blog-detail-type-desktop flex items-center justify-between mt-[40px]">

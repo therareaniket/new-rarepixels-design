@@ -309,7 +309,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
     /* .text-18  { font-size: 16px; line-height: 24px; } */
     .text-16  { font-size: 14px; line-height: 22px; }
 
-    .text-90 { font-size: 50px; line-height: 56px; }
+    .text-90 { font-size: 46px; line-height: 50px; }
 }
 
 @media (max-width: 767px) {
@@ -319,7 +319,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 
     .website-subtitle-mt { margin-top: 15px !important; }
 
-    .text-90 { font-size: 48px; line-height: 54px; }
+    /* .text-90 { font-size: 48px; line-height: 54px; } */
 }
 
 @media (max-width: 639px) {
@@ -363,7 +363,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
     /* .text-18  { font-size: 16px; line-height: 22px; } */
     .text-16  { font-size: 14px; line-height: 22px; }
 
-    .text-90 { font-size: 32px; line-height: 38px; }
+    .text-90 { font-size: 30px; line-height: 36px; }
 }
 
 @media (max-width: 439px) {

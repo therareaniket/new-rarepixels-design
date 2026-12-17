@@ -166,7 +166,7 @@
 }
 
 @media (max-width: 1599px) { 
-    .servies-detail-hero-title { padding-top: 50px; width: 955px; }
+    .servies-detail-hero-title { padding-top: 50px; width: 985px; }
 
     .services-detail-heromasktext span { font-size: 110px; }
     .services-detail-element-art-board { width: 470px; height: 470px; }
@@ -226,7 +226,7 @@
 
 @media (max-width: 839px) { 
     .services-detailsub-paragraph-for-tablet { width: 90%; }
-    .services-detail-hero-wrapper { height: 490px; }
+    .services-detail-hero-wrapper { height: 520px; }
 
     .services-detail-heromasktext span { font-size: 66px;  }
 }
@@ -267,11 +267,11 @@
 }
 
 @media (max-width: 400px) { 
-
+    .servies-detail-hero-title { padding-top: 20px; }
     .services-detailsub-paragraph-for-tablet { margin-top: 12px; }
 
     .services-detail-heromasktext span { font-size: 38px; }
-    .services-detail-hero-wrapper { height: 405px; }
+    .services-detail-hero-wrapper { height: 385px; }
 }
 
 @media (max-width: 374px) { }
