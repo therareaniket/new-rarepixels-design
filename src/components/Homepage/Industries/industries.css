@@ -18,9 +18,11 @@
 .projects-controller button:hover:not(:disabled) { border: 2px solid #ed0180; }
 .projects-controller button.indust-prev-btn svg { transform: scaleX(-1); }
 .projects-controller button svg .arrow-hover-fill { transition: all 0.3s ease-in-out; }
+/* .projects-controller { width: 100%; justify-content: end; } */
+
 
 @media (max-width: 1799px) {
-    .indust-lists { width: 1360px; height: 680px; }
+    .indust-lists { width: 1360px; height: calc( 100vh - 332px ); }
     .indust-video-wrapper { width: 800px; }
     .indust-details-wrapper, .indust-headings p { width: 500px; }
     .indust-list-wrapper { margin-top: 80px; }
@@ -30,25 +32,25 @@
 
 @media (max-width: 1599px) {
     .indust-list-wrapper { margin-top: 60px; }
-    .indust-lists { width: 1248px; height: 600px; }
+    .indust-lists { width: 1248px; height: calc( 100vh - 290px ); }
     .indust-video-wrapper { width: 750px; }
     .indust-details-wrapper, .indust-headings p { width: 450px; }
 }
 
 @media (max-width: 1599px) and (max-height: 750px) {
-    .indust-lists { height: 440px; }
+    /* .indust-lists { height: 440px; } */
 }
 
 @media (max-width: 1439px) {
-    .indust-lists { width: 1156px; height: 485px; }
-    .indust-video-wrapper { width: 720px; }
+    .indust-lists { width: 1156px; height: calc( 100vh - 284px ); }
+    .indust-video-wrapper { width: 720px;   }
     .indust-details-wrapper, .indust-headings p { width: 400px; }
     /* .indust-details-wrapper .text-80 { font-size: 66px; line-height: 74px; } */
 }
 
 @media (max-width: 1359px) {
     .indust-list-wrapper { margin-top: 40px; }
-    .indust-lists { height: 560px; }
+    .indust-lists { height: calc( 100vh - 240px ); }
     /* .indust-details-wrapper .text-80 { font-size: 52px; line-height: 60px; } */
 
     .indust-details-wrapper .h1 { width: 70%; }
@@ -115,7 +117,7 @@
     .indust-top-left-svg { width: 170px; height: max-content; }
     .indust-top-right-svg { width: 150px; height: max-content; }
 
-    .projects-controller { display: flex; }
+    .projects-controller { width: 100%; display: flex; justify-content: end; }
     .indust-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .indust-tab { cursor: pointer; }
 }

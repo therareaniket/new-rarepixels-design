@@ -141,7 +141,7 @@
     /* .abt-teams-left h2 { font-size: 38px; line-height: 44px; } */
     .teams-pixel-4 { display: none; }
 
-    .teams-controller { left: 50%; transform: translateX(-50%); }
+    /* .teams-controller { left: 50%; transform: translateX(-50%); } */
 }
 
 @media (max-width: 479px) { 
