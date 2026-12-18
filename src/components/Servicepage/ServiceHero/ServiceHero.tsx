@@ -25,7 +25,8 @@ const ServiceHero = () => {
                     <div className="servcies-hero-wrapper flex flex-row-reverse justify-between items-center">
                         <div className="services-hero-left services-hero-video-desktop w-[790] h-[760px]">
                             {/* <video className='services-video' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-listing/hero/serv-hero-globe-white.mp4" autoPlay muted loop playsInline width={790} height={760}></video> */}
-                            <video className='services-video' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-listing/globe-video-4.mp4" autoPlay muted loop playsInline width={790} height={760}></video>
+                            {/* <video className='services-video' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-listing/globe-video-4.mp4" autoPlay muted loop playsInline width={790} height={760}></video> */}
+                            <video className='services-video' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-listing/hero/serv-hero-updated-vid.mp4" autoPlay muted loop playsInline width={790} height={760}></video>
                         </div>
 
                         <div className="services-hero-right w-[744px]">
@@ -36,7 +37,8 @@ const ServiceHero = () => {
                             <p className='text-18 font-normal text-[white] mt-[30px] services-hero-subtitile'>RarePixels offers UI/UX design, web and app development, brand identity design and social media management. Every project is made for one business.</p>
 
                             <div className="services-hero-left services-hero-video-tablet hidden w-[790] h-[760px]">
-                                <video className='services-video' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-listing/globe-video-4.mp4" autoPlay muted loop playsInline width={790} height={760}></video>
+                                <video className='services-video' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-listing/hero/serv-hero-updated-vid.mp4" autoPlay muted loop playsInline width={790} height={760}></video>
+                                {/* <video className='services-video' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-listing/globe-video-4.mp4" autoPlay muted loop playsInline width={790} height={760}></video> */}
                                 {/* <video className='services-video' src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-listing/hero/serv-hero-globe-white.mp4" autoPlay muted loop playsInline width={790} height={760}></video> */}
                             </div>
 

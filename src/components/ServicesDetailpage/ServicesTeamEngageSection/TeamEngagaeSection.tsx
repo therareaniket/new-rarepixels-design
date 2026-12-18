@@ -40,27 +40,13 @@ const TeamEngagaeSection = () => {
 						<Image className="teams-enagement-box-image" src="/services-detail/services-team-engage/services-teams-enagage-box-2.png" alt="" width={740} height={740} />
 
 						<div className="services-teams-arrow-pointers">
-							<Image
-								className="teams-pointers-arrow-1 absolute top-[194px] left-[144px]"
-								src="/services-detail/services-team-engage/services-engage-to-left-arrow.svg"
-								alt=""
-								width={328}
-								height={68}
-							/>
-							<Image
-								className="teams-pointers-arrow-2 absolute top-[188px] right-[142px]"
-								src="/services-detail/services-team-engage/services-engage-to-right-arrow.svg"
-								alt=""
-								width={328}
-								height={68}
-							/>
+							<Image className="teams-pointers-arrow-1 absolute top-[194px] left-[144px]" src="/services-detail/services-team-engage/services-engage-to-left-arrow.svg" alt="" width={328} height={68} />
+							<Image className="teams-pointers-arrow-2 absolute top-[188px] right-[142px]" src="/services-detail/services-team-engage/services-engage-to-right-arrow.svg" alt="" width={328} height={68} />
 							<Image
 								className="teams-pointers-arrow-3 absolute bottom-[78px] right-[545px]"
 								src="/services-detail/services-team-engage/services-engage-bot-right-arrow.svg"
 								alt=""
-								width={328}
-								height={68}
-							/>
+								width={328} height={68} />
 						</div>
 
 						<div className="services-teams-text-title">

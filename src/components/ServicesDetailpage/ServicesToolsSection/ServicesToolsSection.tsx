@@ -80,7 +80,7 @@ const ServicesToolsSection = () => {
                     <div className="services-tools-logo-card  rounded-[20px]">
                         <Image src="/services-detail/services-detail-tools/notion-logo-2.png" alt="notion-logo" width={90} height={90} />
                     </div>
-                    <div className="services-tools-title rounded-[20px] text-center">
+                    <div className="services-tools-title text-center bg-[red]">
                         <h2 className="font-semibold">Tools We Design With</h2>
                         <p className="text-18 font-normal mt-[20px]">
                             We use industry-standard tools that your team can open and edit, so your design files stay usable without us. These are the tools we use most often.
@@ -202,7 +202,7 @@ const ServicesToolsSection = () => {
                     <div className="services-tools-logo-card  rounded-[20px]">
                         <Image src="/services-detail/services-detail-tools/notion-logo-2.png" alt="notion-logo" width={150} height={150} />
                     </div>
-                    <div className="services-tools-title w-[800px] rounded-[20px] text-center ml-[35px] mr-[35px]">
+                    <div className="services-tools-title w-[800px] bg-[red]">
                         <h2 className="font-semibold">Tools We Design With</h2>
                         <p className="text-18 font-normal mt-[20px]">
                             We use industry-standard tools that your team can open and edit, so your design files stay usable without us. These are the tools we use most often.
