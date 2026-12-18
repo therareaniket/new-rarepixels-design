@@ -11,7 +11,7 @@ const ServicesDetailHeroSection = () => {
 					<h1 className='font-black text-90'>Interfaces That Feel Right. Experiences That Work.</h1>
 				</div>
 
-				<div className="services-detailsub-paragraph services-detailsub-paragraph-for-tablet w-[416px] hidden bg-[#]">
+				<div className="services-detailsub-paragraph services-detailsub-paragraph-for-tablet w-[416px] hidden bg-[red]">
 					<p className='text-18'>Experience strategy, interface design, interaction design, design systems, and product design, covering the disciplines needed to build digital products people choose to use.</p>
 				</div>
 
@@ -19,7 +19,7 @@ const ServicesDetailHeroSection = () => {
 					<Image src="/services-detail/ui-ux-svg.svg" alt='' width={536} height={355}></Image>
 				</div>
 
-				<div className="services-detailsub-paragraph services-detailsub-paragraph-for-desktop w-[416px] absolute right-[160] bottom-[188]">
+				<div className="services-detailsub-paragraph services-detailsub-paragraph-for-desktop w-[416px] absolute right-[160] bottom-[188] bg-[red]">
 					<p className='text-18'>Experience strategy, interface design, interaction design, design systems, and product design, covering the disciplines needed to build digital products people choose to use.</p>
 				</div>
 
