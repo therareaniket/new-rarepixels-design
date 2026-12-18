@@ -4,7 +4,7 @@ import './servicesprocesssection.css'
 
 const ServicesProcessSection = () => {
     return (
-        <section className="section" style={{ paddingBottom: 0 }}>
+        <section >
             <div className="container">
                 <div className="services-process-title-text w-[1118px] text-center m-auto">
                     <h2 className="font-semibold">UI/UX Design Process</h2>

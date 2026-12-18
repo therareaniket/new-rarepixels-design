@@ -7,6 +7,7 @@ import UiUxProjectSection from "@/components/ServicesDetailpage/UIUXProjectSecti
 import WhatUIUXDesignCovers from "@/components/ServicesDetailpage/WhatUiUxDesignCovers/WhatUIUXDesignCovers";
 import ServicesDetailHeroSection from "@/components/ServicesDetailpage/ServicesHeroSection/ServicesDetailHeroSection";
 import ServicesToolsSection from "@/components/ServicesDetailpage/ServicesToolsSection/ServicesToolsSection";
+import TeamEngagaeSection from "@/components/ServicesDetailpage/ServicesTeamEngageSection/TeamEngagaeSection";
 
 
 export default function UiUxDesign() {
@@ -19,6 +20,7 @@ export default function UiUxDesign() {
             <ServicesForSection />
             <ServicesProcessSection />
             <ServicesToolsSection />
+            <TeamEngagaeSection />
             <UiUxProjectSection />
             <Faq />
         </>
