@@ -103,7 +103,7 @@ const ContactForm = () => {
 
                         <h3 className="h5">Your idea won’t sit in an inbox forever. Response guaranteed in 24 hours.</h3>
 
-                        <div className="contact-cta p-[30px] bg-[#FBF9E9] mt-[54px] rounded-[20px] relative">
+                        <div className="contact-cta p-[30px] bg-[#FCFBEE] mt-[54px] rounded-[20px] relative">
                             <div className="contact-cta-left w-[370px] ">
                                 <div className="cnct-title-form">
                                     <h4 className="h2 flex items-end gap-[5px]">Got 30 Minutes?</h4>

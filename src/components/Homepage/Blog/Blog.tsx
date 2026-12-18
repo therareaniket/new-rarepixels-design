@@ -347,7 +347,7 @@ const Blog = () => {
 
                         <div className="hm-blog-hr"></div>
 
-                        <div className="hm-blog-cta w-[100%] h-[222px] bg-[#040E36] rounded-[20px] mt-[30px] p-[30px] flex items-end justify-between">
+                        <div className="hm-blog-cta w-[100%] h-[222px] bg-[#061651] rounded-[20px] mt-[30px] p-[30px] flex items-end justify-between">
                             <div className="hm-blog-cta-left w-[432px]">
                                 <h3 className="font-semibold text-[white]">Ideas to Insights</h3>
 

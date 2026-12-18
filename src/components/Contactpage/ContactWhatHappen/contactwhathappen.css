@@ -19,7 +19,7 @@
 .cnct-happens-card.is-active { width: 630px; min-width: 630px; opacity: 1; }
 .cnct-happens-card.is-completed {  width: 210px; min-width: 210px; opacity: 0.5; }
 .cnct-card-line { position: absolute; top: 0; left: 0; width: 100%; height: 1px; overflow: hidden; background-color: rgba(232, 219, 125, 0.3); }
-.cnct-card-line-progress { display: block; width: 100%; height: 100%; background-color: #e8db7d; transform: scaleX(0); transform-origin: left center; }
+.cnct-card-line-progress { display: block; width: 100%; height: 100%; background-color: #E8DB7D; transform: scaleX(0); transform-origin: left center; }
 
 .cnct-happens-card.animation-started.is-active .cnct-card-line-progress { animation: contact-card-line-progress 5s linear forwards; }
 

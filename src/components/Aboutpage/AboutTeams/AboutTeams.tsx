@@ -26,7 +26,7 @@ const TEAM_MEMBERS = [
         role: "Co-founder",
         story: "Yogesh brings a balance of strategic thinking, execution, and a constant drive to make things better. He believes ideas become valuable when they are thoughtfully built and made to work in the real world. From shaping solutions to pushing projects forward, he plays a key role in turning the RarePixels vision into meaningful work.",
         image: "https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/abt-teams/our-og-sir.png",
-        cardBg: "bg-[#040E36]",
+        cardBg: "bg-[#061651]",
     },
 ];
 
