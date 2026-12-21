@@ -8,7 +8,7 @@
 .projects-controller button svg .arrow-hover-fill { transition: all 0.3s ease-in-out; }
 /* .projects-controller button:hover svg .arrow-hover-fill { fill: white; } */
 
-
+.projects-controller { width: 100%; justify-content: end; }
 
 
 @media (max-width: 1799px) {

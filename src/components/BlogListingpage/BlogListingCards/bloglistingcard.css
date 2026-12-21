@@ -5,7 +5,7 @@
 } */
 
 .bloglisting-title-wrapper { margin: 0 auto; text-align: center; }
-.data-active\:text-foreground[data-active] { background-color: #ed0180; color: #fff; border: 1px solid #ed0180; }
+.data-active\:text-foreground[data-active] {  border: 2px solid #ed0180; border-radius: 0 0 0 10px; }
 .bloglisting-layout { position: relative; display: flex; flex-direction: column; gap: 70px; }
 .bloglisting-cate-section { position: relative; }
 .blog-list-tabs { height: 111px; }
@@ -36,7 +36,9 @@
     overflow-y: hidden;
     background: rgba(242, 242, 242, 0.6);
     backdrop-filter: blur(20px);
-    border-radius: 100px;
+    /* border-radius: 100px; */
+    /* border: 2px solid rgba(242, 242, 242, 0.6); */
+    border-radius: 0 0 0 14px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
 }
@@ -44,7 +46,7 @@
 .bloglisting-tab-wrapper::-webkit-scrollbar { display: none; }
 .bloglisting-tab-wrapper.is-bottom { position: fixed; left: 0; right: 0; bottom: 50px; width: max-content; margin: 0 auto; }
 .bloglisting-tab-wrapper.is-section-end { position: absolute; left: 0; right: 0; bottom: 50px; width: max-content; margin: 0 auto; }
-.blog-listing-tab { flex-shrink: 0; height: max-content; }
+.blog-listing-tab { flex-shrink: 0; height: max-content; border: 2px solid transparent; }
 .bloglisting-content-wrapper { width: 100%; padding-bottom: var(--tab-bottom-space, 10px); }
 .blog-listing-card-wrapper { display: flex; flex-wrap: wrap; }
 .blog-listing-card { width: calc(50% - 20px); }
@@ -154,7 +156,8 @@
         overflow-y: hidden;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior-x: contain;
-        border-radius: 100px;
+        /* border-radius: 100px; */
+        border-radius: 0 0 0 10px;
         background: rgba(242, 242, 242, 1);
     }
 
@@ -185,12 +188,10 @@
         gap: 8px;
         padding: 10px 16px;
         border-radius: 100px;
-        background-color: #ed0180;
         color: #fff;
         font-size: 14px;
         font-weight: 500;
         line-height: 1;
-        border: 1px solid #ed0180;
         cursor: pointer;
         /* box-shadow: 0 8px 24px rgba(237, 1, 128, 0.28); */
         white-space: nowrap;

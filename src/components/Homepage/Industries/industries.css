@@ -18,7 +18,7 @@
 .projects-controller button:hover:not(:disabled) { border: 2px solid #ed0180; }
 .projects-controller button.indust-prev-btn svg { transform: scaleX(-1); }
 .projects-controller button svg .arrow-hover-fill { transition: all 0.3s ease-in-out; }
-/* .projects-controller { width: 100%; justify-content: end; } */
+
 
 
 @media (max-width: 1799px) {

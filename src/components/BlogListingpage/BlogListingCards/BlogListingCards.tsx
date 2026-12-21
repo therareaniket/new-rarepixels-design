@@ -608,7 +608,7 @@ const BlogListingCards = () => {
 									<TabsTrigger
 										key={category}
 										value={category}
-										className="blog-listing-tab text-18 font-normal py-[6px] px-[18px] rounded-[20px] cursor-pointer"
+										className="blog-listing-tab text-18 font-normal py-[6px] px-[18px] cursor-pointer"
 									>
 										{category}
 									</TabsTrigger>

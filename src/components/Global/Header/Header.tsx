@@ -207,10 +207,10 @@ const Header = () => {
 
                             <div className="mm-services-link my-[30px] py-[30px] border-y-[1px] border-[#D9D9D9] flex justify-between">
                                 <div className="sub-service-list w-[330px] flex gap-[10px]">
-                                    <span className="block link-icon flex justify-center items-center w-[52px] h-[52px] rounded-[20px] bg-[#ECF2EC]" style={linkStyleIcon('/Servicesdetail/ui-ux-design')}><span className="mm-icon icon-draw"></span></span>
+                                    <span className="block link-icon flex justify-center items-center w-[52px] h-[52px] rounded-[20px] bg-[#ECF2EC]" style={linkStyleIcon('/services/ui-ux-design')}><span className="mm-icon icon-draw"></span></span>
 
                                     <div className="link-info">
-                                        <p className="mm-service-title text-18 h-[52px] font-medium flex items-center"><Link href="/Servicesdetail/ui-ux-design" onClick={closeMegaMenu} style={linkStyle('/Servicesdetail/ui-ux-design')}>UI/UX Design</Link></p>
+                                        <p className="mm-service-title text-18 h-[52px] font-medium flex items-center"><Link href="/services/ui-ux-design" onClick={closeMegaMenu} style={linkStyle('/services/ui-ux-design')}>UI/UX Design</Link></p>
 
                                         <ul>
                                             <li className="mb-[6px]"><Link href="#">Experience Strategy & Research</Link></li>
@@ -226,10 +226,10 @@ const Header = () => {
                                 </div>
 
                                 <div className="sub-service-list w-[330px] flex gap-[10px]">
-                                    <span className="block link-icon flex justify-center items-center w-[52px] h-[52px] rounded-[20px] bg-[#ECF2EC]"><span className="mm-icon icon-code_xml"></span></span>
+                                    <span className="block link-icon flex justify-center items-center w-[52px] h-[52px] rounded-[20px] bg-[#ECF2EC]" style={linkStyleIcon('/services/web-development')}><span className="mm-icon icon-code_xml"></span></span>
 
                                     <div className="link-info">
-                                        <p className="mm-service-title text-18 h-[52px] font-medium flex items-center font-medium">Web & App Development</p>
+                                        <p className="mm-service-title text-18 h-[52px] font-medium flex items-center font-medium"><Link href="/services/web-development" onClick={closeMegaMenu} style={linkStyle('/services/web-development')}>Web & App Development</Link></p>
 
                                         <ul>
                                             <li className="mb-[6px]"><Link href="#">Web & Platform Engineering</Link></li>
