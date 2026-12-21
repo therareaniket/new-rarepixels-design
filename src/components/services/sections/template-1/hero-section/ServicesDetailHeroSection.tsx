@@ -11,7 +11,7 @@ const ServicesDetailHeroSection = ({ data }: ServicesDetailHeroSectionProps) => 
     <>
         <section id='first-section' className='services-detail-hero-wrapper h-[700px] mt-[68px] relative '>
             <div className="container">
-                <div className="servies-detail-hero-title w-[1160] text-center m-auto pt-[80px]">
+                <div className="servies-detail-hero-title w-[1200] text-center m-auto pt-[80px]">
                     <h1 className='font-black text-90' style={{ color: data.headingColor }}>{data.title}</h1>
                 </div>
 
