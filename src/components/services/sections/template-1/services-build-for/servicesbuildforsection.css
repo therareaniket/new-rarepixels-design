@@ -105,7 +105,7 @@
 }
 
 @media (max-width: 1024px) and (max-height: 770px) { 
-    .services-for-card-wrapper { width: 100%; gap: 0; }
+    .services-for-card-wrapper { width: 100%; }
     .services-for-card-1 { width: 190px; height: 280px; }
     .services-for-card-2 { width: 210px; height: 290px; }
     .services-for-card-3 { width: 230px; height: 300px; }

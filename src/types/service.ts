@@ -169,6 +169,44 @@ export interface ServicesTeamEngagesSectionData {
   bottomNote: string;
 }
 
+export interface DevSecurityCardItem {
+  id: string;
+  title: string;
+  description: string;
+  titleColor?: string;
+  textColor?: string;
+}
+
+export interface DevServicesSecuritySectionData {
+  sectionBgColor?: string;
+  title: string;
+  titleColor?: string;
+  description: string;
+  descriptionColor?: string;
+  imageUrl: string;
+  imageAlt: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  cards: DevSecurityCardItem[];
+}
+
+export interface FaqItem {
+  id?: string;
+  question: string;
+  answer: string;
+}
+
+export interface ServiceFaqSectionData {
+  title: string;
+  titleColor?: string;
+  description: string;
+  descriptionColor?: string;
+  initialVisibleCount?: number;
+  ctaLabel?: string;
+  ctaHref?: string;
+  items: FaqItem[];
+}
+
 export interface ServicePageData {
   slug: string;
   seo: {
@@ -182,5 +220,7 @@ export interface ServicePageData {
   servicesProcess: ServicesProcessSectionData;
   servicesTools: ServicesToolsSectionData;
   servicesTeamEngaged: ServicesTeamEngagesSectionData;
+  security?: DevServicesSecuritySectionData;
   servicesVideo: ServicesVideoSectionData;
+  servicesFaq: ServiceFaqSectionData;
 }

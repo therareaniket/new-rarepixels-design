@@ -1,10 +1,12 @@
 import { ServicePageData } from "@/types/service";
 import { uiUxDesignService } from "./ui-ux-design";
 import { webDevelopmentService } from "./web-development";
+import { brandIdentityDesign } from "./brand-identity";
 
 export const servicesList: ServicePageData[] = [
     uiUxDesignService,
     webDevelopmentService,
+    brandIdentityDesign,
     // Add the remaining 9 services here
 ];
 

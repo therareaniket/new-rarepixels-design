@@ -51,8 +51,8 @@
 	.services-teams-text-paragraphs p:nth-child(2) { right: 17px; }
 	.services-teams-text-paragraphs p:nth-child(3) { bottom: -65px; right: 173px; }
 
-	.services-teams-enagement-model-table { width: 930px; margin-top: 150px; }
-	.services-teams-enagement-model-table th.h3 { font-size: 22px; line-height: 30px; padding: 15px; }
+	.services-teams-enagement-model-table { width: 1000px; margin-top: 150px; }
+	.services-teams-enagement-model-table th.h3 { font-size: 22px; line-height: 30px; padding: 15px 30px; }
 	.services-teams-enagement-model-table tbody tr td:first-child { font-size: 22px; line-height: 28px; }
 	.services-teams-enagement-model-table tbody tr:first-child td { padding-top: 25px; padding-bottom: 15px; }
 

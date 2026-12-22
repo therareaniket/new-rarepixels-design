@@ -7,6 +7,8 @@ import ServicesProcessSection from "./sections/template-1/services-process-secti
 import ServicesVideoSection from "./sections/template-1/video-section/ServicesVideoSection";
 import ServicesToolsSection from "./sections/template-1/tools-section/ServicesToolsSection";
 import TeamEngagaeSection from "./sections/template-1/team-engaged-section/TeamEngagedSection";
+import DevServicesSecuritySection from "./sections/template-1/security-section-dev/DevServicesSecuritySection";
+import Faq from "./sections/template-1/services-faq/ServicesFaqSection";
 
 interface ServiceDetailTemplateProps { service: ServicePageData; }
 
@@ -20,7 +22,9 @@ const ServiceDetailTemplate = ({ service }: ServiceDetailTemplateProps) => {
             <ServicesProcessSection data={service.servicesProcess} />
             <ServicesToolsSection data={service.servicesTools} />
             <TeamEngagaeSection data={service.servicesTeamEngaged} />
+            {service.security && <DevServicesSecuritySection data={service.security} />}
             <ServicesVideoSection data={service.servicesVideo} />
+            <Faq data={service.servicesFaq} />
         </main>
   );
 };

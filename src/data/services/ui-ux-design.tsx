@@ -104,7 +104,7 @@ export const uiUxDesignService: ServicePageData = {
             </svg>
         ),
         artboardSvg: (
-            <svg width="536" height="356" viewBox="0 0 536 356" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg className="w-[100%] h-[100%] object-contain ui-ux-svg" viewBox="0 0 536 356" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M19.7921 320.742C7.40225 299.292 126.191 213.646 248.202 143.236C370.212 72.8249 503.812 12.8208 516.202 34.2709C528.591 55.721 409.803 141.367 287.792 211.777C165.782 282.188 32.182 342.192 19.7921 320.742ZM513.991 35.5463C505.048 20.0628 396.628 60.526 249.478 145.445C183.519 183.508 123.515 222.725 80.5029 255.897C39.2566 287.708 17.3824 311.469 22.0022 319.467C30.9457 334.95 139.365 294.487 286.516 209.568C352.475 171.505 412.478 132.288 455.491 99.1161C496.737 67.3053 518.611 43.5445 513.991 35.5463Z" fill="#B0D6FF" />
                 <path d="M33.9423 312.578C25.4602 297.894 57.4908 266.549 85.8501 242.833C125.471 209.711 181.586 171.687 243.874 135.741C306.162 99.7959 367.174 70.228 415.671 52.4972C450.394 39.7968 493.567 27.7425 502.054 42.4371C510.542 57.1316 478.506 88.4664 450.147 112.183C410.526 145.304 354.411 183.328 292.123 219.274C229.835 255.219 168.823 284.787 120.325 302.518C85.603 315.219 42.4301 327.273 33.9423 312.578ZM499.844 43.7125C497.081 38.9294 483.428 30.4374 416.546 54.8986C368.178 72.5808 307.309 102.079 245.14 137.956C182.97 173.834 126.978 211.774 87.474 244.801C32.8391 290.466 33.37 306.531 36.1328 311.314C38.8956 316.097 52.549 324.589 119.431 300.128C167.799 282.446 228.668 252.948 290.837 217.07C353.007 181.193 408.989 143.259 448.503 110.225C503.138 64.5604 502.607 48.4956 499.844 43.7125Z" fill="#B0D6FF" />
                 <path d="M48.0927 304.413C40.334 290.98 56.1962 265.193 92.7537 231.801C128.891 198.797 181.027 162.016 239.546 128.246C298.065 94.4754 356 67.7348 402.664 52.9558C449.874 38.0063 480.148 37.1694 487.907 50.6016C495.666 64.0338 479.809 89.8317 443.246 123.213C407.109 156.218 354.973 192.998 296.454 226.768C237.935 260.539 179.999 287.28 133.336 302.059C86.1255 317.008 55.8513 317.845 48.0927 304.413ZM485.707 51.8714C478.711 39.7607 448.729 41.034 403.442 55.3733C356.943 70.0964 299.197 96.7543 240.826 130.439C182.455 164.124 130.485 200.783 94.479 233.672C59.4119 265.704 43.3018 291.017 50.3028 303.137C57.3038 315.258 87.2806 313.975 132.577 299.63C179.076 284.906 236.822 258.248 295.193 224.563C353.564 190.878 405.535 154.22 441.54 121.331C476.608 89.2991 492.708 63.9919 485.707 51.8714Z" fill="#B0D6FF" />
@@ -157,7 +157,7 @@ export const uiUxDesignService: ServicePageData = {
                 title: "Website Design",
                 titleColor: "#000000",
                 description: "Your website should do more than make a good first impression. We create purposeful layouts, clear navigation and engaging visual experiences that help visitors find what they need and take the next step.",
-                bgColor: "#E7F3FF",
+                bgColor: "#ffffff",
                 variant: "card-tr",
             },
 
@@ -175,7 +175,7 @@ export const uiUxDesignService: ServicePageData = {
                 title: "Prototype & Validation",
                 titleColor: "#000000",
                 description: "An idea might look great on paper, but does it work in practice? We turn concepts into interactive prototypes, test them with real users and identify what needs improvement before development begins.",
-                bgColor: "#E7F3FF",
+                bgColor: "#ffffff",
                 variant: "card-midc",
             },
 
@@ -193,7 +193,7 @@ export const uiUxDesignService: ServicePageData = {
                 title: "Interface Design",
                 titleColor: "#000000",
                 description: "Every screen has a job to do. We bring together typography, colours, layouts and visual elements to create clear, engaging experiences that feel intuitive and stay consistent with your brand.",
-                bgColor: "#E7F3FF",
+                bgColor: "#ffffff",
                 variant: "card-bl",
             },
 
@@ -493,4 +493,51 @@ export const uiUxDesignService: ServicePageData = {
         ],
     },
 
+    servicesFaq: {
+        title: "FAQs",
+        description: "Answers to the most common questions helping you understand how we work, what we offer, and how we can support your next project.",
+        initialVisibleCount: 5,
+        items: [
+            {
+                id: "ui-ux-1",
+                question: "What is the difference between UI design and UX design?",
+                answer: "UX focuses on how people interact with your website or product, while UI focuses on its visual elements, such as layouts, colours, typography and components. Both work together to create experiences that look good and feel easy to use.",
+            },
+            {
+                id: "ui-ux-2",
+                question: "How do you approach a new UI/UX design project?",
+                answer: "We start by understanding your business, goals, audience and project requirements. From research and competitor analysis to wireframes, visual design and testing, every stage follows a clear process to make sure the final experience serves a real purpose.",
+            },
+            {
+                id: "ui-ux-3",
+                question: " Can you redesign an existing website or application?",
+                answer: "Absolutely. We evaluate your existing product, identify usability issues and understand what needs improvement. Whether it's a complete redesign or specific changes, we focus on making the experience more intuitive without losing what already works.",
+            },
+            {
+                id: "ui-ux-4",
+                question: "Do you conduct user research before starting the design?",
+                answer: "Yes. Understanding your users is an important part of our process. We consider their behaviour, expectations, challenges and goals to make design decisions based on real needs rather than assumptions.",
+            },
+            {
+                id: "ui-ux-5",
+                question: "Do you provide mobile app and website UI/UX design?",
+                answer: "Yes. We design experiences for websites, mobile applications, web applications, dashboards and digital products. Each design is planned around its users, functionality and the devices they use.",
+            },
+            {
+                id: "ui-ux-6",
+                question: "Will I get to review the designs before development begins?",
+                answer: "Of course. We share design concepts, wireframes and interactive prototypes at relevant stages. Your feedback helps us refine the experience and align the final designs with your expectations before development begins.",
+            },
+            {
+                id: "ui-ux-7",
+                question: "Do you provide developer-ready design files?",
+                answer: "Yes. We prepare organised design files, reusable components, design systems and relevant specifications to help developers understand and implement the approved designs accurately.",
+            },
+            {
+                id: "ui-ux-8    ",
+                question: " How long does a UI/UX design project take?",
+                answer: "It depends on the project's scope, complexity, number of screens and research requirements. A focused website redesign may take less time than a complete digital product. Once we understand your requirements, we establish a realistic timeline and milestones.",
+            },
+        ],
+    },
 };

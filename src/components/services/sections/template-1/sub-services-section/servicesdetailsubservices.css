@@ -28,7 +28,12 @@
 @media (max-width: 1599px) {
   .sub-services-cards-wrapper { margin-top: 40px; }
   .sub-services-card-1, .sub-services-card-7 { width: 635px; height: 270px; --notch: 80px; --tip: 80px; }
-  .sub-services-card-2, .sub-services-card-3, .sub-services-card-4, .sub-services-card-5, .sub-services-card-6 { width: 310px; height: 270px; padding: 20px; }
+  .sub-services-card-2, .sub-services-card-3, .sub-services-card-4, .sub-services-card-5, .sub-services-card-6 { width: 310px; height: 270px; padding: 20px; border-radius: 14px; }
+
+    .sub-services-card-2 { border-top-right-radius: 45px; }
+  .sub-services-card-3 { border-top-left-radius: 45px; }
+  .sub-services-card-5 { border-bottom-right-radius: 45px; }
+  .sub-services-card-6 { border-bottom-left-radius: 45px; }
 
   .sub-services-card-1-text { padding: 20px 20px 20px calc(var(--notch) + 20px); }
   .sub-services-card-7-text { padding: 20px calc(var(--tip) + 20px) 20px 20px; }
@@ -72,8 +77,8 @@
 
 @media (max-width: 991px) {
   .sub-services-card-1, .sub-services-card-7 { width: 460px; height: 305px; }
-  .sub-services-card-2, .sub-services-card-3, .sub-services-card-4, .sub-services-card-5, .sub-services-card-6 { width: 220px; height: 305px; }
-  .sub-services-card-2 h3, .sub-services-card-3 h3, .sub-services-card-4 h3, .sub-services-card-5 h3, .sub-services-card-6 h3 { width: 75%; }
+  .sub-services-card-2, .sub-services-card-3, .sub-services-card-4, .sub-services-card-5, .sub-services-card-6 { width: 220px; height: 305px; border-radius: 10px; }
+  .sub-services-card-2 h3, .sub-services-card-3 h3, .sub-services-card-4 h3, .sub-services-card-5 h3, .sub-services-card-6 h3 { width: 90%; }
 
   .sub-services-card-2 { border-top-right-radius: 35px; }
   .sub-services-card-3 { border-top-left-radius: 35px; }
