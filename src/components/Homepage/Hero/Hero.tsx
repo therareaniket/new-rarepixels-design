@@ -54,32 +54,32 @@ const HERO_STAGES = [
 		title: "UI/UX Design",
 		subtitle: "Frictionless experiences designed specifically for your users, not adapted from a template.",
 		imageClass: "hero-ui-svg",
-		statsnumber: "3800+",
-		statsdesc: "Hours of UI/UX Design",
+		statsnumber: "3800+ Hrs",
+		statsdesc: "UI/UX design for websites, apps and digital products",
 	},
 	{
 		index: 1,
 		title: "Web & App Development",
 		subtitle: "Bespoke platforms, SaaS products, and e-commerce builds engineered from the ground up for your exact business requirements.",
 		imageClass: "web-ui-svg",
-		statsnumber: "5700+",
-		statsdesc: "Hours of Custom Development",
+		statsnumber: "5700+ hrs",
+		statsdesc: "Custom web and app development, built from the ground up",
 	},
 	{
 		index: 2,
 		title: "Brand Identity Design",
 		subtitle: "Original marks, visual systems, and brand architectures conceived from scratch and owned entirely by you.",
 		imageClass: "brand-ui-svg",
-		statsnumber: "3300+",
-		statsdesc: "Hours of Brand Identity Design\u00A0",
+		statsnumber: "3300+ hrs",
+		statsdesc: "Brand identity design, from strategy to guidelines",
 	},
 	{
 		index: 3,
 		title: "Social Media Management",
 		subtitle: "Custom design and content strategies built around your brand voice, your audience behaviour, and your business goals.",
 		imageClass: "social-ui-svg",
-		statsnumber: "2400+",
-		statsdesc: "Hours of Social Media Design",
+		statsnumber: "2400+ hrs",
+		statsdesc: "Social media management, across content and design",
 	},
 ] as const;
 
@@ -620,8 +620,8 @@ const Hero = () => {
 							<p ref={subtitleRef} className="text-18 font-normal">{activeStage.subtitle}</p>
 						</div>
 
-						<div ref={statsRef} className="hm-hero-stats absolute bottom-[59px] right-[160px] flex flex-col items-start w-[230px]">
-							<span className="h2 text-[#ed0180]">{activeStage.statsnumber}</span>
+						<div ref={statsRef} className="hm-hero-stats absolute bottom-[59px] right-[160px] flex flex-col items-center w-[230px]">
+							<span className="h3 font-bold text-[#ed0180]">{activeStage.statsnumber}</span>
 							<p className="font-medium text-14">{activeStage.statsdesc}</p>
 						</div>
 					</div>

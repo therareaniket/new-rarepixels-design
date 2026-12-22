@@ -8,7 +8,6 @@ interface SubServicesSectionProps {
     data: SubServicesData;
 }
 
-
 const SubServicesSection = ({ data }: SubServicesSectionProps) => {
     const [c1, c2, c3, c4, c5, c6, c7] = data.cards;
 

@@ -21,7 +21,6 @@ const ServiceDetailTemplate = ({ service }: ServiceDetailTemplateProps) => {
             <ServicesToolsSection data={service.servicesTools} />
             <TeamEngagaeSection data={service.servicesTeamEngaged} />
             <ServicesVideoSection data={service.servicesVideo} />
-
         </main>
   );
 };
