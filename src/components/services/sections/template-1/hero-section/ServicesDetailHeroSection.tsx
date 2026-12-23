@@ -9,7 +9,10 @@ interface ServicesDetailHeroSectionProps { data: ServiceHeroData; }
 const ServicesDetailHeroSection = ({ data }: ServicesDetailHeroSectionProps) => {
   return (
     <>
-        <section id='first-section' className='services-detail-hero-wrapper h-[700px] mt-[68px] relative '>
+        <section id='first-section' className='services-detail-hero-wrapper h-[700px] mt-[68px] relative overflow-hidden'>
+            <div className="services-hero-bg-svg absolute z-[-1]">
+                {data.backgroundSvg}
+            </div>
             <div className="container">
                 <div className="servies-detail-hero-title w-[1200] text-center m-auto pt-[80px]">
                     <h1 className='font-black text-90' style={{ color: data.headingColor }}>{data.title}</h1>

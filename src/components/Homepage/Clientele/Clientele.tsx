@@ -27,7 +27,8 @@ const DESKTOP_ROWS: ClientLogoItem[][] = [
         { name: "vnc", width: 111, height: 130, borderClass: "border-b-0 rounded-tr-[20px]" },
     ],
     [
-        { name: "dfolds", width: 258, height: 58, borderClass: "border-b-0 border-r-0 rounded-tl-[20px]" },
+        { name: "achordix", width: 108, height: 110, borderClass: "border-b-0 border-r-0 rounded-tl-[20px]" },
+        { name: "dfolds", width: 258, height: 58, borderClass: "border-b-0 border-r-0" },
         { name: "blupeak", width: 133, height: 125, borderClass: "border-b-0 border-r-0" },
         { name: "achordix", width: 108, height: 110, borderClass: "border-b-0" },
     ],
@@ -53,10 +54,11 @@ const MOBILE_ROWS: ClientLogoItem[][] = [
     ],
     [
         { name: "vnc", width: 111, height: 130, borderClass: "border-r-0 border-b-0 rounded-tl-[10px]" },
+        { name: "vnc", width: 111, height: 130, borderClass: "border-r-0 border-b-0" },
         { name: "dfolds", width: 258, height: 58, borderClass: "border-b-0" },
     ],
     [
-        { name: "blupeak", width: 133, height: 125, borderClass: "border-r-0 border-b-0 rounded-tl-[10px]" },
+        { name: "blupeak", width: 133, height: 125, borderClass: "border-r-0 border-b-0" },
         { name: "achordix", width: 108, height: 110, borderClass: "border-r-0 border-b-0" },
         { name: "mugoray", width: 188, height: 121, borderClass: "border-b-0" },
     ],
@@ -91,44 +93,9 @@ const LogoCard = ({ item }: LogoCardProps) => {
 }
 
 const Clientele = () => {
-    const sectionRef = useRef<HTMLElement>(null)
-
-    useGSAP(() => {
-        const mm = gsap.matchMedia()
-
-        const animateRowsFromBottom = (wrapperSelector: string) => {
-            const wrapper = sectionRef.current?.querySelector(wrapperSelector)
-            if (!wrapper) return
-
-            const rows = gsap.utils.toArray<HTMLElement>(".clientele-logos", wrapper)
-            if (!rows.length) return
-
-            gsap.from([...rows].reverse(), {
-                yPercent: -100,
-                opacity: 0,
-                duration: 1,
-                ease: "power3.out",
-                stagger: 0.40,
-                clearProps: "transform,opacity",
-                scrollTrigger: {
-                    trigger: wrapper,
-                    start: "top 60%",
-                    once: true,
-                },
-            })
-        }
-
-        mm.add("(min-width: 640px) and (max-width: 839px)", () => {
-            animateRowsFromBottom(".clientele-logos-desktop")
-        })
-
-        mm.add("(max-width: 639px)", () => {
-            animateRowsFromBottom(".clientele-logos-mobile")
-        })
-    }, { scope: sectionRef })
 
     return (
-        <section ref={sectionRef} className="section clientele-section" style={{ paddingTop: 0 }}>
+        <section className="section clientele-section" style={{ paddingTop: 0 }}>
             <div className="container relative">
                 <div className="clientele-text absolute top-0">
                     <h2 className="font-semibold">Brands We Partnered With Last Year</h2>
@@ -138,7 +105,7 @@ const Clientele = () => {
                     </p>
                 </div>
 
-                <div className="clientele-logos-wrapper clientele-logos-desktop flex flex-col">
+                <div className="clientele-logos-wrapper clientele-logos-desktop flex flex-col pt-[75px]">
                     {DESKTOP_ROWS.map((row, rowIndex) => (
                         <div key={`desktop-row-${rowIndex}`} className="clientele-logos flex justify-end">
                             {row.map((item) => (

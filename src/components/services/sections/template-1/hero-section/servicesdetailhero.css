@@ -7,8 +7,8 @@
 
 .web-dev-svg { position: absolute; scale: 0.60; top: -100px; }
 .ui-ux-svg { position: absolute; scale: 0.95; top: -90px; }
-
-
+.brand-identity-element { position: absolute; scale: 0.6; top: -110px; }
+.social-media-element { position: absolute; scale: 0.65; top: -110px; }
 /* responsive */
 
 @media (max-width: 1799px) { 
@@ -16,6 +16,7 @@
     .services-detail-element-art-board { width: 500px; height: 500px; }
 
     .services-detailsub-paragraph { width: 388px; right: 102px; }
+    .social-media-element { scale: 0.6; top: -110px; }
 }
 
 @media (max-width: 1599px) { 
@@ -29,6 +30,8 @@
     .services-detailsub-paragraph { right: 146px; width: 345px; }
 
     .web-dev-svg { top: -90px; scale: .62; }
+    .brand-identity-element { scale: 0.59; top: -90px; }
+    .social-media-element { scale: 0.65; top: -90px; }
 }
 
 @media (max-width: 1599px) and (max-height: 750px) {}
@@ -42,6 +45,7 @@
     .services-detail-element-art-board { width: 400px; height: 400px; }
 
     .web-dev-svg { top: -80px; scale: .60; }
+    .social-media-element { scale: 0.61; top: -90px; }
 }
 
 @media (max-width: 1359px) { 
@@ -62,10 +66,9 @@
     .servies-detail-hero-title { width: 820px; }
     .services-detail-heromasktext span { font-size: 80px; }
 
-    .ui-ux-svg { top: -90px; scale: .85; }
-
-
-    
+    .ui-ux-svg { top: -90px; scale: .85; } 
+    .brand-identity-element { scale: 0.56; top: -90px; }
+    .social-media-element { scale: 0.6; top: -90px; }
 }
 
 @media (max-width: 1024px) and (max-height: 770px) { 
@@ -77,6 +80,8 @@
     .services-detailsub-paragraph { width: 302px; right: 49px; bottom: 127px; }
     .services-detailsub-paragraph-for-desktop { display: block; }
     .services-detailsub-paragraph-for-tablet { display: none; }
+    .brand-identity-element { scale: 0.56; top: -80px; }
+    .social-media-element { scale: 0.61; top: -80px; }
 }
 
 @media (max-width: 991px) { 
@@ -86,7 +91,8 @@
     .services-detailsub-paragraph-for-tablet { display: block; width: 80%; text-align: center; margin: 20px auto 0; }
 
     .services-detail-heromasktext span { font-size:70px; line-height: 50px; }
-
+    .brand-identity-element { scale: 0.51; top: -95px; }
+    .social-media-element { scale: 0.53; top: -100px; }
 }
 
 @media (max-width: 839px) { 
@@ -94,22 +100,28 @@
     .services-detail-hero-wrapper { height: 520px; }
 
     .services-detail-heromasktext span { font-size: 66px;  }
-        .ui-ux-svg { position: absolute; top: -70px; }
+    .ui-ux-svg { position: absolute; top: -70px; }
     .web-dev-svg { scale: 0.65; position: absolute; top: -75px; }
+    .brand-identity-element { scale: 0.62; top: -75px; }
+    .social-media-element { scale: 0.66; top: -80px; }
 }
 
 @media (max-width: 767px) { 
     .services-detail-element-art-board { width: 360px; height: 360px; }
-    .services-detail-heromasktext span { font-size: 66px; }
+    .services-detail-heromasktext span { font-size: 58px; }
     .services-detail-hero-wrapper { height: 515px; }
     .services-detail-heromasktext { bottom: 15px; }
 
     .web-dev-svg { scale: 0.68; top: -60px; }
+    .brand-identity-element { scale: 0.65; top: -60px; }
+    .social-media-element { scale: 0.72; top: -55px; }
 }
 
 @media (max-width: 639px) { 
     .services-detail-hero-wrapper { height: 486px; }
     .services-detail-heromasktext span { font-size: 50px; }
+
+    .brand-identity-element { scale: 0.62; top: -70px; }
 }
 
 @media (max-width: 575px) { 
@@ -118,6 +130,7 @@
     .services-detail-hero-wrapper { height: 466px; }
 
     .web-dev-svg { scale: 0.60; top: -65px; }
+    .social-media-element { scale: 0.64; top: -75px; }
 }
 
 @media (max-width: 479px) { 
@@ -125,29 +138,40 @@
 
     .services-detailsub-paragraph-for-tablet { width: 100%; }
     .services-detail-element-art-board { width: 300px; height: 300px; }
-    .services-detail-heromasktext span { font-size: 44px; line-height: 30px; }
+    .services-detail-heromasktext span { font-size: 40px; line-height: 30px; }
     .services-detail-hero-wrapper { height: 410px; }
+
+    .brand-identity-element { scale: 0.62; top: -55px; }
+    .social-media-element { scale: 0.64; top: -60px; }
 }
 
 @media (max-width: 439px) { 
     .servies-detail-hero-title h1 { text-align: left; }
     .services-detailsub-paragraph-for-tablet { text-align: left; }
 
-    .services-detail-heromasktext span { font-size: 40px; }
+    .services-detail-heromasktext span { font-size: 36px; }
     .services-detail-hero-wrapper { height: 416px; }
+    .brand-identity-element { scale: 0.64; top: -65px; }
+    .social-media-element { scale: 0.59; top: -70px; }
+
 }
 
 @media (max-width: 400px) { 
     .servies-detail-hero-title { padding-top: 20px; }
     .services-detailsub-paragraph-for-tablet { margin-top: 12px; }
 
-    .services-detail-heromasktext span { font-size: 38px; }
+    .services-detail-heromasktext span { font-size: 34px; }
     .services-detail-hero-wrapper { height: 385px; }
 
     .ui-ux-svg { top: -60px; }
     .web-dev-svg { top: -50px; scale: 0.65; }
+    .brand-identity-element { scale: 0.64; top: -65px; }
+    .social-media-element { scale: 0.74; top: -60px; }
 }
 
-@media (max-width: 374px) { }
+@media (max-width: 374px) { 
+    .services-detail-heromasktext span { font-size: 32px; }
+    .brand-identity-element { scale: 0.62; top: -60px; }
+}
 
 @media (max-width: 359px) { }

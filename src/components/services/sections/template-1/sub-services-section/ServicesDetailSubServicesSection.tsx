@@ -1,15 +1,60 @@
 "use client";
 
+import React, { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { SubServicesData } from "@/types/service";
 import { RoundedChevronCard } from "./RoundedChevronCard";
-import "./servicesdetailsubservices.css"
+import "./servicesdetailsubservices.css";
 
 interface SubServicesSectionProps {
     data: SubServicesData;
 }
 
+function useRowInView(options?: IntersectionObserverInit) {
+    const [element, setElement] = useState<HTMLDivElement | null>(null);
+    const [isVisible, setIsVisible] = useState(false);
+    const prefersReducedMotion = useSyncExternalStore(
+        (callback) => {
+            const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+            mediaQuery.addEventListener("change", callback);
+            return () => mediaQuery.removeEventListener("change", callback);
+        },
+        () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        () => false
+    );
+    const ref = useCallback((node: HTMLDivElement | null) => {
+        setElement(node);
+    }, []);
+
+    useEffect(() => {
+        if (!element || prefersReducedMotion) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.unobserve(entry.target); // animate once
+                }
+            },
+            {
+                threshold: 0.2,
+                rootMargin: "0px 0px -40px 0px",
+                ...options,
+            }
+        );
+
+        observer.observe(element);
+        return () => observer.disconnect();
+    }, [element, options, prefersReducedMotion]);
+
+    return [ref, isVisible || prefersReducedMotion] as const;
+}
+
 const SubServicesSection = ({ data }: SubServicesSectionProps) => {
     const [c1, c2, c3, c4, c5, c6, c7] = data.cards;
+
+    const [row1Ref, row1IsVisible] = useRowInView();
+    const [row2Ref, row2IsVisible] = useRowInView();
+    const [row3Ref, row3IsVisible] = useRowInView();
 
     return (
         <section className="section" style={{ backgroundColor: data.sectionBgColor }}>
@@ -23,80 +68,50 @@ const SubServicesSection = ({ data }: SubServicesSectionProps) => {
                 </div>
 
                 <div className="sub-services-cards-wrapper sub-services-cards-wrapper-desktop mt-[60px] flex flex-col items-center gap-[20px]">
-                    <div className="sub-services-card-row flex gap-[20px]">
-                        <RoundedChevronCard
-                            variant="notch-left"
-                            radius={18}
-                            // notchDepth={165}
-                            fill={c1.bgColor}
-                            className="sub-services-card sub-services-card-1 flex items-center"
-                        >
+                    {/* Row 1 (2 cards) */}
+                    <div ref={row1Ref} className={`sub-services-card-row flex gap-[20px] ${row1IsVisible ? "is-visible" : "" }`} >
+                        <RoundedChevronCard variant="notch-left" radius={18} fill={c1.bgColor} className="sub-services-card sub-services-card-1 flex items-center" >
                             <div className="sub-services-card-1-text">
                                 <h3 className="font-semibold w-[514px]">{c1.title}</h3>
-
-                                <p className="text-18 font-normal mt-[20px]">
-                                    {c1.description}
-                                </p>
+                                <p className="text-18 font-normal mt-[20px]">{c1.description}</p>
                             </div>
                         </RoundedChevronCard>
 
-                        <div className="sub-services-card sub-services-card-2 rounded-[20px] rounded-tr-[60px] p-[30px]" style={{ backgroundColor: c2.bgColor }}>
+                        <div className="sub-services-card sub-services-card-2 rounded-[20px] rounded-tr-[60px] p-[30px]" style={{ backgroundColor: c2.bgColor }} >
                             <h3 className="font-semibold w-[80%]">{c2.title}</h3>
-
-                            <p className="text-18 font-normal mt-[20px]">
-                                {c2.description}
-                            </p>
+                            <p className="text-18 font-normal mt-[20px]">{c2.description}</p>
                         </div>
                     </div>
 
-                    <div className="sub-services-card-row flex gap-[20px]">
-                        <div className="sub-services-card sub-services-card-3 rounded-[20px] rounded-tl-[60px] p-[30px]" style={{ backgroundColor: c3.bgColor }}>
+                    {/* Row 2 (3 cards) */}
+                    <div ref={row2Ref} className={`sub-services-card-row flex gap-[20px] ${row2IsVisible ? "is-visible" : "" }`} >
+                        <div className="sub-services-card sub-services-card-3 rounded-[20px] rounded-tl-[60px] p-[30px]" style={{ backgroundColor: c3.bgColor }} >
                             <h3 className="font-semibold w-[80%]">{c3.title}</h3>
-
-                            <p className="text-18 font-normal mt-[20px]">
-                                {c3.description}
-                            </p>
+                            <p className="text-18 font-normal mt-[20px]">{c3.description}</p>
                         </div>
 
-                        <div className="sub-services-card sub-services-card-4 rounded-[20px] p-[30px]" style={{ backgroundColor: c4.bgColor }}>
+                        <div className="sub-services-card sub-services-card-4 rounded-[20px] p-[30px]" style={{ backgroundColor: c4.bgColor }} >
                             <h3 className="font-semibold w-[80%]">{c4.title}</h3>
-
-                            <p className="text-18 font-normal mt-[20px]">
-                                {c4.description}
-                            </p>
+                            <p className="text-18 font-normal mt-[20px]">{c4.description}</p>
                         </div>
 
-                        <div className="sub-services-card sub-services-card-5 rounded-[20px] rounded-br-[60px] p-[30px]" style={{ backgroundColor: c5.bgColor }}>
+                        <div className="sub-services-card sub-services-card-5 rounded-[20px] rounded-br-[60px] p-[30px]" style={{ backgroundColor: c5.bgColor }} >
                             <h3 className="font-semibold w-[80%]">{c5.title}</h3>
-
-                            <p className="text-18 font-normal mt-[20px]">
-                                {c5.description}
-                            </p>
+                            <p className="text-18 font-normal mt-[20px]">{c5.description}</p>
                         </div>
                     </div>
 
-                    <div className="sub-services-card-row flex gap-[20px]">
-                        <div className="sub-services-card sub-services-card-6 rounded-[20px] rounded-bl-[60px] p-[30px]" style={{ backgroundColor: c6.bgColor }}>
+                    {/* Row 3 (2 cards) */}
+                    <div ref={row3Ref} className={`sub-services-card-row flex gap-[20px] ${row3IsVisible ? "is-visible" : "" }`} >
+                        <div className="sub-services-card sub-services-card-6 rounded-[20px] rounded-bl-[60px] p-[30px]" style={{ backgroundColor: c6.bgColor }} >
                             <h3 className="font-semibold w-[80%]">{c6.title}</h3>
-
-                            <p className="text-18 font-normal mt-[20px]">
-                                {c6.description}
-                            </p>
+                            <p className="text-18 font-normal mt-[20px]">{c6.description}</p>
                         </div>
 
-                        <RoundedChevronCard
-                            variant="arrow-right"
-                            radius={18}
-                            // notchDepth={180}
-                            fill={c7.bgColor}
-                            className="sub-services-card sub-services-card-7 flex items-center"
-                        >
+                        <RoundedChevronCard variant="arrow-right" radius={18} fill={c7.bgColor} className="sub-services-card sub-services-card-7 flex items-center" >
                             <div className="sub-services-card-7-text">
                                 <h3 className="font-semibold w-[320px]">{c7.title}</h3>
-
-                                <p className="text-18 font-normal mt-[20px]">
-                                    {c7.description}
-                                </p>
+                                <p className="text-18 font-normal mt-[20px]">{c7.description}</p>
                             </div>
                         </RoundedChevronCard>
                     </div>

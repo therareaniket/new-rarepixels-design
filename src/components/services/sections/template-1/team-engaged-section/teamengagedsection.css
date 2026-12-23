@@ -35,8 +35,8 @@
 	.services-teams-text-paragraphs p:nth-child(2) { right: -45px; }
 	.services-teams-text-paragraphs p:nth-child(3) { right: 146px; bottom: -35px; }
 
-	.services-teams-enagement-model-table { width: 1200; }
-	.services-teams-enagement-model-table th.h5 { font-size: 24px; line-height: 30px; padding: 20px 20px; }
+	.services-teams-enagement-model-table { width: 1050; margin-top: 120px; }
+	.services-teams-enagement-model-table th.h5 { padding: 20px 20px; }
 	.services-teams-enagement-model-table tbody tr:first-child td { padding: 40px 20px 20px; }
 	.services-teams-enagement-model-table tbody tr:nth-child(2) td { padding: 20px; }
 	.services-teams-enagement-model-table tbody tr:nth-child(3) td { padding: 20px; }
@@ -57,8 +57,8 @@
 	.services-teams-text-paragraphs p:nth-child(2) { right: 17px; }
 	.services-teams-text-paragraphs p:nth-child(3) { bottom: -65px; right: 173px; }
 
-	.services-teams-enagement-model-table { width: 1000px; margin-top: 140px; }
-	.services-teams-enagement-model-table th.h5 { font-size: 22px; line-height: 30px; }
+	.services-teams-enagement-model-table { width: 900px; margin-top: 140px; }
+	.services-teams-enagement-model-table th.h6 { padding: 15px 20px; }
 	.services-teams-enagement-model-table tbody tr td:first-child { font-size: 22px; line-height: 28px; }
 	.services-teams-enagement-model-table tbody tr:first-child td { padding-top: 25px; padding-bottom: 15px; }
 	.services-teams-enagement-model-table tbody tr:nth-child(2) td, .services-teams-enagement-model-table tbody tr:nth-child(3) td { padding: 15px 20px; }
@@ -83,7 +83,7 @@
 
 	.services-teams-text-paragraphs p:nth-child(3) { bottom: -4px; right: 140px; }
 
-	.services-teams-enagement-model-table { width: 1000px; margin-top: 80px; }
+	.services-teams-enagement-model-table { width: 900px; margin-top: 80px; }
 	.services-teams-enagement-model-table th.h3 { font-size: 20px; line-height: 26px; }
 	.services-teams-enagement-model-table tbody tr td:first-child { font-size: 18px; line-height: 24px; }
 	/* .services-teams-enagement-model-table tbody tr:nth-child(1) td { padding-top: 30px; } */
@@ -97,8 +97,8 @@
 	.teams-pointers-arrow-3 { width: 150px; bottom: 85px; right: 418px; }
 	.services-teams-text-paragraphs p:nth-child(3) { bottom: -4px; right: 145px; }
 
-	.services-teams-enagement-model-table th.h5 { font-size: 18px; line-height: 26px; padding: 15px 20px; }
-	.services-teams-enagement-model-table tbody tr td:first-child { font-size: 16px; line-height: 24px; }
+	.services-teams-enagement-model-table th.h6 { font-size: 16px; line-height: 22px; padding: 15px 20px; }
+	.services-teams-enagement-model-table tbody tr td:first-child { font-size: 16px; line-height: 22px; }
 }
 
 @media (max-width: 1199px) {
@@ -121,7 +121,7 @@
 
 @media (max-width: 1024px) {
 	.services-teams-enagement-model-table { display: block; overflow-x: auto; margin-top: 140px; }
-	.services-teams-enagement-model-table table { min-width: 830px; }
+	.services-teams-enagement-model-table table { min-width: 700px; }
     .services-teams-enagement-model-table th { padding: 15px 16px;}
 	.services-teams-enagement-model-table td { padding-inline: 16px; text-align: left; vertical-align: top; }
 
@@ -157,6 +157,7 @@
 
 	.services-teams-engage-title { width: 100%; }
 	.services-teams-enagement-model-table { margin-top: 80px; }
+	.services-teams-enagement-model-table table { min-width: 750px; }
 }
 
 @media (max-width: 839px) {

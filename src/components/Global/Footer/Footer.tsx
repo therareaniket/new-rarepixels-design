@@ -183,7 +183,7 @@ export default function Footer() {
                                         <li className="text-18 text-rg text-[#C6C6C6]"><Link href="/services/ui-ux-design" title="ui/ux" style={linkStyle('/services/ui-ux-design')}>UI/UX Design</Link> </li>
                                         <li className="text-18 text-rg text-[#C6C6C6]"><Link href="/services/web-development" title="web dev" style={linkStyle('/services/web-development')}>Web & App Development</Link> </li>
                                         <li className="text-18 text-rg text-[#C6C6C6]"><Link href="/services/brand-identity" title="web dev" style={linkStyle('/services/brand-identity')}>Brand Identity Design</Link> </li>
-                                        <li className="text-18 text-rg text-[#C6C6C6]"><Link href="#" title="social media">Social Media Management</Link> </li>
+                                        <li className="text-18 text-rg text-[#C6C6C6]"><Link href="/services/social-media-management" title="web dev" style={linkStyle('/services/social-media-management')}>Social Media Management</Link> </li>
                                     </ul>
                                 </div>
                             </div>

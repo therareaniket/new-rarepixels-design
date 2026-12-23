@@ -261,10 +261,10 @@ const Header = () => {
                                 </div>
 
                                 <div className="sub-service-list w-[330px] flex gap-[10px]">
-                                    <span className="block link-icon flex justify-center items-center w-[52px] h-[52px] rounded-[20px] bg-[#ECF2EC]"><span className="mm-icon icon-automation"></span></span>
+                                    <span className="block link-icon flex justify-center items-center w-[52px] h-[52px] rounded-[20px] bg-[#ECF2EC]" style={linkStyleIcon('/services/social-media-management')}><span className="mm-icon icon-automation"></span></span>
 
                                     <div className="link-info">
-                                        <p className="mm-service-title text-18 h-[52px] font-medium flex items-center font-medium">Social Media Management</p>
+                                        <p className="mm-service-title text-18 h-[52px] font-medium flex items-center font-medium"><Link href="/services/social-media-management" onClick={closeMegaMenu} style={linkStyle('/services/social-media-management')}>Social Media Management</Link></p>
 
                                         <ul>
                                             <li className="mb-[6px]"><Link href="#">Social Media Strategy</Link></li>

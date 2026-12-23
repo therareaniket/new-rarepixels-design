@@ -51,6 +51,8 @@
 	.disc-wave-title { font-size: 82px; }
 	.hm-hero-stats { bottom: 34px; right: 122px; }
 	.hm-hero-btm-wrapper { height: calc(100vh - 407px); }
+	.hm-3d-model-artboard { width: 480px; height: 480px; }
+	.hm-hero-btm-text-right { width: 450px; }
 }
 
 @media (max-width: 1599px) { 
