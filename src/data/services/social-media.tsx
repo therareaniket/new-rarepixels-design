@@ -5,7 +5,12 @@ import { ServicePageData } from "@/types/service";
 
 import { ServicesToolSlot, ServicesToolsRow } from "@/types/service";
 
-const emptySlot = (id: string, opacity?: number): ServicesToolSlot => ({ id, kind: opacity ? "faded" : "empty", bgColor: "#F8F8FA", opacity, });
+const emptySlot = (id: string, opacity?: number): ServicesToolSlot => ({
+    id,
+    kind: opacity !== undefined ? "faded" : "empty",
+    bgColor: "#F8F8FA",
+    opacity,
+});
 
 const logoSlot = (
     id: string,
@@ -26,9 +31,9 @@ const uiUxDesktopRows: ServicesToolsRow[] = [
     {
         id: "d-row-1",
         slots: [
-            emptySlot("d1-1"), emptySlot("d1-2"), emptySlot("d1-3"), emptySlot("d1-4"), emptySlot("d1-5"),
+            emptySlot("d1-1"), emptySlot("d1-2"), emptySlot("d1-3"), emptySlot("d1-4", 0), emptySlot("d1-5"),
             emptySlot("d1-6"), emptySlot("d1-7"), emptySlot("d1-8", 0.5), emptySlot("d1-9"), emptySlot("d1-10"),
-            emptySlot("d1-11", 0.5), emptySlot("d1-12"), emptySlot("d1-13"), emptySlot("d1-14"), emptySlot("d1-15"),
+            emptySlot("d1-11", 0.5), emptySlot("d1-12"), emptySlot("d1-13"), emptySlot("d1-14"), emptySlot("d1-15", 0),
         ],
     },
     {
@@ -76,8 +81,8 @@ const uiUxDesktopRows: ServicesToolsRow[] = [
     {
         id: "d-row-5",
         slots: [
-            emptySlot("d5-1"), emptySlot("d5-2"), emptySlot("d5-3", 0.5), emptySlot("d5-4"), emptySlot("d5-5"),
-            emptySlot("d5-6"), emptySlot("d5-7"), emptySlot("d5-8"), emptySlot("d5-9"), emptySlot("d5-10"),
+            emptySlot("d5-1", 0), emptySlot("d5-2"), emptySlot("d5-3", 0.5), emptySlot("d5-4"), emptySlot("d5-5", 0),
+            emptySlot("d5-6"), emptySlot("d5-7"), emptySlot("d5-8"), emptySlot("d5-9", 0), emptySlot("d5-10"),
             emptySlot("d5-11"), emptySlot("d5-12", 0.5), emptySlot("d5-13"), emptySlot("d5-14"), emptySlot("d5-15"),
         ],
     },
@@ -255,7 +260,7 @@ export const socialMediaMangement: ServicePageData = {
             },
         ],
 
-        lineHeightBgColor: "#E8F0E8",
+        lineHeightBgColor: "#f5f4f5",
         activeBtnBgColor: "#C6D9C6",
         activeBtnTextColor: "#fff",
         btnBgColor: "#FFFFFF",

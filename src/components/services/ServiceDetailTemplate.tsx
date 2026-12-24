@@ -1,4 +1,5 @@
 import { ServicePageData } from "@/types/service";
+import { servicesList } from "@/data/services";
 import ServicesDetailHeroSection from "./sections/template-1/hero-section/ServicesDetailHeroSection";
 import SubServicesSection from "./sections/template-1/sub-services-section/ServicesDetailSubServicesSection";
 import MultiDescriptionSection from "./sections/template-1/multi-description-section/MultiDescriptionSection";
@@ -10,6 +11,7 @@ import TeamEngagaeSection from "./sections/template-1/team-engaged-section/TeamE
 import DevServicesSecuritySection from "./sections/template-1/security-section-dev/DevServicesSecuritySection";
 import Faq from "./sections/template-1/services-faq/ServicesFaqSection";
 import ScrollToTopButton from "../Global/ScrollToTop/ScrollToTopButton";
+import NextServicesPopup from "./NextServicesPopup";
 
 interface ServiceDetailTemplateProps { service: ServicePageData; }
 
@@ -17,7 +19,7 @@ const ServiceDetailTemplate = ({ service }: ServiceDetailTemplateProps) => {
     return (
         <main>
             <ServicesDetailHeroSection data={service.hero} />
-            <MultiDescriptionSection data={service.multidescription}/>
+            <MultiDescriptionSection data={service.multidescription} />
             <SubServicesSection data={service.subServices} />
             <ServicesBuildForSection data={service.servicesBuildFor} />
             <ServicesProcessSection data={service.servicesProcess} />
@@ -25,11 +27,15 @@ const ServiceDetailTemplate = ({ service }: ServiceDetailTemplateProps) => {
             <TeamEngagaeSection data={service.servicesTeamEngaged} />
             {service.security && <DevServicesSecuritySection data={service.security} />}
             <ServicesVideoSection data={service.servicesVideo} />
-            <Faq data={service.servicesFaq} />
+            <NextServicesPopup currentSlug={service.slug} services={servicesList} basePath="/services" targetId="faq-section" />
+            <div id="faq-section">
+                <Faq data={service.servicesFaq} />
+            </div>
+
 
             <ScrollToTopButton />
         </main>
-  );
+    );
 };
 
 export default ServiceDetailTemplate;

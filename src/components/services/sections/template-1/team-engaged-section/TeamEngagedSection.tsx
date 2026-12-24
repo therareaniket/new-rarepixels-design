@@ -45,7 +45,7 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 
 				<div className="services-teams-engaged-box-wrapper mt-[60px] w-[1540px]">
 					<div className="services-teams-engage-box-content flex items-center justify-center relative">
-						<Image className="teams-enagement-box-image" src="/services-detail/services-team-engage/services-teams-enagage-box-2.png" alt="" width={740} height={740} />
+						<Image className="teams-enagement-box-image" src="/services-detail/services-team-engage/services-teams-enagage-box-6.png" alt="" width={740} height={740} />
 
 						<div className="services-teams-arrow-pointers">
 							<Image className="teams-pointers-arrow-1 absolute top-[194px] left-[144px]" src="/services-detail/services-team-engage/services-engage-to-left-arrow.svg" alt="" width={328} height={68} />

@@ -10,7 +10,7 @@ const ServicesDetailHeroSection = ({ data }: ServicesDetailHeroSectionProps) => 
   return (
     <>
         <section id='first-section' className='services-detail-hero-wrapper h-[700px] mt-[68px] relative overflow-hidden'>
-            <div className="services-hero-bg-svg absolute z-[-1]">
+            <div className="services-hero-bg-svg absolute z-[-1] w-[100%] h-[100%] object-contain">
                 {data.backgroundSvg}
             </div>
             <div className="container">
