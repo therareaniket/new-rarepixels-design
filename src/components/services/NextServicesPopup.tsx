@@ -16,7 +16,7 @@ const nextServiceImages: Record<string, string> = {
     "brand-identity": "/services-detail/next-services/brand-hero-3.png",
     "social-media-management": "/services-detail/next-services/social-media-hero-3.png",
     "ui-ux-design": "/services-detail/next-services/ui-ux-hero-3.png",
-    "web-development": "/services-detail/next-services/web-dev-hero-3.png",
+    "web-development": "/services-detail/next-services/new-development-img.png",
 };
 
 export default function NextServicesPopup({
@@ -58,7 +58,7 @@ export default function NextServicesPopup({
 
     return (
         <div
-            className={`fixed bottom-[24px] right-[40px] z-50 transition-all duration-300 ${
+            className={`next-serv-pop-wraper fixed bottom-[100px] right-[40px] z-50 transition-all duration-300 ${
                 isVisible
                     ? "pointer-events-auto translate-y-0 opacity-100"
                     : "pointer-events-none translate-y-6 opacity-0"
@@ -73,7 +73,7 @@ export default function NextServicesPopup({
                 <Image src={imageSrc} alt={nextService.hero.title} fill className="object-contain static" sizes="200px" />
                 </div>
 
-                <h6 className="font-900 absolute bottom-[10px] left-[50%] text-nowrap translate-x-[-50%]" style={{color: nextService.hero.watermarkColor}}>{nextService.hero.watermarkText}</h6>
+                <p className="absolute w-[210px] bottom-[10px] left-[50%] text-wrap translate-x-[-50%] text-center">{nextService.hero.title}</p>
             </Link>
         </div>
     );
