@@ -276,7 +276,7 @@ export const brandIdentityDesign: ServicePageData = {
             {
                 id: "discovery-brief",
                 numberText: "01",
-                activeBgColor: "#FFC6EC",
+                activeBgColor: "#FF98DA",
                 title: "Discovery & Brand Audit ",
                 titleColor: "#000",
                 activeTitleColor: "#000",

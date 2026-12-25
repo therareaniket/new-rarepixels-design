@@ -10,7 +10,6 @@
 
 .sub-services-card-7-text { width: 100%; padding: 30px calc(var(--tip) + 30px) 30px 30px; }
 
-/* Prevent horizontal scrollbar while cards slide in from the left */
 .sub-services-section {
   overflow-x: clip;
 }
@@ -19,7 +18,6 @@
   position: relative;
 }
 
-/* Stacking order so each card slides out from BEHIND the one to its left */
 .sub-services-card-1,
 .sub-services-card-3,
 .sub-services-card-6 {
@@ -39,7 +37,6 @@
   z-index: 1;
 }
 
-/* First card in each row: glides in from the left */
 @keyframes subServicesSlideFromLeft {
   0% {
     transform: translate3d(-110px, 0, 0);
@@ -54,7 +51,6 @@
   }
 }
 
-/* 2nd and 3rd cards: glide out from behind the previous card */
 @keyframes subServicesSlideFromBehind {
   0% {
     transform: translate3d(-50%, 0, 0);
@@ -75,7 +71,6 @@
   backface-visibility: hidden;
 }
 
-/* Trigger smooth overlapping wave when each row becomes visible */
 .sub-services-card-row.is-visible .sub-services-card-1,
 .sub-services-card-row.is-visible .sub-services-card-3,
 .sub-services-card-row.is-visible .sub-services-card-6 {
@@ -89,7 +84,6 @@
   animation: subServicesSlideFromBehind 2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Row 1: Card 1 -> Card 2 */
 .sub-services-card-row-1.is-visible .sub-services-card-1 {
   animation-delay: 0s;
 }
@@ -97,23 +91,21 @@
   animation-delay: 0.3s;
 }
 
-/* Row 2: Card 3 -> Card 4 -> Card 5 */
 .sub-services-card-row-2.is-visible .sub-services-card-3 {
-  animation-delay: 0s;
-}
-.sub-services-card-row-2.is-visible .sub-services-card-4 {
-  animation-delay: 0.3s;
-}
-.sub-services-card-row-2.is-visible .sub-services-card-5 {
   animation-delay: 0.6s;
 }
+.sub-services-card-row-2.is-visible .sub-services-card-4 {
+  animation-delay: 0.9s;
+}
+.sub-services-card-row-2.is-visible .sub-services-card-5 {
+  animation-delay: 1.2s;
+}
 
-/* Row 3: Card 6 -> Card 7 */
 .sub-services-card-row-3.is-visible .sub-services-card-6 {
-  animation-delay: 0s;
+  animation-delay: 1.1s;
 }
 .sub-services-card-row-3.is-visible .sub-services-card-7 {
-  animation-delay: 0.3s;
+  animation-delay: 1.3s;
 }
 
 @media (max-width: 1799px) {
@@ -332,56 +324,18 @@
   .sub-services-card-2 {
     border-top-right-radius: 35px;
   }
-
-  .sub-services-card-3 {
-    border-top-left-radius: 35px;
-  }
-
-  .sub-services-card-5 {
-    border-bottom-right-radius: 35px;
-  }
-
-  .sub-services-card-6 {
-    border-bottom-left-radius: 35px;
-  }
+  .sub-services-card-3 { border-top-left-radius: 35px; }
+  .sub-services-card-5 { border-bottom-right-radius: 35px; }
+  .sub-services-card-6 { border-bottom-left-radius: 35px; }
 }
 
 
 @media (max-width: 839px) {
-  .sub-services-card-row,
-  .sub-services-cards-wrapper {
-    gap: 10px;
-  }
-
-  .sub-services-card-2,
-  .sub-services-card-3,
-  .sub-services-card-4,
-  .sub-services-card-5,
-  .sub-services-card-6 {
-    width: 202px;
-    height: 330px;
-  }
-
-  .sub-services-card-1,
-  .sub-services-card-7 {
-    width: 414px;
-    height: 330px;
-    --notch: 60px;
-    --tip: 60px;
-  }
-
-  .sub-services-card-2 h3,
-  .sub-services-card-3 h3,
-  .sub-services-card-4 h3,
-  .sub-services-card-5 h3,
-  .sub-services-card-6 h3 {
-    width: 85%;
-  }
-
-  .sub-services-card h3 {
-    font-size: 24px;
-    line-height: 30px;
-  }
+  .sub-services-card-row, .sub-services-cards-wrapper { gap: 10px; }
+  .sub-services-card-2, .sub-services-card-3, .sub-services-card-4, .sub-services-card-5, .sub-services-card-6 { width: 202px; height: 330px; }
+  .sub-services-card-1, .sub-services-card-7 { width: 414px; height: 330px; --notch: 60px; --tip: 60px; }
+  .sub-services-card-2 h3, .sub-services-card-3 h3, .sub-services-card-4 h3, .sub-services-card-5 h3, .sub-services-card-6 h3 { width: 85%; }
+  .sub-services-card h3 { font-size: 24px; line-height: 30px; }
 }
 
 

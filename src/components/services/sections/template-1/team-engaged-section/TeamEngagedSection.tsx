@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import './teamengagedsection.css';
 import { ServicesTeamEngagesSectionData } from '@/types/service';
@@ -9,6 +10,27 @@ interface TeamEngagedProps {
 }
 
 const TeamEngageSection = ({ data }: TeamEngagedProps) => {
+	const boxSectionRef = useRef<HTMLDivElement>(null);
+	const [inView, setInView] = useState(false);
+
+	useEffect(() => {
+		const el = boxSectionRef.current;
+		if (!el) return;
+
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (entry.isIntersecting) {
+					setInView(true);
+					observer.unobserve(el);
+				}
+			},
+			{ threshold: 0.25 }
+		);
+
+		observer.observe(el);
+		return () => observer.disconnect();
+	}, []);
+
 	const engagementRows = [
 		{
 			id: 'row-1',
@@ -43,26 +65,55 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 					</p>
 				</div>
 
-				<div className="services-teams-engaged-box-wrapper mt-[60px] w-[1540px]">
-					<div className="services-teams-engage-box-content flex items-center justify-center relative">
-						<Image className="teams-enagement-box-image" src="/services-detail/services-team-engage/services-teams-enagage-box-6.png" alt="" width={740} height={740} />
+				<div
+					ref={boxSectionRef}
+					className={`services-teams-engaged-box-wrapper mt-[60px] w-[1540px] ${
+						inView ? 'is-visible' : ''
+					}`}
+				>
+					<div className="services-teams-engage-box-content flex items-center justify-center relative h-[740px]">
+						<div className="services-teams-boxes-wrapper w-[740px] h-[740px] relative">
+							<div className="serivces-teams-box-1 serivces-teams-box w-[400px] h-[400px] rounded-[20px] border border-[#ed0180] flex items-center justify-center p-4">
+								<h3 className="teams-pointers-title-1 font-semibold w-[216px] text-white text-center">
+									{data.card1Title}
+								</h3>
+							</div>
 
-						<div className="services-teams-arrow-pointers">
-							<Image className="teams-pointers-arrow-1 absolute top-[194px] left-[144px]" src="/services-detail/services-team-engage/services-engage-to-left-arrow.svg" alt="" width={328} height={68} />
-							<Image className="teams-pointers-arrow-2 absolute top-[188px] right-[142px]" src="/services-detail/services-team-engage/services-engage-to-right-arrow.svg" alt="" width={328} height={68} />
-							<Image className="teams-pointers-arrow-3 absolute bottom-[78px] right-[545px]" src="/services-detail/services-team-engage/services-engage-bot-right-arrow.svg" alt="" width={328} height={68} />
+							<div className="serivces-teams-box-2 serivces-teams-box w-[400px] h-[400px] rounded-[20px] border border-[#ed0180] absolute right-[0] top-[50px] flex items-center justify-center p-4">
+								<h3 className="teams-pointers-title-2 font-semibold w-[216px] text-white text-center">
+									{data.card2Title}
+								</h3>
+							</div>
+
+							<div className="serivces-teams-box-3 serivces-teams-box w-[400px] h-[400px] rounded-[20px] border border-[#ed0180] absolute left-[64px] bottom-[0] flex items-center justify-center p-4">
+								<h3 className="teams-pointers-title-3 font-semibold w-[216px] text-white text-center">
+									{data.card3Title}
+								</h3>
+							</div>
 						</div>
 
-						<div className="services-teams-text-title">
-							<h3 className="teams-pointers-title-1 font-semibold w-[216px] text-white absolute top-[156px] left-[494px] text-center">
-								{data.card1Title}
-							</h3>
-							<h3 className="teams-pointers-title-2 font-semibold w-[216px] text-white absolute top-[206px] right-[492px] text-center">
-								{data.card2Title}
-							</h3>
-							<h3 className="teams-pointers-title-3 font-semibold w-[216px] text-white absolute bottom-[156px] left-[556px] text-center">
-								{data.card3Title}
-							</h3>
+						<div className="services-teams-arrow-pointers">
+							<Image
+								className="teams-pointers-arrow-1 absolute top-[194px] left-[144px]"
+								src="/services-detail/services-team-engage/services-engage-to-left-arrow.svg"
+								alt=""
+								width={328}
+								height={68}
+							/>
+							<Image
+								className="teams-pointers-arrow-2 absolute top-[188px] right-[142px]"
+								src="/services-detail/services-team-engage/services-engage-to-right-arrow.svg"
+								alt=""
+								width={328}
+								height={68}
+							/>
+							<Image
+								className="teams-pointers-arrow-3 absolute bottom-[78px] right-[545px]"
+								src="/services-detail/services-team-engage/services-engage-bot-right-arrow.svg"
+								alt=""
+								width={328}
+								height={68}
+							/>
 						</div>
 
 						<div className="services-teams-text-paragraphs">
@@ -81,7 +132,7 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 
 				<div className="services-teams-enagement-model-table max-w-full w-[1100px] mt-[80px] mx-auto">
 					<table className="w-full">
-						<thead className='engagement-table-heading overflow-hidden'>
+						<thead className="engagement-table-heading overflow-hidden">
 							<tr>
 								<th className="h6 font-medium text-white border border-[#ED0180] py-[15px] px-[30] rounded-bl-[20px]">
 									{data.tableTitle1}
@@ -120,7 +171,8 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 
 				<div className="services-teams-engage-btm-text">
 					<p className="text-18 font-semibold text-white w-[800px] max-w-full text-center m-auto mt-[60px]">
-						{data.bottomNote ?? 'Not sure which fits? Many clients start with a UX audit or a research sprint, then choose a model once the scope is clear.'}
+						{data.bottomNote ??
+							'Not sure which fits? Many clients start with a UX audit or a research sprint, then choose a model once the scope is clear.'}
 					</p>
 				</div>
 			</div>

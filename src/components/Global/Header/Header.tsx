@@ -186,7 +186,7 @@ const Header = () => {
                                             <span className="block link-icon flex justify-center items-center w-[52px] h-[52px] rounded-[20px] bg-[#ECF2EC]" style={linkStyleIcon('/Insight')}><span className="mm-icon icon-newsmode"></span></span>
 
                                             <div className="link-info">
-                                                <p className="link-title text-18 font-medium mb-[4px]" style={linkStyle('/Insight')}>Insight</p>
+                                                <p className="link-title text-18 font-medium mb-[4px]" style={linkStyle('/Insight')}>Insights</p>
                                                 <p className="link-subtitle text-[#585858]">Perspectives on design & digital</p>
                                             </div>
                                         </Link>

@@ -22,7 +22,7 @@ const ServicesDetailHeroSection = ({ data }: ServicesDetailHeroSectionProps) => 
                     <p className="text-18" style={{ color: data.textColor }}>{data.description}</p>
                 </div>
 
-                <div className="services-detail-element-art-board w-[536px] h-[536px] m-auto relative z-[5] flex justify-center">
+                <div className="services-detail-element-art-board w-[400px] h-[400px] m-auto relative z-[5] flex justify-center">
                     {/* <Image src="/services-detail/ui-ux-svg.svg" alt='' width={536} height={355}></Image> */}
                     {data.artboardSvg}
                 </div>

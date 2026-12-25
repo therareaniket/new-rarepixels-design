@@ -48,7 +48,7 @@ const About = () => {
                         <h2 className="text-semibold w-[632px]">Making Businesses Easier To Notice, Trust, And Remember.</h2>
                         <p className="text-18 w-[802px] flex flex-col gap-[18px]">
                             <span className="font-normal">At RarePixels, we bring together strategy, creativity, and technology to create brands and digital experiences that leave a lasting impact. Everything we build is designed with purpose, shaped by insight, and aligned with business growth. Nothing generic. Nothing without intent.</span>
-                            <span className="font-medium">Because being noticed gets you seen.Being remembered gets you chosen.</span>
+                            <span className="font-medium">Because being noticed gets you seen. Being remembered gets you chosen.</span>
                         </p>
                     </div>
 

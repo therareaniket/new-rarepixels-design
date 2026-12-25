@@ -169,7 +169,7 @@ export default function Footer() {
 
                                         <li className="text-18 text-rg text-[#C6C6C6]"><Link href="/OurServices" title="services" style={linkStyle('/OurServices')}>Services</Link> </li>
                                         <li className="text-18 text-rg text-[#C6C6C6]"><Link href="#" title="life at rpd">Life at RPD</Link> </li>
-                                        <li className="text-18 text-rg text-[#C6C6C6]"><Link href="/Insight" title="insight" style={linkStyle('/Insight')}>Insight</Link> </li>
+                                        <li className="text-18 text-rg text-[#C6C6C6]"><Link href="/Insight" title="insight" style={linkStyle('/Insight')}>Insights</Link> </li>
                                         <li className="text-18 text-rg text-[#C6C6C6]"><Link href="/Contact" title="contact" style={linkStyle('/Contact')}>Contact</Link> </li>
                                     </ul>
                                 </div>

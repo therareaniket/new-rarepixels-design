@@ -5,33 +5,35 @@
 .services-detail-heromasktext { left: 50%; transform: translateX(-50%); }
 .services-detail-heromasktext span { font-size: 120px; line-height: 90px; }
 
-.web-dev-svg { position: absolute; scale: 0.60; top: -100px; }
-.ui-ux-svg { position: absolute; scale: 0.95; top: -90px; }
-.brand-identity-element { position: absolute; scale: 0.6; top: -110px; }
-.social-media-element { position: absolute; scale: 0.65; top: -110px; }
+.ui-ux-svg { position: absolute; top: -60px; }
+.web-dev-svg { position: absolute; scale: 0.68; top: -60px; }
+.brand-identity-element { position: absolute; scale: 0.67; top: -55px; }
+.social-media-element { position: absolute; scale: 0.69; top: -60px; }
 /* responsive */
 
 @media (max-width: 1799px) { 
     .services-detail-hero-wrapper { height: 655px; }
-    .services-detail-element-art-board { width: 500px; height: 500px; }
+    .services-detail-element-art-board { width: 380px; height: 380px; }
 
     .services-detailsub-paragraph { width: 388px; right: 102px; }
-    .social-media-element { scale: 0.6; top: -110px; }
+    .brand-identity-element { position: absolute; top: -55px; scale: .62; }
 }
 
 @media (max-width: 1599px) { 
     .servies-detail-hero-title { padding-top: 50px; width: 1010px; }
 
     .services-detail-heromasktext span { font-size: 110px; }
-    .services-detail-element-art-board { width: 470px; height: 470px; }
+    /* .services-detail-element-art-board { width: 400px; height: 400px; } */
 
     .services-detail-hero-wrapper { height: 595px; margin-top: 56px; }
 
     .services-detailsub-paragraph { right: 146px; width: 345px; }
+    .services-detail-element-art-board { width: 350px; height: 350px; }
 
-    .web-dev-svg { top: -90px; scale: .62; }
-    .brand-identity-element { scale: 0.59; top: -90px; }
-    .social-media-element { scale: 0.65; top: -90px; }
+    .ui-ux-svg { position: absolute; top: -40px; }
+    .web-dev-svg { position: absolute; top: -35px; scale: .67; }
+    .brand-identity-element { position: absolute; top: -30px; scale: .67; }
+    .social-media-element { position: absolute; top: -40px; scale: .70; }
 }
 
 @media (max-width: 1599px) and (max-height: 750px) {}
@@ -42,10 +44,10 @@
     .services-detail-hero-wrapper { height: 525px; }
     .services-detailsub-paragraph { right: 107px; }
 
-    .services-detail-element-art-board { width: 400px; height: 400px; }
+    .services-detail-element-art-board { width: 300px; height: 300px; }
 
-    .web-dev-svg { top: -80px; scale: .60; }
-    .social-media-element { scale: 0.61; top: -90px; }
+    .web-dev-svg { position: absolute; top: -42px; scale: .67; }
+    .brand-identity-element { position: absolute; top: -40px; scale: .67; }
 }
 
 @media (max-width: 1359px) { 
@@ -66,9 +68,10 @@
     .servies-detail-hero-title { width: 820px; }
     .services-detail-heromasktext span { font-size: 80px; }
 
-    .ui-ux-svg { top: -90px; scale: .85; } 
-    .brand-identity-element { scale: 0.56; top: -90px; }
-    .social-media-element { scale: 0.6; top: -90px; }
+    .ui-ux-svg { top: -50px; scale: .9; } 
+    .web-dev-svg { top: -45px; scale: .59; }
+    .brand-identity-element { scale: 0.6; top: -45px; }
+    .social-media-element { scale: 0.7; top: -50px; }
 }
 
 @media (max-width: 1024px) and (max-height: 770px) { 
@@ -80,6 +83,9 @@
     .services-detailsub-paragraph { width: 302px; right: 49px; bottom: 127px; }
     .services-detailsub-paragraph-for-desktop { display: block; }
     .services-detailsub-paragraph-for-tablet { display: none; }
+    
+    .ui-ux-svg { top: -85px; scale: .85; } 
+    .web-dev-svg { top: -85px; scale: .52; }
     .brand-identity-element { scale: 0.56; top: -80px; }
     .social-media-element { scale: 0.61; top: -80px; }
 }
@@ -91,7 +97,8 @@
     .services-detailsub-paragraph-for-tablet { display: block; width: 80%; text-align: center; margin: 20px auto 0; }
 
     .services-detail-heromasktext span { font-size:70px; line-height: 50px; }
-    .brand-identity-element { scale: 0.51; top: -95px; }
+    .web-dev-svg { top: -90px; scale: .49; }
+    .brand-identity-element { scale: 0.51; top: -90px; }
     .social-media-element { scale: 0.53; top: -100px; }
 }
 
@@ -100,9 +107,9 @@
     .services-detail-hero-wrapper { height: 520px; }
 
     .services-detail-heromasktext span { font-size: 66px;  }
-    .ui-ux-svg { position: absolute; top: -70px; }
-    .web-dev-svg { scale: 0.65; position: absolute; top: -75px; }
-    .brand-identity-element { scale: 0.62; top: -75px; }
+    .ui-ux-svg { position: absolute; top: -70px; scale: .90; }
+    .web-dev-svg { scale: 0.60; position: absolute; top: -70px; }
+    .brand-identity-element { scale: 0.58; top: -70px; }
     .social-media-element { scale: 0.66; top: -80px; }
 }
 
@@ -112,8 +119,8 @@
     .services-detail-hero-wrapper { height: 515px; }
     .services-detail-heromasktext { bottom: 15px; }
 
-    .web-dev-svg { scale: 0.68; top: -60px; }
-    .brand-identity-element { scale: 0.65; top: -60px; }
+    .web-dev-svg { scale: 0.66; top: -55px; }
+    .brand-identity-element { scale: 0.60; top: -60px; }
     .social-media-element { scale: 0.72; top: -55px; }
 }
 
@@ -121,7 +128,8 @@
     .services-detail-hero-wrapper { height: 486px; }
     .services-detail-heromasktext span { font-size: 50px; }
 
-    .brand-identity-element { scale: 0.62; top: -70px; }
+    .web-dev-svg { scale: 0.62; top: -60px; }
+    .brand-identity-element { scale: 0.58; top: -70px; }
 }
 
 @media (max-width: 575px) { 
@@ -129,7 +137,7 @@
 
     .services-detail-hero-wrapper { height: 466px; }
 
-    .web-dev-svg { scale: 0.60; top: -65px; }
+    .web-dev-svg { scale: 0.56; top: -70px; }
     .social-media-element { scale: 0.64; top: -75px; }
 }
 
@@ -141,7 +149,9 @@
     .services-detail-heromasktext span { font-size: 40px; line-height: 30px; }
     .services-detail-hero-wrapper { height: 410px; }
 
-    .brand-identity-element { scale: 0.62; top: -55px; }
+    .ui-ux-svg { top: -60px; scale: .92; }
+    .web-dev-svg { scale: 0.56; top: -60px; }
+    .brand-identity-element { scale: 0.58; top: -55px; }
     .social-media-element { scale: 0.64; top: -60px; }
 }
 
@@ -151,7 +161,9 @@
 
     .services-detail-heromasktext span { font-size: 36px; }
     .services-detail-hero-wrapper { height: 416px; }
-    .brand-identity-element { scale: 0.64; top: -65px; }
+
+    .web-dev-svg { scale: 0.55; top: -72px; }
+    .brand-identity-element { scale: 0.60; top: -70px; }
     .social-media-element { scale: 0.59; top: -70px; }
 
 }

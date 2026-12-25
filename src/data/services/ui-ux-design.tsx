@@ -272,7 +272,7 @@ export const uiUxDesignService: ServicePageData = {
             {
                 id: "discovery-brief",
                 numberText: "01",
-                activeBgColor: "#B0D6FF",
+                activeBgColor: "#81B9FF",
                 title: "Discovery & Brief",
                 titleColor: "#000",
                 activeTitleColor: "#000",
