@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ServicePageData } from "@/types/service";
+import "./nextServicesPop.css";
 
 interface NextServicePopupProps {
     currentSlug: string;
@@ -13,17 +14,17 @@ interface NextServicePopupProps {
 }
 
 const nextServiceImages: Record<string, string> = {
-    "brand-identity": "/services-detail/next-services/brand-hero-3.png",
-    "social-media-management": "/services-detail/next-services/social-media-hero-3.png",
-    "ui-ux-design": "/services-detail/next-services/ui-ux-hero-3.png",
-    "web-development": "/services-detail/next-services/new-development-img.png",
+    "brand-identity": "/services-detail/next-services/new-brand-img-2.png",
+    "social-media-management": "/services-detail/next-services/new-social-img-2.png",
+    "ui-ux-design": "/services-detail/next-services/new-ui-ux-img-2.png",
+    "web-development": "/services-detail/next-services/new-development-img-2.png",
 };
 
 export default function NextServicesPopup({
     currentSlug,
     services,
     basePath = "/services",
-    targetId = "faq-section",
+    targetId = "video-section",
 }: NextServicePopupProps) {
     const [isVisible, setIsVisible] = useState(false);
 
@@ -57,24 +58,31 @@ export default function NextServicesPopup({
     if (!imageSrc) return null;
 
     return (
-        <div
-            className={`next-serv-pop-wraper fixed bottom-[100px] right-[40px] z-50 transition-all duration-300 ${
-                isVisible
-                    ? "pointer-events-auto translate-y-0 opacity-100"
-                    : "pointer-events-none translate-y-6 opacity-0"
-            }`}
+        <aside
+            className={`next-service-popup ${isVisible ? "is-visible" : ""}`}
+            aria-label="Next service recommendation"
+            aria-hidden={!isVisible}
         >
             <Link
                 href={`${basePath}/${nextService.slug}`}
+                className="next-service-popup-link"
                 aria-label={`Next service: ${nextService.hero.title}`}
-                className="relative block w-[300px] h-[200px]  overflow-hidden rounded-[20px] shadow-xl transition-transform duration-300 hover:scale-105 bg-white p-[10px]"
+                tabIndex={isVisible ? 0 : -1}
             >
-                <div className="next-services-image w-[100%] h-[160px]">
-                <Image src={imageSrc} alt={nextService.hero.title} fill className="object-contain static" sizes="200px" />
+                <div className="next-service-popup-image">
+                    <Image
+                        src={imageSrc}
+                        alt={nextService.hero.title}
+                        fill
+                        sizes="(max-width: 575px) 160px, (max-width: 839px) 190px, (max-width: 991px) 265px, (max-width: 1359px) 195px, (max-width: 1799px) 255px, 300px"
+                        className="next-service-popup-img"
+                    />
                 </div>
 
-                <p className="absolute w-[210px] bottom-[10px] left-[50%] text-wrap translate-x-[-50%] text-center">{nextService.hero.title}</p>
+                <p className="text-16 font-semibold next-service-popup-text text-left">
+                    {nextService.hero.title}
+                </p>
             </Link>
-        </div>
+        </aside>
     );
 }

@@ -11,7 +11,7 @@ import TeamEngagaeSection from "./sections/template-1/team-engaged-section/TeamE
 import DevServicesSecuritySection from "./sections/template-1/security-section-dev/DevServicesSecuritySection";
 import Faq from "./sections/template-1/services-faq/ServicesFaqSection";
 import ScrollToTopButton from "../Global/ScrollToTop/ScrollToTopButton";
-import NextServicesPopup from "./NextServicesPopup";
+import NextServicesPopup from "./next-service-popup/NextServicesPopup";
 
 interface ServiceDetailTemplateProps { service: ServicePageData; }
 
@@ -26,11 +26,11 @@ const ServiceDetailTemplate = ({ service }: ServiceDetailTemplateProps) => {
             <ServicesToolsSection data={service.servicesTools} />
             <TeamEngagaeSection data={service.servicesTeamEngaged} />
             {service.security && <DevServicesSecuritySection data={service.security} />}
+            <div id="video-section">
             <ServicesVideoSection data={service.servicesVideo} />
-            <NextServicesPopup currentSlug={service.slug} services={servicesList} basePath="/services" targetId="faq-section" />
-            <div id="faq-section">
-                <Faq data={service.servicesFaq} />
             </div>
+            <NextServicesPopup currentSlug={service.slug} services={servicesList} basePath="/services" targetId="video-section" />
+                <Faq data={service.servicesFaq} />
 
 
             <ScrollToTopButton />

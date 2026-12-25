@@ -21,7 +21,7 @@ const CARD_SIZE_CLASSES = [
 ];
 
 const RIGHT_PEEK_OFFSETS = [80, 60, 40, 20];
-const LEFT_STACK_STEP = 40;
+const LEFT_STACK_STEP = 30;
 
 const ServicesBuildForSection = ({ data }: ServicesBuildForProps) => {
     const trackRef = useRef<HTMLDivElement>(null);
@@ -119,7 +119,7 @@ const ServicesBuildForSection = ({ data }: ServicesBuildForProps) => {
         () => {
             const mm = gsap.matchMedia();
 
-            mm.add("(min-width: 992px)", () => {
+            mm.add("(min-width: 1025px)", () => {
                 const track = trackRef.current;
                 const section = sectionRef.current;
                 const wrapper = wrapperRef.current;
@@ -144,22 +144,18 @@ const ServicesBuildForSection = ({ data }: ServicesBuildForProps) => {
                     return lefts;
                 };
 
+                const getMinLeft = () => {
+                    const rect = numberContainer.getBoundingClientRect();
+                    const styles = getComputedStyle(numberContainer);
+                    return rect.left + (parseFloat(styles.paddingLeft) || 0);
+                };
+
                 let numBaseLefts = getNumBaseLefts();
-                const currentNumX = [0, 0, 0, 0];
+                let minLeft = getMinLeft();
+
                 const numSetX = nums.map(
                     (numEl) => gsap.quickSetter(numEl, "x", "px") as (val: number) => void
                 );
-
-                const getBounds = () => {
-                    const rect = numberContainer.getBoundingClientRect();
-                    const styles = getComputedStyle(numberContainer);
-                    return {
-                        minLeft: rect.left + (parseFloat(styles.paddingLeft) || 0),
-                        maxRight: rect.right - (parseFloat(styles.paddingRight) || 0),
-                    };
-                };
-
-                let bounds = getBounds();
 
                 const getCardPeekX = (card: HTMLElement, idx: number) => {
                     const sectionRect = section.getBoundingClientRect();
@@ -177,34 +173,32 @@ const ServicesBuildForSection = ({ data }: ServicesBuildForProps) => {
                     });
                 });
 
-                const syncTick = () => {
+                // Sync buttons 1:1 with cards without jumping or extra lag
+                const syncButtons = () => {
                     cards.forEach((card, idx) => {
-                        const numEl = nums[idx];
                         const cardLeft = card.getBoundingClientRect().left;
-                        const maxLeft = bounds.maxRight - numEl.offsetWidth;
-
-                        const targetX =
-                            cardLeft >= maxLeft
-                                ? 0
-                                : Math.max(bounds.minLeft, cardLeft) - numBaseLefts[idx];
-
-                        currentNumX[idx] = gsap.utils.interpolate(currentNumX[idx], targetX, 0.22);
-                        numSetX[idx](currentNumX[idx]);
+                        const clampedLeft = Math.max(minLeft, cardLeft);
+                        // Stays strictly at 0 until the card's left edge reaches the button's starting left
+                        const targetX = Math.min(0, clampedLeft - numBaseLefts[idx]);
+                        numSetX[idx](targetX);
                     });
                 };
 
-                gsap.ticker.add(syncTick);
+                // Ensure buttons start at exact base positions
+                syncButtons();
+                gsap.ticker.add(syncButtons);
 
                 const tl = gsap.timeline({
                     scrollTrigger: {
                         trigger: track,
                         start: "top top",
                         end: "bottom bottom",
-                        scrub: 1.4,
+                        scrub: 1.8,
                         invalidateOnRefresh: true,
                         onRefresh: () => {
-                            bounds = getBounds();
+                            minLeft = getMinLeft();
                             numBaseLefts = getNumBaseLefts();
+                            syncButtons();
                         },
                     },
                 });
@@ -229,11 +223,11 @@ const ServicesBuildForSection = ({ data }: ServicesBuildForProps) => {
                 tl.to({}, { duration: 1.2 });
 
                 return () => {
-                    gsap.ticker.remove(syncTick);
+                    gsap.ticker.remove(syncButtons);
                 };
             });
 
-            mm.add("(max-width: 991px)", () => {
+            mm.add("(max-width: 1024px)", () => {
                 gsap.set(cardRefs.current, { clearProps: "transform,zIndex" });
                 gsap.set(numRefs.current, { clearProps: "transform,opacity,zIndex" });
                 applyMobileSlide(activeIndex, true);
@@ -245,7 +239,7 @@ const ServicesBuildForSection = ({ data }: ServicesBuildForProps) => {
     );
 
     const handleSelectSlide = (index: number) => {
-        if (typeof window !== "undefined" && window.innerWidth >= 992) return;
+        if (typeof window !== "undefined" && window.innerWidth >= 1025) return;
         setActiveIndex(index);
         applyMobileSlide(index, false);
     };
@@ -289,7 +283,7 @@ const ServicesBuildForSection = ({ data }: ServicesBuildForProps) => {
                     </div>
                 </div>
 
-                <div className="services-for-card-number-wrapper h-[45px] relative mt-[30px]">
+                <div className="services-for-card-number-wrapper h-[30px] relative mt-[30px]">
                     <div>
                         <span
                             className="services-for-line absolute w-[100%] h-[2px]"
@@ -308,7 +302,7 @@ const ServicesBuildForSection = ({ data }: ServicesBuildForProps) => {
                                         }}
                                         onClick={() => handleSelectSlide(idx)}
                                         aria-pressed={isActive}
-                                        className={`absolute appearance-none services-for-number services-for-number-${idx + 1} px-[30px] py-[8px] text-18 font-semibold border cursor-pointer`}
+                                        className={`absolute appearance-none services-for-number services-for-number-${idx + 1} px-[16px] py-[8px] font-semibold border cursor-pointer`}
                                         style={{
                                             backgroundColor: data.btnBgColor,
                                             color: data.btnTextColor,

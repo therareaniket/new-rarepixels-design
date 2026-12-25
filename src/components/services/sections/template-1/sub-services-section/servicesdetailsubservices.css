@@ -1,71 +1,120 @@
-/* =========================================
-   BASE CARD SIZES
-========================================= */
+.sub-services-card { overflow: hidden; }
 
-.sub-services-card {
-  overflow: hidden;
+.sub-services-card-1, .sub-services-card-7 { width: 780px; height: 336px; }
+.sub-services-card-2, .sub-services-card-3, .sub-services-card-4, .sub-services-card-5, .sub-services-card-6 { width: 380px; height: 336px; }
+
+.sub-services-card-1 { --notch: 165px; }
+.sub-services-card-1-text { width: 100%; padding: 30px 30px 30px calc(var(--notch) + 30px); }
+
+.sub-services-card-7 { --tip: 180px; }
+
+.sub-services-card-7-text { width: 100%; padding: 30px calc(var(--tip) + 30px) 30px 30px; }
+
+/* Prevent horizontal scrollbar while cards slide in from the left */
+.sub-services-section {
+  overflow-x: clip;
 }
 
+.sub-services-card-row {
+  position: relative;
+}
+
+/* Stacking order so each card slides out from BEHIND the one to its left */
 .sub-services-card-1,
-.sub-services-card-7 {
-  width: 780px;
-  height: 336px;
+.sub-services-card-3,
+.sub-services-card-6 {
+  position: relative;
+  z-index: 3;
 }
 
 .sub-services-card-2,
-.sub-services-card-3,
 .sub-services-card-4,
-.sub-services-card-5,
-.sub-services-card-6 {
-  width: 380px;
-  height: 336px;
-}
-
-.sub-services-card-1 {
-  --notch: 165px;
-}
-
-.sub-services-card-1-text {
-  width: 100%;
-  padding: 30px 30px 30px calc(var(--notch) + 30px);
-}
-
 .sub-services-card-7 {
-  --tip: 180px;
+  position: relative;
+  z-index: 2;
 }
 
-.sub-services-card-7-text {
-  width: 100%;
-  padding: 30px calc(var(--tip) + 30px) 30px 30px;
+.sub-services-card-5 {
+  position: relative;
+  z-index: 1;
 }
 
-@keyframes subServicesScaleUp {
-  0% { transform: scale(0.3); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
+/* First card in each row: glides in from the left */
+@keyframes subServicesSlideFromLeft {
+  0% {
+    transform: translate3d(-110px, 0, 0);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
 }
 
-.sub-services-section .sub-services-card { transform-origin: center center; opacity: 0; will-change: transform, opacity; }
+/* 2nd and 3rd cards: glide out from behind the previous card */
+@keyframes subServicesSlideFromBehind {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
 
-.sub-services-card-row.is-visible .sub-services-card {
-  animation-name: subServicesScaleUp;
-  animation-duration: 1s;
-  animation-timing-function: ease-out;
-  animation-fill-mode: both;
-  animation-iteration-count: 1;
+.sub-services-section .sub-services-card {
+  opacity: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Trigger smooth overlapping wave when each row becomes visible */
+.sub-services-card-row.is-visible .sub-services-card-1,
+.sub-services-card-row.is-visible .sub-services-card-3,
+.sub-services-card-row.is-visible .sub-services-card-6 {
+  animation: subServicesSlideFromLeft 2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sub-services-card-row.is-visible .sub-services-card-2,
+.sub-services-card-row.is-visible .sub-services-card-4,
+.sub-services-card-row.is-visible .sub-services-card-5,
+.sub-services-card-row.is-visible .sub-services-card-7 {
+  animation: subServicesSlideFromBehind 2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Row 1: Card 1 -> Card 2 */
-.sub-services-card-row-1.is-visible .sub-services-card-1 { animation-delay: 0s; }
-.sub-services-card-row-1.is-visible .sub-services-card-2 { animation-delay: 0.3s; }
+.sub-services-card-row-1.is-visible .sub-services-card-1 {
+  animation-delay: 0s;
+}
+.sub-services-card-row-1.is-visible .sub-services-card-2 {
+  animation-delay: 0.3s;
+}
 
 /* Row 2: Card 3 -> Card 4 -> Card 5 */
-.sub-services-card-row-2.is-visible .sub-services-card-3 { animation-delay: 0s; }
-.sub-services-card-row-2.is-visible .sub-services-card-4 { animation-delay: 0.3s; }
-.sub-services-card-row-2.is-visible .sub-services-card-5 { animation-delay: 0.6s; }
+.sub-services-card-row-2.is-visible .sub-services-card-3 {
+  animation-delay: 0s;
+}
+.sub-services-card-row-2.is-visible .sub-services-card-4 {
+  animation-delay: 0.3s;
+}
+.sub-services-card-row-2.is-visible .sub-services-card-5 {
+  animation-delay: 0.6s;
+}
 
 /* Row 3: Card 6 -> Card 7 */
-.sub-services-card-row-3.is-visible .sub-services-card-6 { animation-delay: 0s; }
-.sub-services-card-row-3.is-visible .sub-services-card-7 { animation-delay: 0.3s; }
+.sub-services-card-row-3.is-visible .sub-services-card-6 {
+  animation-delay: 0s;
+}
+.sub-services-card-row-3.is-visible .sub-services-card-7 {
+  animation-delay: 0.3s;
+}
 
 @media (max-width: 1799px) {
   .sub-services-card-1, .sub-services-card-7 { width: 780px; height: 350px; }
@@ -337,189 +386,62 @@
 
 
 @media (max-width: 767px) {
-  .sub-services-card p {
-    display: none;
-  }
+  .sub-services-card p { display: none; }
+  .sub-services-card-2, .sub-services-card-3, .sub-services-card-4, .sub-services-card-5, .sub-services-card-6 { width: 190px; height: 110px; }
 
-  .sub-services-card-2,
-  .sub-services-card-3,
-  .sub-services-card-4,
-  .sub-services-card-5,
-  .sub-services-card-6 {
-    width: 190px;
-    height: 110px;
-  }
+  .sub-services-card-1, .sub-services-card-7 { width: 385px; height: 110px; }
 
-  .sub-services-card-1,
-  .sub-services-card-7 {
-    width: 385px;
-    height: 110px;
-  }
+  .sub-services-card-1 { --notch: 30px; }
+  .sub-services-card-7 { --tip: 42px; }
 
-  .sub-services-card-1 {
-    --notch: 30px;
-  }
-
-  .sub-services-card-7 {
-    --tip: 42px;
-  }
-
-  .sub-services-card h3 {
-    font-size: 22px;
-    line-height: 30px;
-  }
-
-  .sub-services-card-1-text {
-    padding: 16px 16px 16px calc(var(--notch) + 14px);
-  }
-
-  .sub-services-card-7-text {
-    padding: 16px calc(var(--tip) + 14px) 16px 16px;
-  }
-
-  .sub-services-card-1-text h3 {
-    width: 215px;
-  }
-
-  .sub-services-card-7-text h3 {
-    width: 230px;
-  }
+  .sub-services-card h3 { font-size: 22px; line-height: 30px; }
+  .sub-services-card-1-text { padding: 16px 16px 16px calc(var(--notch) + 14px); }
+  .sub-services-card-7-text { padding: 16px calc(var(--tip) + 14px) 16px 16px; }
+  .sub-services-card-1-text h3 { width: 215px; }
+  .sub-services-card-7-text h3 { width: 230px; }
 }
 
 
 @media (max-width: 639px) {
-  .sub-services-card-2,
-  .sub-services-card-3,
-  .sub-services-card-4,
-  .sub-services-card-5,
-  .sub-services-card-6 {
-    width: 170px;
-  }
-
-  .sub-services-card-1,
-  .sub-services-card-7 {
-    width: 350px;
-  }
-
-  .sub-services-card h3 {
-    font-size: 20px;
-    line-height: 26px;
-  }
+  .sub-services-card-2, .sub-services-card-3, .sub-services-card-4, .sub-services-card-5, .sub-services-card-6 { width: 170px; }
+  .sub-services-card-1, .sub-services-card-7 { width: 350px; }
+  .sub-services-card h3 { font-size: 20px; line-height: 26px; }
 }
 
 
 @media (max-width: 575px) {
-  .sub-services-card h3 {
-    font-size: 18px;
-    line-height: 22px;
-  }
-
-  .sub-services-card-2,
-  .sub-services-card-3,
-  .sub-services-card-4,
-  .sub-services-card-5,
-  .sub-services-card-6 {
-    padding: 15px;
-    width: 140px;
-  }
-
-  .sub-services-card-1,
-  .sub-services-card-7 {
-    width: 285px;
-  }
-
-  .sub-services-cards-wrapper {
-    margin-top: 30px;
-  }
-
-  .sub-services-text p {
-    margin-top: 15px;
-  }
-
-  .sub-services-card-1-text {
-    padding-top: 15px;
-  }
-
-  .sub-services-card-7-text {
-    padding-top: 15px;
-    padding-left: 15px;
-  }
+  .sub-services-card h3 { font-size: 18px; line-height: 22px; }
+  .sub-services-card-2, .sub-services-card-3, .sub-services-card-4, .sub-services-card-5, .sub-services-card-6 { padding: 15px; width: 140px; }
+  .sub-services-card-1, .sub-services-card-7 { width: 285px; }
+  .sub-services-cards-wrapper { margin-top: 30px; }
+  .sub-services-text p { margin-top: 15px; }
+  .sub-services-card-1-text { padding-top: 15px; }
+  .sub-services-card-7-text { padding-top: 15px; padding-left: 15px; }
 }
 
 
 @media (max-width: 479px) {
-  .sub-services-card-2,
-  .sub-services-card-3,
-  .sub-services-card-4,
-  .sub-services-card-5,
-  .sub-services-card-6 {
-    width: 125px;
-  }
-
-  .sub-services-card-1,
-  .sub-services-card-7 {
-    width: 260px;
-  }
+  .sub-services-card-2, .sub-services-card-3, .sub-services-card-4, .sub-services-card-5, .sub-services-card-6 { width: 125px; }
+  .sub-services-card-1, .sub-services-card-7 { width: 260px; }
 }
 
 
 @media (max-width: 439px) {
-  .sub-services-card h3 {
-    font-size: 16px;
-    line-height: 22px;
-  }
-
-  .sub-services-card-2,
-  .sub-services-card-3,
-  .sub-services-card-4,
-  .sub-services-card-5,
-  .sub-services-card-6 {
-    width: 115px;
-  }
-
-  .sub-services-card-1,
-  .sub-services-card-7 {
-    width: 235px;
-  }
-
-  .sub-services-card-row,
-  .sub-services-cards-wrapper {
-    gap: 6px;
-  }
-
-  .sub-services-card-7-text h3 {
-    width: 165px;
-  }
-
-  .sub-services-card-7 {
-    --tip: 30px;
-  }
+  .sub-services-card h3 { font-size: 16px; line-height: 22px; }
+  .sub-services-card-2, .sub-services-card-3, .sub-services-card-4, .sub-services-card-5, .sub-services-card-6 { width: 115px; }
+  .sub-services-card-1, .sub-services-card-7 { width: 235px; }
+  .sub-services-card-row, .sub-services-cards-wrapper { gap: 6px; }
+  .sub-services-card-7-text h3 { width: 165px; }
+  .sub-services-card-7 { --tip: 30px; }
 }
 
 
 @media (max-width: 400px) {
-  .sub-services-card-2,
-  .sub-services-card-3,
-  .sub-services-card-4,
-  .sub-services-card-5,
-  .sub-services-card-6 {
-    width: 107px;
-  }
-
-  .sub-services-card-1,
-  .sub-services-card-7 {
-    width: 220px;
-  }
-
-  .sub-services-card-1-text {
-    padding-left: 35px;
-  }
+  .sub-services-card-2, .sub-services-card-3, .sub-services-card-4, .sub-services-card-5, .sub-services-card-6 { width: 107px; }
+  .sub-services-card-1, .sub-services-card-7 { width: 220px; }
+  .sub-services-card-1-text { padding-left: 35px; }
 }
 
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .sub-services-section .sub-services-card,

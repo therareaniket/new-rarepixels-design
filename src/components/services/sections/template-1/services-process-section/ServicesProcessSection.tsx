@@ -1,66 +1,392 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ServicesProcessSectionData } from "@/types/service";
 import "./servicesprocesssection.css";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface ServicesProcessProps {
 	data: ServicesProcessSectionData;
 }
 
+interface Measurements {
+	activeHeight: number;
+	inactiveHeight: number;
+	centerTop: number;
+	stepGap: number;
+	showDesc2OnActive: boolean;
+}
+
+const getMeasurements = (): Measurements => {
+	const w = window.innerWidth;
+	const h = window.innerHeight;
+
+	if (w <= 400 && h <= 680) {
+		return {
+			activeHeight: 260,
+			inactiveHeight: 115,
+			centerTop: 71,
+			stepGap: 95,
+			showDesc2OnActive: true,
+		};
+	}
+	if (w <= 575) {
+		return {
+			activeHeight: 260,
+			inactiveHeight: 115,
+			centerTop: 180,
+			stepGap: 95,
+			showDesc2OnActive: true,
+		};
+	}
+	if (w <= 639) {
+		return {
+			activeHeight: 260,
+			inactiveHeight: 115,
+			centerTop: 195,
+			stepGap: 105,
+			showDesc2OnActive: true,
+		};
+	}
+	if (w <= 839) {
+		return {
+			activeHeight: 230,
+			inactiveHeight: 115,
+			centerTop: 195,
+			stepGap: 95,
+			showDesc2OnActive: true,
+		};
+	}
+	if (w <= 991) {
+		return {
+			activeHeight: 240,
+			inactiveHeight: 130,
+			centerTop: 312,
+			stepGap: 95,
+			showDesc2OnActive: true,
+		};
+	}
+	if (w <= 1024 && h <= 770) {
+		return {
+			activeHeight: 210,
+			inactiveHeight: 115,
+			centerTop: 160,
+			stepGap: 88,
+			showDesc2OnActive: true,
+		};
+	}
+	if (w <= 1024) {
+		return {
+			activeHeight: 240,
+			inactiveHeight: 115,
+			centerTop: 390,
+			stepGap: 88,
+			showDesc2OnActive: true,
+		};
+	}
+	if (w <= 1359) {
+		return {
+			activeHeight: 210,
+			inactiveHeight: 115,
+			centerTop: 160,
+			stepGap: 88,
+			showDesc2OnActive: true,
+		};
+	}
+	if (w <= 1439) {
+		return {
+			activeHeight: 210,
+			inactiveHeight: 120,
+			centerTop: 170,
+			stepGap: 100,
+			showDesc2OnActive: true,
+		};
+	}
+	if (w <= 1599) {
+		return {
+			activeHeight: 210,
+			inactiveHeight: 130,
+			centerTop: 185,
+			stepGap: 102,
+			showDesc2OnActive: true,
+		};
+	}
+	if (w <= 1799) {
+		return {
+			activeHeight: 250,
+			inactiveHeight: 148,
+			centerTop: 220,
+			stepGap: 120,
+			showDesc2OnActive: true,
+		};
+	}
+	// Default desktop (>= 1800px)
+	return {
+		activeHeight: 250,
+		inactiveHeight: 148,
+		centerTop: 275,
+		stepGap: 115,
+		showDesc2OnActive: true,
+	};
+};
+
 const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
+	const trackRef = useRef<HTMLDivElement>(null);
+	const wrapperRef = useRef<HTMLDivElement>(null);
 	const cards = data.cards;
 
-	return (
-		<section>
-			<div className="container">
-				<div className="services-process-title-text w-[1118px] text-center m-auto">
-					<h2 className="font-semibold" style={{ color: data.titleColor }}>
-						{data.title}
-					</h2>
-					<p
-						className="text-18 font-normal mt-[20px]"
-						style={{ color: data.textColor }}
-					>
-						{data.description}
-					</p>
-				</div>
+	const defaultActiveBg = cards.find((c) => c.activeBgColor)?.activeBgColor || "#061651";
+	const defaultActiveTitle = cards.find((c) => c.activeTitleColor)?.activeTitleColor || "#ffffff";
+	const defaultActiveText = cards.find((c) => c.activeTextColor)?.activeTextColor || "#ffffff";
 
-				<div className="services-process-card-wrapper w-[100%] flex flex-col items-center mt-[60px] h-[800px] relative">
-					{cards.map((card, index) => {
-						const isFirst = index === 0;
-						const bgColor = isFirst
-							? card.activeBgColor
-							: card.bgColor;
-						const titleColor = isFirst
-							? card.activeTitleColor
-							: card.titleColor;
-						const textColor = isFirst
-							? card.activeTextColor
-							: card.textColor;
+	const defaultBg = cards.find((c) => c.bgColor)?.bgColor || "#ffffff";
+	const defaultTitle = cards.find((c) => c.titleColor)?.titleColor || "#000000";
+	const defaultText = cards.find((c) => c.textColor)?.textColor || "#000000";
 
-						return (
-							<div
-								key={card.id || index}
-								className={`services-process-card services-process-card-${index + 1} services-process-active w-[1000px] h-[250px] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]`} style={bgColor ? { backgroundColor: bgColor } : undefined} >
-								<span className="services-process-number h3 font-semibold" style={{ color: textColor }} >
-									{card.numberText}
-								</span>
+	// Total scroll distance for the CSS track (450px per card transition)
+	const totalSteps = Math.max(1, cards.length - 1);
+	const scrollDistance = totalSteps * 450;
 
-								<div className="services-process-card-text">
-									<h3 style={{ color: titleColor }}>{card.title}</h3>
-									<p className="h6 font-medium mt-[12px]" style={{ color: textColor }} >
-										{card.description1}
-									</p>
-									<p className="text-18 font-normal mt-[30px]" style={{ color: textColor }} >
-										{card.description2}
-									</p>
-								</div>
-							</div>
+	useEffect(() => {
+		const track = trackRef.current;
+		const wrapper = wrapperRef.current;
+		if (!track || !wrapper || cards.length === 0) return;
+
+		const cardEls = gsap.utils.toArray<HTMLElement>(
+			".services-process-card",
+			wrapper
+		);
+		if (!cardEls.length) return;
+
+		const setActiveCard = (activeIndex: number) => {
+			cardEls.forEach((el, i) => {
+				el.classList.toggle("is-active", i === activeIndex);
+			});
+		};
+
+		const getSlotStyles = (
+			el: HTMLElement,
+			index: number,
+			slot: number,
+			m: Measurements
+		) => {
+			const cardData = cards[index];
+			const absSlot = Math.abs(slot);
+			const isActive = slot === 0;
+
+			const scale = Math.max(0.58, 1 - absSlot * 0.06);
+			const zIndex = 10 - absSlot;
+
+			let targetTop = m.centerTop;
+			if (slot > 0) {
+				targetTop = m.centerTop + m.activeHeight - 15 + (slot - 1) * m.stepGap;
+			} else if (slot < 0) {
+				targetTop =
+					m.centerTop - m.inactiveHeight + 15 + (slot + 1) * m.stepGap;
+			}
+
+			const targetBg = isActive
+				? cardData.activeBgColor || defaultActiveBg
+				: cardData.bgColor || defaultBg;
+			const targetTitle = isActive
+				? cardData.activeTitleColor || defaultActiveTitle
+				: cardData.titleColor || defaultTitle;
+			const targetText = isActive
+				? cardData.activeTextColor || defaultActiveText
+				: cardData.textColor || defaultText;
+
+			const targetHeight = isActive ? m.activeHeight : m.inactiveHeight;
+
+			const numberEl = el.querySelector<HTMLElement>(".services-process-number");
+			const titleEl = el.querySelector<HTMLElement>(".services-process-card-text h3");
+			const descEls = el.querySelectorAll<HTMLElement>(".services-process-card-text p");
+			const desc2El = el.querySelector<HTMLElement>(".services-process-card-text .text-18");
+
+			const cardVars: gsap.TweenVars = {
+				top: targetTop,
+				scale,
+				height: targetHeight,
+				backgroundColor: targetBg,
+				zIndex,
+				transformOrigin: "top center",
+				xPercent: -50,
+				ease: "none",
+			};
+
+			return {
+				cardVars,
+				numberEl,
+				titleEl,
+				descEls,
+				desc2El,
+				targetTitle,
+				targetText,
+				isActive,
+			};
+		};
+
+		const ctx = gsap.context(() => {
+			const m = getMeasurements();
+
+			// Set initial state (card 1 active at slot 0, cards 2–8 stacked below)
+			setActiveCard(0);
+			wrapper.classList.remove("is-complete");
+
+			cardEls.forEach((el, i) => {
+				const s = getSlotStyles(el, i, i, m);
+				gsap.set(el, s.cardVars);
+				if (s.numberEl) gsap.set(s.numberEl, { color: s.targetText });
+				if (s.titleEl) gsap.set(s.titleEl, { color: s.targetTitle });
+				s.descEls.forEach((p) => gsap.set(p, { color: s.targetText }));
+				if (s.desc2El) {
+					gsap.set(s.desc2El, {
+						opacity: s.isActive && m.showDesc2OnActive ? 1 : 0,
+					});
+				}
+			});
+
+			const tl = gsap.timeline({
+				scrollTrigger: {
+					trigger: track,
+					start: "top top",
+					end: "bottom bottom",
+					scrub: 0.8,
+					invalidateOnRefresh: true,
+					onUpdate: (self) => {
+						const currentIdx = Math.round(self.progress * totalSteps);
+						setActiveCard(currentIdx);
+						wrapper.classList.toggle("is-complete", self.progress >= 0.99);
+					},
+				},
+			});
+
+			for (let activeIdx = 1; activeIdx < cards.length; activeIdx++) {
+				const stepLabel = `step-${activeIdx}`;
+				tl.addLabel(stepLabel);
+
+				cardEls.forEach((el, i) => {
+					const slot = i - activeIdx;
+					const s = getSlotStyles(el, i, slot, m);
+
+					tl.to(
+						el,
+						{
+							...s.cardVars,
+							duration: 1,
+						},
+						stepLabel
+					);
+
+					if (s.numberEl) {
+						tl.to(
+							s.numberEl,
+							{ color: s.targetText, duration: 1, ease: "none" },
+							stepLabel
 						);
-					})}
+					}
+					if (s.titleEl) {
+						tl.to(
+							s.titleEl,
+							{ color: s.targetTitle, duration: 1, ease: "none" },
+							stepLabel
+						);
+					}
+					s.descEls.forEach((p) => {
+						tl.to(
+							p,
+							{ color: s.targetText, duration: 1, ease: "none" },
+							stepLabel
+						);
+					});
+					if (s.desc2El) {
+						tl.to(
+							s.desc2El,
+							{
+								opacity: s.isActive && m.showDesc2OnActive ? 1 : 0,
+								duration: 0.6,
+								ease: "none",
+							},
+							stepLabel
+						);
+					}
+				});
+			}
+		}, trackRef);
+
+		return () => ctx.revert();
+	}, [
+		cards,
+		totalSteps,
+		defaultActiveBg,
+		defaultActiveTitle,
+		defaultActiveText,
+		defaultBg,
+		defaultTitle,
+		defaultText,
+	]);
+
+	return (
+		<div
+			ref={trackRef}
+			className="services-process-scroll-track"
+			style={{ height: `calc(100vh + ${scrollDistance}px)` }}
+		>
+			<section className="services-process-section">
+				<div className="container">
+					<div className="services-process-title-text w-[1118px] text-center m-auto">
+						<h2 className="font-semibold" style={{ color: data.titleColor }}>
+							{data.title}
+						</h2>
+						<p className="text-18 font-normal mt-[20px]" style={{ color: data.textColor }}>
+							{data.description}
+						</p>
+					</div>
+
+					<div
+						ref={wrapperRef}
+						className="services-process-card-wrapper w-[100%] flex flex-col items-center mt-[60px] h-[800px] relative"
+					>
+						{cards.map((card, index) => {
+							const isFirst = index === 0;
+							const bgColor = isFirst
+								? card.activeBgColor || defaultActiveBg
+								: card.bgColor || defaultBg;
+							const titleColor = isFirst
+								? card.activeTitleColor || defaultActiveTitle
+								: card.titleColor || defaultTitle;
+							const textColor = isFirst
+								? card.activeTextColor || defaultActiveText
+								: card.textColor || defaultText;
+
+							return (
+								<div
+									key={card.id || index}
+									className={`services-process-card services-process-card-${index + 1} ${isFirst ? "is-active" : ""} w-[1000px] h-[250px] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]`}
+									style={{ backgroundColor: bgColor }}
+								>
+									<span className="services-process-number h3 font-semibold" style={{ color: textColor }}>
+										{card.numberText}
+									</span>
+
+									<div className="services-process-card-text">
+										<h3 style={{ color: titleColor }}>{card.title}</h3>
+										<p className="h6 font-medium mt-[12px]" style={{ color: textColor }}>
+											{card.description1}
+										</p>
+										<p className="text-18 font-normal mt-[30px]" style={{ color: textColor }}>
+											{card.description2}
+										</p>
+									</div>
+								</div>
+							);
+						})}
+					</div>
 				</div>
-			</div>
-		</section>
+			</section>
+		</div>
 	);
 };
 
