@@ -12,7 +12,6 @@ export default function AboutTimeline() {
 
     useGSAP(() => {
         if (typeof window === "undefined") return;
-        window.scrollTo(0, 0);
 
         const CARD_SLIDER_QUERY = "(max-width: 767px), (min-width: 768px) and (max-width: 1024px) and (min-height: 771px)";
         const DESKTOP_QUERY = "(min-width: 1025px), (min-width: 768px) and (max-width: 1024px) and (max-height: 770px)";
@@ -28,8 +27,8 @@ export default function AboutTimeline() {
             if (!card2025 || !card2026 || !year2024 || !year2025 || !year2026) {
                 return;
             }
-            gsap.set([card2025, card2026], { xPercent: -120, });
-            gsap.set([year2024, year2025, year2026], { x: 0, });
+            gsap.set([card2025, card2026], { xPercent: -120, x: 0 });
+            gsap.set([year2024, year2025, year2026], { x: 0 });
 
             const getYearEndPosition = (year: HTMLElement) => {
                 const title = year.parentElement;
@@ -38,7 +37,7 @@ export default function AboutTimeline() {
             };
 
             const tl = gsap.timeline({
-                defaults: { ease: "none", },
+                defaults: { ease: "none" },
 
                 scrollTrigger: {
                     trigger: ".timeline-section",
@@ -46,28 +45,26 @@ export default function AboutTimeline() {
                     end: "bottom bottom",
                     scrub: 2,
                     invalidateOnRefresh: true,
-                    snap: { snapTo: "labelsDirectional", duration: 0.8, delay: 0, },
+                    snap: { snapTo: "labelsDirectional", duration: 0.8, delay: 0 },
                 },
             });
 
             tl.addLabel("first")
-                .to(card2025, { xPercent: 0, duration: 1, })
-                .to(year2024, { x: () => getYearEndPosition(year2024), duration: 0.8, }, "<")
+                .to(card2025, { xPercent: 0, duration: 1 })
+                .to(year2024, { x: () => getYearEndPosition(year2024), duration: 0.8 }, "<")
                 .addLabel("second")
 
-                .to(card2026, { xPercent: 0, duration: 1, })
-                .to(year2025, { x: () => getYearEndPosition(year2025), duration: 0.8, }, "<")
+                .to(card2026, { xPercent: 0, duration: 1 })
+                .to(year2025, { x: () => getYearEndPosition(year2025), duration: 0.8 }, "<")
 
                 .addLabel("third");
 
-				tl.to({}, { duration: 0.5 });
+            tl.to({}, { duration: 0.5 });
 
             return () => {
                 tl.scrollTrigger?.kill();
                 tl.kill();
             };
-
-            
         });
 
         mm.add(DESKTOP_QUERY, () => {
@@ -76,9 +73,9 @@ export default function AboutTimeline() {
 
             const yearFontSize = screenWidth < 576 ? "26px" : "34px";
             const yearFontSizeActive = screenWidth < 576 ? "40px" : "64px";
-            gsap.set(".years-dot", { right: "100%", fontSize: yearFontSize, color: "rgba(253, 253, 253, 0.2)", });
-            gsap.set(".the-dot", { backgroundColor: "#363E5E", });
-            gsap.set(` .year-description-desktop .year-detail-info .h4, .year-description-desktop .details-info-text img, .year-description-desktop .details-info-text p `, { opacity: 0, scale: 0.5, });
+            gsap.set(".years-dot", { right: "100%", fontSize: yearFontSize, color: "rgba(253, 253, 253, 0.2)" });
+            gsap.set(".the-dot", { backgroundColor: "#363E5E" });
+            gsap.set(` .year-description-desktop .year-detail-info .h4, .year-description-desktop .details-info-text img, .year-description-desktop .details-info-text p `, { opacity: 0, scale: 0.5 });
 
             // FOR TIMELINE OF YEAR 2024
             gsap.to(".years-dot-2024",
@@ -110,7 +107,7 @@ export default function AboutTimeline() {
             )
 
             gsap.fromTo(".year-detail-info-2024 .h4, .year-detail-info-2024 .details-info-text img, .year-detail-info-2024 .details-info-text p",
-                { scale: 0.5, opacity: 0, },
+                { scale: 0.5, opacity: 0 },
                 {
                     scale: 1,
                     opacity: 1,
@@ -169,7 +166,7 @@ export default function AboutTimeline() {
             )
 
             gsap.fromTo(".year-detail-info-2024 .h4, .year-detail-info-2024 .details-info-text img, .year-detail-info-2024 .details-info-text p",
-                { scale: 1, },
+                { scale: 1 },
                 {
                     scale: 0.5,
                     opacity: 0,
@@ -185,7 +182,7 @@ export default function AboutTimeline() {
             )
 
             gsap.fromTo(".year-detail-info-2025 .h4, .year-detail-info-2025 .details-info-text img, .year-detail-info-2025 .details-info-text p",
-                { scale: 0.5, opacity: 0, },
+                { scale: 0.5, opacity: 0 },
                 {
                     scale: 1,
                     opacity: 1,
@@ -244,7 +241,7 @@ export default function AboutTimeline() {
             )
 
             gsap.fromTo(".year-detail-info-2025 .h4, .year-detail-info-2025 .details-info-text img, .year-detail-info-2025 .details-info-text p",
-                { scale: 1, },
+                { scale: 1 },
                 {
                     scale: 0.5,
                     opacity: 0,
@@ -260,7 +257,7 @@ export default function AboutTimeline() {
             )
 
             gsap.fromTo(".year-detail-info-2026 .h4, .year-detail-info-2026 .details-info-text img, .year-detail-info-2026 .details-info-text p",
-                { scale: 0.5, opacity: 0, },
+                { scale: 0.5, opacity: 0 },
                 {
                     scale: 1,
                     opacity: 1,
@@ -275,9 +272,16 @@ export default function AboutTimeline() {
                 }
             )
         });
-        
-        const timer = setTimeout(() => { ScrollTrigger.refresh(); }, 100);
-        return () => { clearTimeout(timer); mm.revert(); }
+
+        const onLoad = () => ScrollTrigger.refresh();
+        window.addEventListener("load", onLoad);
+        const timer = setTimeout(() => { ScrollTrigger.refresh(); }, 300);
+
+        return () => {
+            window.removeEventListener("load", onLoad);
+            clearTimeout(timer);
+            mm.revert();
+        };
     });
 
     return (

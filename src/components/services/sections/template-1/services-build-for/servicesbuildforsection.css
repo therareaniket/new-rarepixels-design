@@ -9,10 +9,7 @@
     justify-content: end;
     will-change: transform;
 }
-.services-for-number {
-    border-bottom-left-radius: 10px;
-    will-change: transform, background-color, color;
-}
+.services-for-number { border-bottom-left-radius: 10px; will-change: transform, background-color, color; }
 .services-for-number-1 { right: 125px; z-index: 4; }
 .services-for-number-2 { right: 90px; z-index: 3; }
 .services-for-number-3 { right: 55px; z-index: 2; }

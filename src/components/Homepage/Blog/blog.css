@@ -111,15 +111,14 @@
     .hm-small-blog-image { width: 100%; }
     .hm-blog-text { width: 100%; margin-top: 20px; }
 
-    .hm-blog-tablet-swiper { display: flex; }
+    .hm-blog-tablet-swiper { display: flex; width: 100vw; margin-left: calc((100vw - 100%) / -2); margin-right: calc((100vw - 100%) / -2); }
     .hm-blog-hr { width: 100%; display: block; height: 1px; background-color: #dbd6d6; margin-top: 20px; }
     .hm-blog-author-wrapper-2 { margin: 15px 0; }
     .blog-redirect { margin-top: 0; }
     
     .blog-section { overflow: hidden; }
     .hm-blog-wrapper { overflow: visible; }
-    .hm-blog-tablet-swiper { margin-right: calc((100vw - 100%) / -2); }
-    .hm-blog-tablet-swiper .swiper { overflow: hidden; }
+    .hm-blog-tablet-swiper .swiper { overflow: hidden; margin-left: 20px; }
     .hm-small-blog-image { height: 300px; }
 }
 

@@ -4,6 +4,7 @@
     position: relative;
     perspective: 600px;
     transition: outline-color 0.25s ease;
+    outline: #ed0180;
 }
 
 .client-logos-animate {

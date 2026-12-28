@@ -131,7 +131,7 @@ const Blog = () => {
                     >
                         <Link
                             href="/Blog/rarepixels-turns-2-the-big-game-is-still-loading"
-                            className="block hm-blog-image-l w-[100%] h-[442px] rounded-[20px] bg-[black] overflow-hidden"
+                            className="block hm-blog-image-l w-[100%] h-[442px] rounded-[20px]  overflow-hidden"
                         >
                             <Image
                                 className="w-[100%] h-[100%] object-cover"
@@ -186,7 +186,7 @@ const Blog = () => {
                         >
                             <Link
                                 href="/Blog/why-businesses-need-ux-masters-not-just-creative-designers"
-                                className="block hm-small-blog-image w-[350px] h-[100%] rounded-[20px] bg-[black] overflow-hidden shrink-0"
+                                className="block hm-small-blog-image w-[350px] h-[100%] rounded-[20px]  overflow-hidden shrink-0"
                             >
                                 <Image
                                     className="w-[100%] h-[100%] object-cover"
@@ -254,7 +254,7 @@ const Blog = () => {
                                         onClick={navigateTo("/Blog/rarepixels-turns-2-the-big-game-is-still-loading")}
                                         className="blog-swiper-slide cursor-pointer"
                                     >
-                                        <Link href="/Blog/rarepixels-turns-2-the-big-game-is-still-loading" className="block hm-small-blog-image w-[350px] h-[100%] rounded-[20px] bg-[black] overflow-hidden" >
+                                        <Link href="/Blog/rarepixels-turns-2-the-big-game-is-still-loading" className="block hm-small-blog-image w-[350px] h-[100%] rounded-[20px]  overflow-hidden" >
                                             <Image
                                                 className="w-[100%] h-[100%] object-cover"
                                                 src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/articles-image-set/2nd-Anniversary-web.webp"
@@ -302,7 +302,7 @@ const Blog = () => {
                                         onClick={navigateTo("/Blog/why-businesses-need-ux-masters-not-just-creative-designers")}
                                         className="blog-swiper-slide cursor-pointer"
                                     >
-                                        <Link href="/Blog/why-businesses-need-ux-masters-not-just-creative-designers" className="block hm-small-blog-image w-[350px] h-[100%] rounded-[20px] bg-[black] overflow-hidden" >
+                                        <Link href="/Blog/why-businesses-need-ux-masters-not-just-creative-designers" className="block hm-small-blog-image w-[350px] h-[100%] rounded-[20px]  overflow-hidden" >
                                             <Image
                                                 className="w-[100%] h-[100%] object-cover"
                                                 src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/articles-image-set/Why-Serious-Businesses-Invest-in-UX-Masters.webp"

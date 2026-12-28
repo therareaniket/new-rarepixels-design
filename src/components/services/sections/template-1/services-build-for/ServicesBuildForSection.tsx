@@ -34,86 +34,110 @@ const ServicesBuildForSection = ({ data }: ServicesBuildForProps) => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [c1, c2, c3, c4] = data.cards;
 
-    const applyMobileSlide = (targetIndex: number, immediate = false) => {
-        const wrapper = wrapperRef.current;
-        const numberContainer = numberContainerRef.current;
-        const cards = cardRefs.current.filter((el): el is HTMLDivElement => Boolean(el));
-        const nums = numRefs.current.filter((el): el is HTMLButtonElement => Boolean(el));
+const applyMobileSlide = (targetIndex: number, immediate = false) => {
+    const section = sectionRef.current;
+    const wrapper = wrapperRef.current;
+    const numberContainer = numberContainerRef.current;
+    const cards = cardRefs.current.filter((el): el is HTMLDivElement => Boolean(el));
+    const nums = numRefs.current.filter((el): el is HTMLButtonElement => Boolean(el));
 
-        if (!wrapper || !numberContainer || cards.length < 4 || nums.length < 4) return;
+    if (!section || !wrapper || !numberContainer || cards.length < 4 || nums.length < 4) return;
 
-        const clamped = Math.max(0, Math.min(3, targetIndex));
-        const gap = parseFloat(getComputedStyle(wrapper).columnGap || getComputedStyle(wrapper).gap || "20") || 20;
-        const containerRect = numberContainer.getBoundingClientRect();
-        const containerPaddingLeft = parseFloat(getComputedStyle(numberContainer).paddingLeft) || 0;
-        const leftAnchor = containerRect.left + containerPaddingLeft;
+    const clamped = Math.max(0, Math.min(3, targetIndex));
+    const gap = parseFloat(getComputedStyle(wrapper).columnGap || getComputedStyle(wrapper).gap || "20") || 20;
 
-        const targetCard = cards[clamped];
-        const currentCardX = (gsap.getProperty(targetCard, "x") as number) || 0;
-        const baseCardLeft = targetCard.getBoundingClientRect().left - currentCardX;
-        const trackShiftX = leftAnchor - baseCardLeft;
+    const containerRect = numberContainer.getBoundingClientRect();
+    const containerPaddingLeft = parseFloat(getComputedStyle(numberContainer).paddingLeft) || 0;
+    const containerPaddingRight = parseFloat(getComputedStyle(numberContainer).paddingRight) || 0;
+    const leftAnchor = containerRect.left + containerPaddingLeft;
+    const rightAnchor = containerRect.right - containerPaddingRight;
 
-        cards.forEach((card, idx) => {
-            const distanceFromActive = idx - clamped;
-            const xVal =
-                distanceFromActive < 0
-                    ? trackShiftX - (Math.abs(distanceFromActive) * (card.offsetWidth + gap) + 120)
-                    : trackShiftX;
+    const sectionRect = section.getBoundingClientRect();
+    const hiddenRightStart = sectionRect.right + 60; // Completely hidden outside the section on the right
 
-            const cardProps = {
-                x: xVal,
-                zIndex: idx === clamped ? 4 : 3 - Math.abs(distanceFromActive),
-            };
+    // Calculate each card's un-transformed base left position
+    const baseLefts = cards.map((card) => {
+        const currentX = (gsap.getProperty(card, "x") as number) || 0;
+        return card.getBoundingClientRect().left - currentX;
+    });
 
-            if (immediate) {
-                gsap.set(card, cardProps);
-            } else {
-                gsap.to(card, {
-                    ...cardProps,
-                    duration: 0.55,
-                    ease: "power2.inOut",
-                    overwrite: "auto",
-                });
+    cards.forEach((card, idx) => {
+        let targetLeft: number;
+
+        if (idx <= clamped) {
+            // Place the active card at the container's right edge,
+            // and stack all previous cards to its left in order
+            let offsetFromRight = 0;
+            for (let i = clamped; i > idx; i--) {
+                offsetFromRight += cards[i].offsetWidth + gap;
             }
-        });
-
-        nums.forEach((numEl, idx) => {
-            const isActive = idx === clamped;
-            const isInLeftStack = idx <= clamped;
-
-            const currentX = (gsap.getProperty(numEl, "x") as number) || 0;
-            const baseLeft = numEl.getBoundingClientRect().left - currentX;
-
-            const targetX = isInLeftStack
-                ? leftAnchor + idx * LEFT_STACK_STEP - baseLeft
-                : 0;
-
-            const zIndex = isActive
-                ? 20
-                : isInLeftStack
-                  ? 10 + idx
-                  : 4 - idx;
-
-            const btnProps = {
-                x: targetX,
-                backgroundColor: isActive ? data.activeBtnBgColor : data.btnBgColor,
-                color: isActive ? data.activeBtnTextColor : data.btnTextColor,
-                opacity: 1,
-                zIndex,
-            };
-
-            if (immediate) {
-                gsap.set(numEl, btnProps);
-            } else {
-                gsap.to(numEl, {
-                    ...btnProps,
-                    duration: 0.55,
-                    ease: "power2.inOut",
-                    overwrite: "auto",
-                });
+            targetLeft = rightAnchor - offsetFromRight - card.offsetWidth;
+        } else {
+            // Keep upcoming cards hidden off-screen to the right
+            let offsetBeyondEdge = 0;
+            for (let i = clamped + 1; i < idx; i++) {
+                offsetBeyondEdge += cards[i].offsetWidth + gap;
             }
-        });
-    };
+            targetLeft = hiddenRightStart + offsetBeyondEdge;
+        }
+
+        const xVal = targetLeft - baseLefts[idx];
+
+        const cardProps = {
+            x: xVal,
+            zIndex: idx === clamped ? 4 : idx < clamped ? 3 - (clamped - idx) : 1,
+        };
+
+        if (immediate) {
+            gsap.set(card, cardProps);
+        } else {
+            gsap.to(card, {
+                ...cardProps,
+                duration: 0.55,
+                ease: "power2.inOut",
+                overwrite: "auto",
+            });
+        }
+    });
+
+    // Keep your existing button sync logic unchanged
+    nums.forEach((numEl, idx) => {
+        const isActive = idx === clamped;
+        const isInLeftStack = idx <= clamped;
+
+        const currentX = (gsap.getProperty(numEl, "x") as number) || 0;
+        const baseLeft = numEl.getBoundingClientRect().left - currentX;
+
+        const targetX = isInLeftStack
+            ? leftAnchor + idx * LEFT_STACK_STEP - baseLeft
+            : 0;
+
+        const zIndex = isActive
+            ? 20
+            : isInLeftStack
+              ? 10 + idx
+              : 4 - idx;
+
+        const btnProps = {
+            x: targetX,
+            backgroundColor: isActive ? data.activeBtnBgColor : data.btnBgColor,
+            color: isActive ? data.activeBtnTextColor : data.btnTextColor,
+            opacity: 1,
+            zIndex,
+        };
+
+        if (immediate) {
+            gsap.set(numEl, btnProps);
+        } else {
+            gsap.to(numEl, {
+                ...btnProps,
+                duration: 0.55,
+                ease: "power2.inOut",
+                overwrite: "auto",
+            });
+        }
+    });
+};
 
     useGSAP(
         () => {

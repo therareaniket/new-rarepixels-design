@@ -469,29 +469,40 @@ export const webDevelopmentService: ServicePageData = {
             {
                 id: "t-row-2",
                 slots: [
-                    logoSlot("t2-1", "/services-detail/services-detail-tools/react-native-logo.png", "figma-logo", 120, 82),
-                    emptySlot("t2-2"),
-                    logoSlot("t2-3", "/services-detail/services-detail-tools/next-logo.png", "wix-logo", 82, 82),
-                    emptySlot("t2-4", 0.5),
-                    logoSlot("t2-5", "/services-detail/services-detail-tools/typescript-logo.png", "canva-logo", 82, 82),
+                    emptySlot("t2-1"),
+                    logoSlot("t2-2", "/services-detail/services-detail-tools/react-native-logo.png", "figma-logo", 120, 82),
+                    emptySlot("t2-3", 0.5),
+                    logoSlot("t2-4", "/services-detail/services-detail-tools/typescript-logo.png", "canva-logo", 82, 82),
+                    emptySlot("t2-5", 0.5),
                 ],
             },
-            {
+                        {
                 id: "t-row-3",
                 slots: [
                     emptySlot("t3-1"),
-                    logoSlot("t3-2", "/services-detail/services-detail-tools/nodejs-logo.png", "adobe-logo", 82, 82),
-                    emptySlot("t3-3"),
-                    logoSlot("t3-4", "/services-detail/services-detail-tools/cloudflare-logo.png", "blender-logo", 82, 82),
+                    emptySlot("t3-2", 0.5),
+                    logoSlot("t3-3", "/services-detail/services-detail-tools/next-logo.png", "wix-logo", 82, 82),
+                    emptySlot("t3-4", 0.5),
                     emptySlot("t3-5"),
+                    
                 ],
             },
             {
                 id: "t-row-4",
+                slots: [
+                    emptySlot("t4-1"),
+                    logoSlot("t4-2", "/services-detail/services-detail-tools/nodejs-logo.png", "adobe-logo", 82, 82),
+                    emptySlot("t4-3"),
+                    logoSlot("t4-4", "/services-detail/services-detail-tools/cloudflare-logo.png", "blender-logo", 82, 82),
+                    emptySlot("t4-5"),
+                ],
+            },
+            {
+                id: "t-row-5",
                 isCenterRow: true,
                 slots: [
-                    logoSlot("t4-1", "/services-detail/services-detail-tools/sql-logo.png", "notion-logo", 82, 82),
-                    logoSlot("t4-2", "/services-detail/services-detail-tools/mongodb-logo.png", "framer-logo", 82, 82),
+                    // logoSlot("t4-1", "/services-detail/services-detail-tools/sql-logo.png", "notion-logo", 82, 82),
+                    // logoSlot("t4-2", "/services-detail/services-detail-tools/mongodb-logo.png", "framer-logo", 82, 82),
                 ],
             },
             {
@@ -507,16 +518,27 @@ export const webDevelopmentService: ServicePageData = {
             {
                 id: "t-row-6",
                 slots: [
-                    emptySlot("t6-1", 0.5), emptySlot("t6-2"),
+                    emptySlot("t6-1", 0.5), 
+                    emptySlot("t6-2"),
                     logoSlot("t6-3", "/services-detail/services-detail-tools/shopify-logo.png", "sketch-logo", 82, 82),
                     emptySlot("t6-4"),
-                    logoSlot("t6-5", "/services-detail/services-detail-tools/azure-logo.png", "corel-logo", 145, 82),
+                    // logoSlot("t6-5", "/services-detail/services-detail-tools/azure-logo.png", "corel-logo", 145, 82),
+                ],
+            },
+                        {
+                id: "t-row-7",
+                slots: [
+                    emptySlot("t7-1", 0.5), 
+                    logoSlot("t7-2", "/services-detail/services-detail-tools/sql-logo.png", "notion-logo", 82, 82),
+                    emptySlot("t6-3"),
+                    logoSlot("t7-4", "/services-detail/services-detail-tools/mongodb-logo.png", "framer-logo", 82, 82),
+                    emptySlot("t7-5"),
                 ],
             },
             {
-                id: "t-row-7",
+                id: "t-row-8",
                 slots: [
-                    emptySlot("t7-1"), emptySlot("t7-2"), emptySlot("t7-3"), emptySlot("t7-4", 0.5), emptySlot("t7-5"),
+                    emptySlot("t8-1"), emptySlot("t8-2"), emptySlot("t8-3"), emptySlot("t8-4", 0.5), emptySlot("t8-5"),
                 ],
             },
         ],

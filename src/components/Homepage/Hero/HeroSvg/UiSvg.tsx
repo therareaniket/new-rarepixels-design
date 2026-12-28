@@ -8,6 +8,10 @@ interface UiSvgProps {
     onAnimationComplete?: () => void;
 }
 
+interface ServicesSvgProps {
+    enableShatter?: boolean;
+}
+
 export default function UiSvg({
     className = "", onAnimationComplete
 }: UiSvgProps) {

@@ -97,20 +97,20 @@
     .services-detailsub-paragraph-for-tablet { display: block; width: 80%; text-align: center; margin: 20px auto 0; }
 
     .services-detail-heromasktext span { font-size:70px; line-height: 50px; }
-    .web-dev-svg { top: -90px; scale: .49; }
-    .brand-identity-element { scale: 0.51; top: -90px; }
-    .social-media-element { scale: 0.53; top: -100px; }
+    .web-dev-svg { top: -50px; scale: 0.60; }
+    .brand-identity-element { scale: 0.60; top: -50px; }
+    .social-media-element { scale: 0.60; top: -50px; }
 }
 
 @media (max-width: 839px) { 
     .services-detailsub-paragraph-for-tablet { width: 90%; }
-    .services-detail-hero-wrapper { height: 520px; }
+    .services-detail-hero-wrapper { height: 465px; }
 
     .services-detail-heromasktext span { font-size: 66px;  }
-    .ui-ux-svg { position: absolute; top: -70px; scale: .90; }
-    .web-dev-svg { scale: 0.60; position: absolute; top: -70px; }
-    .brand-identity-element { scale: 0.58; top: -70px; }
-    .social-media-element { scale: 0.66; top: -80px; }
+    .ui-ux-svg { position: absolute; top: -57px; scale: .90; }
+    .web-dev-svg { scale: 0.55; position: absolute; top: -60px; }
+    .brand-identity-element { scale: 0.58; top: -55px; }
+    .social-media-element { scale: 0.62; top: -60px; }
 }
 
 @media (max-width: 767px) { 
@@ -128,8 +128,10 @@
     .services-detail-hero-wrapper { height: 486px; }
     .services-detail-heromasktext span { font-size: 50px; }
 
+    .ui-ux-svg { position: absolute; top: -75px; scale: .85; }
     .web-dev-svg { scale: 0.62; top: -60px; }
     .brand-identity-element { scale: 0.58; top: -70px; }
+    .social-media-element { scale: 0.65; top: -65px; }
 }
 
 @media (max-width: 575px) { 
@@ -176,9 +178,9 @@
     .services-detail-hero-wrapper { height: 385px; }
 
     .ui-ux-svg { top: -60px; }
-    .web-dev-svg { top: -50px; scale: 0.65; }
-    .brand-identity-element { scale: 0.64; top: -65px; }
-    .social-media-element { scale: 0.74; top: -60px; }
+    .web-dev-svg { top: -50px; scale: 0.60; }
+    .brand-identity-element { scale: 0.55; top: -65px; }
+    .social-media-element { scale: 0.66; top: -50px; }
 }
 
 @media (max-width: 374px) { 

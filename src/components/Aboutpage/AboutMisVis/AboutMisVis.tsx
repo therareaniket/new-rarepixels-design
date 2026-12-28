@@ -1,9 +1,28 @@
-"use client"
+"use client";
 
-import Image from 'next/image'
-import './aboutmisvis.css'
+import Image from 'next/image';
+import './aboutmisvis.css';
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect } from 'react';
 
 const AboutMisVis = () => {
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    useEffect(() => {
+        gsap.fromTo(".mis-vis-anim",
+            { opacity: 0, scale: 0.5, y: 100 },
+            {
+                opacity: 1, scale: 1, y: 0, duration: 0.8, delay: 0.3, stagger: 0.5,
+                scrollTrigger: {
+                    trigger: ".mis-vis-text",
+                    start: "top 70%",
+                }
+            }
+        );
+    }, []);
+
     return (
         <section className="section">
             <div className="container">
@@ -27,11 +46,11 @@ const AboutMisVis = () => {
                     </div>
 
                     <div className="mis-vis-text w-[650px]">
-                        <h3 className="h2 font-semibold text-[#ED0180]">Our Vision & Mission</h3>
+                        <h3 className="mis-vis-anim h2 font-semibold text-[#ED0180]">Our Vision & Mission</h3>
 
-                        <p className='text-18 mt-[30px] mb-[30px]'><span className='font-semibold'>Our Vision </span>We aim to bring expertise, research, data, technology, and strategic thinking together to understand challenges deeply and identify what actually works. Our focus is on creating practical, result-driven solutions that help businesses grow, adapt, and deliver greater value to every business we work with.</p>
+                        <p className='mis-vis-anim text-18 mt-[30px] mb-[30px]'><span className='font-semibold'>Our Vision </span>We aim to bring expertise, research, data, technology, and strategic thinking together to understand challenges deeply and identify what actually works. Our focus is on creating practical, result-driven solutions that help businesses grow, adapt, and deliver greater value to every business we work with.</p>
                         
-                        <p className='text-18'><span className='font-semibold'>Our Mission </span>to challenge the expected, simplify the complex, and create experiences that move brands forward. We combine strategic thinking with creative craft to solve problems that matter. We don&apos;t create for the sake of creating. We question, explore, refine, and execute with intent, turning concepts into marvels that people connect with and businesses can build on.</p>
+                        <p className='mis-vis-anim text-18'><span className='font-semibold'>Our Mission </span>to challenge the expected, simplify the complex, and create experiences that move brands forward. We combine strategic thinking with creative craft to solve problems that matter. We don&apos;t create for the sake of creating. We question, explore, refine, and execute with intent, turning concepts into marvels that people connect with and businesses can build on.</p>
                     </div>
                 </div>
             </div>
@@ -39,4 +58,4 @@ const AboutMisVis = () => {
     )
 }
 
-export default AboutMisVis 
+export default AboutMisVis;

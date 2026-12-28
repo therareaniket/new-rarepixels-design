@@ -442,32 +442,42 @@ export const uiUxDesignService: ServicePageData = {
                     emptySlot("t1-1"), emptySlot("t1-2"), emptySlot("t1-3", 0.5), emptySlot("t1-4"), emptySlot("t1-5"),
                 ],
             },
-            {
+                        {
                 id: "t-row-2",
                 slots: [
-                    logoSlot("t2-1", "/services-detail/services-detail-tools/figma-logo-2.png", "figma-logo", 60, 90),
                     emptySlot("t2-2", 0),
-                    logoSlot("t2-3", "/services-detail/services-detail-tools/wix-logo-2.png", "wix-logo", 150, 150),
-                    emptySlot("t2-4", 0.5),
+                    logoSlot("t2-1", "/services-detail/services-detail-tools/figma-logo-2.png", "figma-logo", 60, 90),
+                    emptySlot("t2-3",),
                     logoSlot("t2-5", "/services-detail/services-detail-tools/canva-logo-2.png", "canva-logo", 150, 150),
+                    emptySlot("t2-4", 0.5),
                 ],
             },
             {
                 id: "t-row-3",
                 slots: [
-                    emptySlot("t3-1"),
-                    logoSlot("t3-2", "/services-detail/services-detail-tools/adobe-logo-2.png", "adobe-logo", 90, 88),
-                    emptySlot("t3-3"),
-                    logoSlot("t3-4", "/services-detail/services-detail-tools/blender-logo-2.png", "blender-logo", 90, 74),
-                    emptySlot("t3-5"),
+                    emptySlot("t3-5",),
+                    emptySlot("t3-2", 0.5),
+                    logoSlot("t3-3", "/services-detail/services-detail-tools/wix-logo-2.png", "wix-logo", 150, 150),
+                    emptySlot("t3-1",),
+                    emptySlot("t3-4", 0.5),
+                ],
+            },
+            {
+                id: "t-row-4",
+                slots: [
+                    emptySlot("t4-1"),
+                    logoSlot("t4-2", "/services-detail/services-detail-tools/adobe-logo-2.png", "adobe-logo", 90, 88),
+                    emptySlot("t4-3"),
+                    logoSlot("t4-4", "/services-detail/services-detail-tools/blender-logo-2.png", "blender-logo", 90, 74),
+                    emptySlot("t4-5"),
                 ],
             },
             {
                 id: "t-row-4",
                 isCenterRow: true,
                 slots: [
-                    logoSlot("t4-1", "/services-detail/services-detail-tools/notion-logo-2.png", "notion-logo", 150, 150),
-                    logoSlot("t4-2", "/services-detail/services-detail-tools/framer-logo-2.png", "framer-logo", 90, 90),
+                    // logoSlot("t4-1", "/services-detail/services-detail-tools/notion-logo-2.png", "notion-logo", 150, 150),
+                    // logoSlot("t4-2", "/services-detail/services-detail-tools/framer-logo-2.png", "framer-logo", 90, 90),
                 ],
             },
             {
@@ -483,14 +493,25 @@ export const uiUxDesignService: ServicePageData = {
             {
                 id: "t-row-6",
                 slots: [
-                    emptySlot("t6-1", 0.5), emptySlot("t6-2"),
+                    emptySlot("t6-1", 0.5), 
+                    emptySlot("t6-2"),
                     logoSlot("t6-3", "/services-detail/services-detail-tools/sketch-logo-2.png", "sketch-logo", 90, 82),
                     emptySlot("t6-4"),
-                    logoSlot("t6-5", "/services-detail/services-detail-tools/corel-logo-2.png", "corel-logo", 120, 90),
+                    // logoSlot("t6-5", "/services-detail/services-detail-tools/corel-logo-2.png", "corel-logo", 120, 90),
+                ],
+            },
+                        {
+                id: "t-row-7",
+                slots: [
+                    emptySlot("t6-1", 0.5),
+                    logoSlot("t7-3", "/services-detail/services-detail-tools/notion-logo-2.png", "notion-logo", 150, 150),
+                    emptySlot("t6-2"),
+                    logoSlot("t7-5", "/services-detail/services-detail-tools/framer-logo-2.png", "framer-logo", 90, 90),
+                    emptySlot("t6-4"),
                 ],
             },
             {
-                id: "t-row-7",
+                id: "t-row-8",
                 slots: [
                     emptySlot("t7-1"), emptySlot("t7-2"), emptySlot("t7-3"), emptySlot("t7-4", 0.5), emptySlot("t7-5"),
                 ],
