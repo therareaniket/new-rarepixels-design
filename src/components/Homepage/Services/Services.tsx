@@ -146,7 +146,7 @@ const Services = () => {
                             <div className="card-subtitles relative z-[2] mt-[30px]">
                                 <p className="text-18">People don't abandon products. They abandon experiences that feel difficult to understand.</p>
 
-                                <p className="text-18 mt-[10px]">Thoughtful design simplifies decisions, removes friction and creates intuitive journeys that take users from curiosity to confidence without second-guessing the next step.</p>
+                                <p className="text-18 mt-[10px]">Thoughtful design simplifies decisions, removes friction & creates intuitive journeys that take users from curiosity to confidence without second-guessing the next step.</p>
                             </div>
 
                             <div className="serv-bg-svg absolute inset-0 m-auto z-[1] w-[300px] h-[300px] flex items-center justify-center pointer-events-none">
