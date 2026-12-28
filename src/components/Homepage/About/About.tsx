@@ -47,7 +47,7 @@ const About = () => {
                     <div className="hm-abt-title-wrapper flex justify-between text-[white]">
                         <h2 className="text-semibold w-[632px]">Making Brands Easier to Notice, Trust and Remember.</h2>
                         <p className="text-18 w-[802px] flex flex-col gap-[18px]">
-                            <span className="font-normal">Great brands don't happen by chance. They grow through the right mix of strategy, creativity and technology. At RarePixels, every project is shaped by clear thinking, purposeful execution and a focus on meaningful business growth. Nothing generic. Nothing without intent.</span>
+                            <span className="font-normal">Great brands don&apos;t happen by chance. They grow through the right mix of strategy, creativity and technology. At RarePixels, every project is shaped by clear thinking, purposeful execution and a focus on meaningful business growth. Nothing generic. Nothing without intent.</span>
                             <span className="font-medium">Because being noticed gets attention. Being remembered earns preference.</span>
                         </p>
                     </div>
@@ -66,7 +66,7 @@ const About = () => {
                                     <h3 className="h6 font-semibold text-[#ED0180]">Design That Creates Clarity</h3>
 
                                     <p className="text-18 font-normal flex flex-col gap-[18px] mt-[10px] ">
-                                        <span>Great experiences don't happen by accident.</span>
+                                        <span>Great experiences don&apos;t happen by accident.</span>
                                         <span>Every interaction should feel natural, every journey should make sense, and every design decision should help people move forward without confusion.</span>
                                     </p>
                                 </div>
@@ -92,7 +92,7 @@ const About = () => {
                                     <h3 className="h6 font-semibold text-[#ED0180]">Creativity With Direction</h3>
 
                                     <p className="text-18 font-normal flex flex-col gap-[18px] mt-[10px] ">
-                                        <span>Creativity makes an impact when there's a reason behind it.</span>
+                                        <span>Creativity makes an impact when there&spos;s a reason behind it.</span>
                                         <span>Visuals and digital experiences guided by strategy create more than attention. They create meaningful connections and stronger business outcomes.</span>
                                     </p>
                                 </div>

@@ -5,7 +5,7 @@
 
 /* services ui-ux element */
 
-.services-ui-ux-svg { width: 100%; height: 100%; object-fit: contain; }
+/* .services-ui-ux-svg { width: 100%; height: 100%; object-fit: contain; }
 
 .services-ui-ux-svg path {
     fill: none !important;
@@ -18,11 +18,11 @@
 }
 .serv-uiux:hover .services-ui-ux-svg path { animation: draw-uiux-svg 5s ease forwards; }
 
-@keyframes draw-uiux-svg { from { stroke-dashoffset: 2000; } to { stroke-dashoffset: 0; } }
+@keyframes draw-uiux-svg { from { stroke-dashoffset: 2000; } to { stroke-dashoffset: 0; } } */
 
 /* services  web&app development */
 
-.services-development-svg { width: 100%; height: 100%; object-fit: contain; }
+/* .services-development-svg { width: 100%; height: 100%; object-fit: contain; }
 
 .services-development-svg path {
     fill: none !important;
@@ -39,11 +39,11 @@
 @keyframes draw-development-svg {
     from { stroke-dashoffset: 15000; }
     to { stroke-dashoffset: 0; }
-}
+} */
 
 /* services brand identity */
 
-.services-brand-identity-svg { width: 100%; height: 100%; object-fit: contain; }
+/* .services-brand-identity-svg { width: 100%; height: 100%; object-fit: contain; }
 
 .services-brand-identity-svg path {
     fill: transparent !important;
@@ -58,11 +58,11 @@
 .serv-brand-desi:hover .services-brand-identity-svg path { animation: draw-brand-identity-svg 5s ease-in-out forwards, fill-brand-identity-svg 0.6s ease-in-out 5s forwards; }
 
 @keyframes draw-brand-identity-svg { from { stroke-dashoffset: 3000; } to { stroke-dashoffset: 0; } }
-@keyframes fill-brand-identity-svg { from { fill: transparent; } to { fill: rgba(249, 170, 212, 0.5); } }
+@keyframes fill-brand-identity-svg { from { fill: transparent; } to { fill: rgba(249, 170, 212, 0.5); } } */
 
 /* services sm management */
 
-.serv-sm-management { width: 100%; height: 100%; object-fit: contain; }
+/* .serv-sm-management { width: 100%; height: 100%; object-fit: contain; }
 
 .serv-sm-management path {
     fill: transparent !important;
@@ -76,7 +76,16 @@
 
 .serv-sm-manage:hover .serv-sm-management path { animation: draw-sm-management 5s ease-in-out forwards, fill-sm-management 0.6s ease-in-out 5s forwards; }
 
-@keyframes draw-sm-management { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } }
+@keyframes draw-sm-management { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } } */
+
+.services-ui-ux-svg,
+.services-development-svg,
+.services-brand-identity-svg,
+.serv-sm-management {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
 
 
 @media (max-width: 1799px) {
