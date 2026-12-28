@@ -40,7 +40,7 @@ const AboutOurValues = () => {
                         <div className="abt-our-values-title">
                             <h2 className='font-semibold h1'>Our Values</h2>
 
-                            <p className='text-18 w-[818px] website-subtitle-mt'>Good work starts with good thinking. At RarePixels, we believe the best outcomes come from curiosity, clarity, collaboration, and the courage to challenge the obvious. These values shape how we think, create, communicate, and build meaningful work together.</p>
+                            <p className='text-18 w-[818px] website-subtitle-mt'>Good work starts with good thinking. Curiosity, clarity, collaboration and the courage to challenge the obvious shape the way RarePixels thinks, creates and turns ideas into meaningful work.</p>
                         </div>
 
                         <div className="abt-our-values-gif w-[692px] h-[458px] mt-[60px]">
@@ -57,7 +57,7 @@ const AboutOurValues = () => {
                             <div className="abt-our-values-text w-[585px]">
                                 <h3 className='text-sb h4'> Creative Curiosity</h3>
 
-                                <p className='text-18 mt-[6px]'>We question the obvious. We explore new perspectives, challenge familiar ideas, and look for thoughtful ways to make every experience more meaningful.</p>
+                                <p className='text-18 mt-[6px]'>Fresh perspectives often lead to better ideas. Familiar thinking gets challenged, new possibilities get explored, and every experience gets the attention it deserves.</p>
                             </div>
                         </div>
 
@@ -69,7 +69,7 @@ const AboutOurValues = () => {
                             <div className="abt-our-values-text w-[585px]">
                                 <h3 className='text-sb h4'>Strategic Thinking</h3>
 
-                                <p className='text-18 mt-[6px]'>We work with a reason. Every IF needs direction. We connect creativity with business goals to create solutions that are purposeful, relevant, and built to create impact.</p>
+                                <p className='text-18 mt-[6px]'>Creativity becomes more powerful when connected to business goals. Clear thinking and purposeful decisions turn interesting concepts into relevant solutions that create impact.</p>
                             </div>
                         </div>
 
@@ -81,7 +81,7 @@ const AboutOurValues = () => {
                             <div className="abt-our-values-text w-[585px]">
                                 <h3 className='text-sb h4'>Open Collaboration</h3>
 
-                                <p className='text-18 mt-[6px]'>Better results happen together. We believe in honest conversations, shared perspectives, and working closely with clients and teams to turn good ideas into best ones.</p>
+                                <p className='text-18 mt-[6px]'>Honest conversations, shared perspectives and open communication bring stronger ideas to life. Great work grows when clients, teams and creative minds move in the same direction.</p>
                             </div>
                         </div>
 
@@ -93,7 +93,7 @@ const AboutOurValues = () => {
                             <div className="abt-our-values-text w-[585px]">
                                 <h3 className='text-sb h4'>Ownership</h3>
 
-                                <p className='text-18 mt-[6px]'>We care like it’s ours. From the first thought to the final pixel, we take responsibility for the work, the details, and the impact it creates.</p>
+                                <p className='text-18 mt-[6px]'>From the first thought to the final pixel, every detail matters. Accountability, commitment and attention to quality keep the work meaningful and the outcomes worth standing behind.</p>
                             </div>
                         </div>
                     </div>

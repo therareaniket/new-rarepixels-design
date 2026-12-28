@@ -336,20 +336,9 @@ export default function AboutHeroSectionDesktop() {
                                 </h1>
 
                                 <p className="text-18 text-rg">
-                                    <span>
-                                        RarePixels is more than a creative agency. It&apos;s a collective of
-                                        thinkers, creators, and problem-solvers united by a passion for
-                                        meaningful work. Through collaboration, innovation, and a commitment
-                                        to excellence, we help transform ideas into experiences that leave a
-                                        lasting impression.
-                                    </span>
-                                    <span>
-                                        We believe that great work is built on strong partnerships, shared
-                                        vision, and a genuine understanding of the people behind every brand.
-                                        By bringing together diverse perspectives and expertise, we create
-                                        solutions that are not only visually compelling but also purposeful,
-                                        strategic, and designed to deliver long-term value.
-                                    </span>
+                                    <span>RarePixels is more than a creative agency. It's a collective of thinkers, creators and problem-solvers driven by curiosity and a passion for meaningful work. Different perspectives, fresh ideas and thoughtful execution come together to turn possibilities into experiences that leave a lasting impression.</span>
+                                    
+                                    <span>Great work grows from strong partnerships, shared vision and a genuine understanding of the people behind every brand. A mix of creativity, expertise and strategic thinking makes every solution more than visually compelling. It gives ideas purpose, solves real challenges and creates value that lasts.</span>
                                 </p>
                             </div>
                         </div>

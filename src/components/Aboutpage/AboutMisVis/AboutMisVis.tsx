@@ -48,9 +48,9 @@ const AboutMisVis = () => {
                     <div className="mis-vis-text w-[650px]">
                         <h3 className="mis-vis-anim h2 font-semibold text-[#ED0180]">Our Vision & Mission</h3>
 
-                        <p className='mis-vis-anim text-18 mt-[30px] mb-[30px]'><span className='font-semibold'>Our Vision </span>We aim to bring expertise, research, data, technology, and strategic thinking together to understand challenges deeply and identify what actually works. Our focus is on creating practical, result-driven solutions that help businesses grow, adapt, and deliver greater value to every business we work with.</p>
+                        <p className='mis-vis-anim text-18 mt-[30px] mb-[30px]'>To bring creativity, research, technology and strategic thinking together to solve meaningful business challenges. The goal is to create practical, result-driven solutions that help businesses grow, adapt and stay ready for what's next.</p>
                         
-                        <p className='mis-vis-anim text-18'><span className='font-semibold'>Our Mission </span>to challenge the expected, simplify the complex, and create experiences that move brands forward. We combine strategic thinking with creative craft to solve problems that matter. We don&apos;t create for the sake of creating. We question, explore, refine, and execute with intent, turning concepts into marvels that people connect with and businesses can build on.</p>
+                        <p className='mis-vis-anim text-18'>To challenge the expected, simplify the complex and create experiences that move brands forward. Every idea deserves thoughtful exploration, every problem deserves a fresh perspective, and every solution deserves purposeful execution.</p>
                     </div>
                 </div>
             </div>

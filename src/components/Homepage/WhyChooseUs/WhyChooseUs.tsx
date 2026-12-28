@@ -57,7 +57,7 @@ const WhyChooseUs = () => {
                 <div className="hm-why-choose-us-title">
                     <h2 className="text-semibold text-[white]">Why Choose Us</h2>
 
-                    <p className="text-18 text-normal text-[#C6C6C6] w-[780px] website-subtitle-mt">We bring together strategy, design, technology, and creativity to build experiences that are easy to use, hard to ignore, and built to perform.</p>
+                    <p className="text-18 text-normal text-[#C6C6C6] w-[780px] website-subtitle-mt">Great work takes more than creative ideas. It needs original thinking, thoughtful execution, clear communication and a focus on outcomes that matter. That's what makes the difference between work that simply looks good and work that moves businesses forward.</p>
                 </div>
 
                 <div className="container-sm why-choose-small-container relative ">
@@ -66,13 +66,13 @@ const WhyChooseUs = () => {
                             <div className="why-pointer why-pointer-1 w-[370px]">
                                 <h3 className="h6 font-semibold text-[white] mb-[20px]">Built, Not Borrowed</h3>
 
-                                <p className="text-18 font-normal text-[#C6C6C6]">We don&apos;t believe in templates or recycled thinking. Every solution is created from the ground up to fit your business, your users, and your ambitions.</p>
+                                <p className="text-18 font-normal text-[#C6C6C6]">No recycled concepts or one-size-fits-all solutions. Every project starts with a fresh perspective, shaped around its purpose, audience and business goals.</p>
                             </div>
 
                             <div className="why-pointer why-pointer-2 w-[370px]">
                                 <h3 className="h6 font-semibold text-[white] mb-[20px]">Simplicity With Purpose</h3>
 
-                                <p className="text-18 font-normal text-[#C6C6C6]">Great experiences feel effortless. We remove complexity, sharpen every interaction, and design with clarity at the center of every decision.</p>
+                                <p className="text-18 font-normal text-[#C6C6C6]">The best experiences make difficult things feel simple. Clear communication, intuitive journeys and purposeful design keep every interaction easy to understand.</p>
                             </div>
                         </div>
 
@@ -80,19 +80,19 @@ const WhyChooseUs = () => {
                             <div className="why-pointer why-pointer-3 w-[370px]">
                                 <h3 className="h6 font-semibold text-[white] mb-[20px]">Ideas That Get Built</h3>
 
-                                <p className="text-18 font-normal text-[#C6C6C6]">A vision means little without execution. From first sketch to final launch, every detail is delivered with precision, consistency, and care.</p>
+                                <p className="text-18 font-normal text-[#C6C6C6]">An idea only matters when it becomes something real. From the first concept to the final delivery, every detail gets the attention needed to make the outcome count.</p>
                             </div>
 
                             <div className="why-pointer why-pointer-4 w-[370px]">
                                 <h3 className="h6 font-semibold text-[white] mb-[20px]">Partners In The Process</h3>
 
-                                <p className="text-18 font-normal text-[#C6C6C6]">We work alongside you, not around you. The best outcomes come from trust, collaboration, and relationships that grow beyond a single project.</p>
+                                <p className="text-18 font-normal text-[#C6C6C6]">Open conversations, shared thinking and honest collaboration make projects stronger. Every stage benefits from clear communication and a common understanding of what success looks like.</p>
                             </div>
 
                             <div className="why-pointer why-pointer-5 w-[370px]">
                                 <h3 className="h6 font-semibold text-[white] mb-[20px]">Measured By Impact</h3>
 
-                                <p className="text-18 font-normal text-[#C6C6C6]">Beautiful work is only the beginning. We create solutions that drive adoption, strengthen brands, and deliver meaningful business outcomes.</p>
+                                <p className="text-18 font-normal text-[#C6C6C6]">Beautiful work is only the beginning. Meaningful outcomes include stronger brand recognition, better user experiences, improved adoption and measurable business progress.</p>
                             </div>
                         </div>
                     </div>

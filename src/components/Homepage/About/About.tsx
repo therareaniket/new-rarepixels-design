@@ -45,10 +45,10 @@ const About = () => {
             <div className="container">
                 <div className="hm-abt-wrapper">
                     <div className="hm-abt-title-wrapper flex justify-between text-[white]">
-                        <h2 className="text-semibold w-[632px]">Making Businesses Easier To Notice, Trust, And Remember.</h2>
+                        <h2 className="text-semibold w-[632px]">Making Brands Easier to Notice, Trust and Remember.</h2>
                         <p className="text-18 w-[802px] flex flex-col gap-[18px]">
-                            <span className="font-normal">At RarePixels, we bring together strategy, creativity, and technology to create brands and digital experiences that leave a lasting impact. Everything we build is designed with purpose, shaped by insight, and aligned with business growth. Nothing generic. Nothing without intent.</span>
-                            <span className="font-medium">Because being noticed gets you seen. Being remembered gets you chosen.</span>
+                            <span className="font-normal">Great brands don't happen by chance. They grow through the right mix of strategy, creativity and technology. At RarePixels, every project is shaped by clear thinking, purposeful execution and a focus on meaningful business growth. Nothing generic. Nothing without intent.</span>
+                            <span className="font-medium">Because being noticed gets attention. Being remembered earns preference.</span>
                         </p>
                     </div>
 
@@ -66,8 +66,8 @@ const About = () => {
                                     <h3 className="h6 font-semibold text-[#ED0180]">Design That Creates Clarity</h3>
 
                                     <p className="text-18 font-normal flex flex-col gap-[18px] mt-[10px] ">
-                                        <span>Great experiences don&apos;t happen by accident.</span>
-                                        <span>We believe every interaction should feel natural, every journey should feel effortless, and every decision should help users go forward with confidence.</span>
+                                        <span>Great experiences don't happen by accident.</span>
+                                        <span>Every interaction should feel natural, every journey should make sense, and every design decision should help people move forward without confusion.</span>
                                     </p>
                                 </div>
                             </div>
@@ -80,7 +80,7 @@ const About = () => {
 
                                     <p className="text-18 font-normal flex flex-col gap-[18px] mt-[10px] ">
                                         <span>Technology should support ambition, not limit it.</span>
-                                        <span>From websites to digital products, we build solutions designed to perform reliably today and scale with your business tomorrow.</span>
+                                        <span>From websites to digital products, every solution is built for reliable performance, practical functionality and the flexibility to grow with changing business needs.</span>
                                     </p>
                                 </div>
                             </div>
@@ -92,8 +92,8 @@ const About = () => {
                                     <h3 className="h6 font-semibold text-[#ED0180]">Creativity With Direction</h3>
 
                                     <p className="text-18 font-normal flex flex-col gap-[18px] mt-[10px] ">
-                                        <span>Creativity is powerful when it has a purpose.</span>
-                                        <span>Every idea, design, and experience we create is guided by strategy, ensuring it contributes to a larger business objective.</span>
+                                        <span>Creativity makes an impact when there's a reason behind it.</span>
+                                        <span>Visuals and digital experiences guided by strategy create more than attention. They create meaningful connections and stronger business outcomes.</span>
                                     </p>
                                 </div>
                             </div>
@@ -106,7 +106,7 @@ const About = () => {
 
                                     <p className="text-18 font-normal flex flex-col gap-[18px] mt-[10px] ">
                                         <span>Recognition is earned through consistency.</span>
-                                        <span>We help businesses create meaningful brand experiences that stay relevant, build trust, and leave a lasting impression over time.</span>
+                                        <span>Distinctive brand identities and meaningful experiences help businesses stay relevant, build trust and leave a lasting impression.</span>
                                     </p>
                                 </div>
                             </div>

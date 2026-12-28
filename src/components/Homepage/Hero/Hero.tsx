@@ -594,17 +594,11 @@ const Hero = () => {
 
 								<div className="hm-hero-btm-text-right w-[459px]">
 									<p className="text-18 flex flex-col gap-[18px] text-[#C6C6C6]">
-										<span className="font-normal">
-											Most brands compete for attention. The memorable ones earn it. At RarePixels, we blend strategy, creativity, and technology to create digital experiences that people notice, trust, and return to.
-										</span>
+										<span className="font-normal">Most brands compete for attention. The memorable ones earn it. Strategy, creativity and technology come together at RarePixels to create digital experiences that people notice, trust and remember.</span>
 
-										<span className="font-normal">
-											Nothing off the shelf. Nothing assembled from parts that existed before you walked in. Everything built for you.
-										</span>
+										<span className="font-normal">Nothing off the shelf. Nothing pieced together from yesterday's ideas. Just original thinking, purposeful design and solutions built to make a difference.</span>
 
-										<span className="font-normal">
-											RarePixels designs and builds UI/UX, websites, apps, brand identities and social media. Every project starts with your goals, your audience and a blank page.
-										</span>
+										<span className="font-normal">From UI/UX and websites to apps, brand identities and social media, every project begins with a clear purpose, a deeper understanding of the audience and a fresh perspective.</span>
 									</p>
 								</div>
 							</div>
