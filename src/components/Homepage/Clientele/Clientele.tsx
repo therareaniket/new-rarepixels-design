@@ -10,67 +10,13 @@ import "./clientele.css"
 gsap.registerPlugin(ScrollTrigger)
 
 interface ClientLogoItem { name: string; width: number; height: number; borderClass: string }
-
-interface LogoCardProps {
-    item: ClientLogoItem
-    nodeId: string
-}
-
-interface Point {
-    x: number
-    y: number
-}
-
-interface CornerInfo {
-    radius: number
-    neighbors: string[]
-}
-
-interface GridEdge {
-    key: string
-    a: string
-    b: string
-    adjacentNodeIds: string[]
-    length: number
-}
-
-interface GridGraph {
-    vertices: Record<string, Point>
-    adjacency: Record<string, string[]>
-    edges: Record<string, GridEdge>
-    corners: Record<string, CornerInfo>
-    strokeWidth: number
-    cardWidth: number
-}
-
-type CurvePiece =
-    | {
-        kind: "straight"
-        length: number
-        p0: Point
-        p1: Point
-    }
-    | {
-        kind: "arc"
-        length: number
-        center: Point
-        radius: number
-        uStart: Point
-        uEnd: Point
-        alphaStart: number
-        alphaEnd: number
-    }
-
-interface QueueSegment {
-    edgeKey: string
-    from: string
-    to: string
-    adjacentNodeIds: string[]
-    startS: number
-    endS: number
-    pxLength: number
-    pieces: CurvePiece[]
-}
+interface LogoCardProps { item: ClientLogoItem; nodeId: string; }
+interface Point { x: number; y: number; }
+interface CornerInfo { radius: number; neighbors: string[]; }
+interface GridEdge { key: string; a: string; b: string; adjacentNodeIds: string[]; length: number; }
+interface GridGraph { vertices: Record<string, Point>; adjacency: Record<string, string[]>; edges: Record<string, GridEdge>; corners: Record<string, CornerInfo>; strokeWidth: number; cardWidth: number; }
+type CurvePiece = | { kind: "straight"; length: number; p0: Point; p1: Point; } | { kind: "arc"; length: number; center: Point; radius: number; uStart: Point; uEnd: Point; alphaStart: number; alphaEnd: number; }
+interface QueueSegment { edgeKey: string; from: string; to: string; adjacentNodeIds: string[]; startS: number; endS: number; pxLength: number; pieces: CurvePiece[]; }
 
 const BASE_PATH = "https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/homepage/clientele"
 const CARD_BASE_CLASS = "w-[320px] h-[174px] border-[2px] border-[#d8d8d8] clientele-logo-card"
@@ -275,215 +221,190 @@ const buildGridGraphFromDOM = (wrapper: HTMLElement, rows: ClientLogoItem[][]): 
         }
     })
 
-    return {
-        vertices,
-        adjacency,
-        edges,
-        corners,
-        strokeWidth,
-        cardWidth: widths.length ? avg(widths) : 200,
-    }
+    return { vertices, adjacency, edges, corners, strokeWidth, cardWidth: widths.length ? avg(widths) : 200, }
 }
 
-// Build exact geometric pieces (straight line + optional rounded corner half-arcs) for a directed edge
-const buildQueueSegment = (
-    graph: GridGraph,
-    from: string,
-    to: string,
-    startS: number
-): QueueSegment => {
-    const edgeKey = makeEdgeKey(from, to)
-    const edge = graph.edges[edgeKey]
-    const pA = graph.vertices[from]
-    const pB = graph.vertices[to]
-    const rawLen = Math.hypot(pB.x - pA.x, pB.y - pA.y)
-    const dir = unitVec(pB.x - pA.x, pB.y - pA.y)
+    // Build exact geometric pieces (straight line + optional rounded corner half-arcs) for a directed edge
+    const buildQueueSegment = ( graph: GridGraph, from: string, to: string, startS: number ): QueueSegment => {
+        const edgeKey = makeEdgeKey(from, to)
+        const edge = graph.edges[edgeKey]
+        const pA = graph.vertices[from]
+        const pB = graph.vertices[to]
+        const rawLen = Math.hypot(pB.x - pA.x, pB.y - pA.y)
+        const dir = unitVec(pB.x - pA.x, pB.y - pA.y)
 
-    const pieces: CurvePiece[] = []
+        const pieces: CurvePiece[] = []
 
-    let rStart = 0
-    const startCorner = graph.corners[from]
-    if (startCorner) {
-        const other = startCorner.neighbors.find((n) => n !== to)
-        if (other) {
-            const pOther = graph.vertices[other]
-            const otherLen = Math.hypot(pA.x - pOther.x, pA.y - pOther.y)
-            rStart = Math.min(startCorner.radius, rawLen * 0.45, otherLen * 0.45)
+        let rStart = 0
+        const startCorner = graph.corners[from]
+        if (startCorner) {
+            const other = startCorner.neighbors.find((n) => n !== to)
+            if (other) {
+                const pOther = graph.vertices[other]
+                const otherLen = Math.hypot(pA.x - pOther.x, pA.y - pOther.y)
+                rStart = Math.min(startCorner.radius, rawLen * 0.45, otherLen * 0.45)
 
-            const uIn = unitVec(pA.x - pOther.x, pA.y - pOther.y)
-            const center: Point = {
-                x: pA.x - uIn.x * rStart + dir.x * rStart,
-                y: pA.y - uIn.y * rStart + dir.y * rStart,
-            }
-            pieces.push({
-                kind: "arc",
-                length: 0.25 * Math.PI * rStart,
-                center,
-                radius: rStart,
-                uStart: { x: -dir.x, y: -dir.y },
-                uEnd: uIn,
-                alphaStart: 0.5,
-                alphaEnd: 1.0,
-            })
-        }
-    }
-
-    let rEnd = 0
-    let endCornerArc: CurvePiece | null = null
-    const endCorner = graph.corners[to]
-    if (endCorner) {
-        const other = endCorner.neighbors.find((n) => n !== from)
-        if (other) {
-            const pOther = graph.vertices[other]
-            const otherLen = Math.hypot(pOther.x - pB.x, pOther.y - pB.y)
-            rEnd = Math.min(endCorner.radius, rawLen * 0.45, otherLen * 0.45)
-
-            const uOut = unitVec(pOther.x - pB.x, pOther.y - pB.y)
-            const center: Point = {
-                x: pB.x - dir.x * rEnd + uOut.x * rEnd,
-                y: pB.y - dir.y * rEnd + uOut.y * rEnd,
-            }
-            endCornerArc = {
-                kind: "arc",
-                length: 0.25 * Math.PI * rEnd,
-                center,
-                radius: rEnd,
-                uStart: { x: -uOut.x, y: -uOut.y },
-                uEnd: dir,
-                alphaStart: 0.0,
-                alphaEnd: 0.5,
-            }
-        }
-    }
-
-    const straightStart: Point = { x: pA.x + dir.x * rStart, y: pA.y + dir.y * rStart }
-    const straightEnd: Point = { x: pB.x - dir.x * rEnd, y: pB.y - dir.y * rEnd }
-    const straightLen = Math.max(0, rawLen - rStart - rEnd)
-    if (straightLen > 0.01) {
-        pieces.push({
-            kind: "straight",
-            length: straightLen,
-            p0: straightStart,
-            p1: straightEnd,
-        })
-    }
-
-    if (endCornerArc) {
-        pieces.push(endCornerArc)
-    }
-
-    const pxLength = pieces.reduce((sum, p) => sum + p.length, 0) || 1
-
-    return {
-        edgeKey,
-        from,
-        to,
-        adjacentNodeIds: edge.adjacentNodeIds,
-        startS,
-        endS: startS + 1,
-        pxLength,
-        pieces,
-    }
-}
-
-const evalArcPoint = (piece: Extract<CurvePiece, { kind: "arc" }>, alpha: number): Point => {
-    const theta = alpha * (Math.PI / 2)
-    const cosT = Math.cos(theta)
-    const sinT = Math.sin(theta)
-    return {
-        x: piece.center.x + (piece.uStart.x * cosT + piece.uEnd.x * sinT) * piece.radius,
-        y: piece.center.y + (piece.uStart.y * cosT + piece.uEnd.y * sinT) * piece.radius,
-    }
-}
-
-const buildSubPathD = (queue: QueueSegment[], sStart: number, sEnd: number): string => {
-    if (sEnd <= sStart) return ""
-
-    const commands: string[] = []
-    let lastX = Number.NaN
-    let lastY = Number.NaN
-
-    const emitPoint = (pt: Point) => {
-        if (Number.isNaN(lastX)) {
-            commands.push(`M${pt.x.toFixed(2)} ${pt.y.toFixed(2)}`)
-            lastX = pt.x
-            lastY = pt.y
-            return
-        }
-        if (Math.hypot(pt.x - lastX, pt.y - lastY) >= 0.08) {
-            commands.push(`L${pt.x.toFixed(2)} ${pt.y.toFixed(2)}`)
-            lastX = pt.x
-            lastY = pt.y
-        }
-    }
-
-    for (let i = 0; i < queue.length; i++) {
-        const seg = queue[i]
-        const segStart = Math.max(sStart, seg.startS)
-        const segEnd = Math.min(sEnd, seg.endS)
-        if (segEnd <= segStart) continue
-
-        const d0 = (segStart - seg.startS) * seg.pxLength
-        const d1 = (segEnd - seg.startS) * seg.pxLength
-
-        let cursor = 0
-        for (let j = 0; j < seg.pieces.length; j++) {
-            const piece = seg.pieces[j]
-            const pStart = cursor
-            const pEnd = cursor + piece.length
-            cursor = pEnd
-
-            const o0 = Math.max(d0, pStart)
-            const o1 = Math.min(d1, pEnd)
-            if (o1 <= o0 || piece.length <= 0.001) continue
-
-            const u0 = (o0 - pStart) / piece.length
-            const u1 = (o1 - pStart) / piece.length
-
-            if (piece.kind === "straight") {
-                emitPoint({
-                    x: piece.p0.x + (piece.p1.x - piece.p0.x) * u0,
-                    y: piece.p0.y + (piece.p1.y - piece.p0.y) * u0,
+                const uIn = unitVec(pA.x - pOther.x, pA.y - pOther.y)
+                const center: Point = {
+                    x: pA.x - uIn.x * rStart + dir.x * rStart,
+                    y: pA.y - uIn.y * rStart + dir.y * rStart,
+                }
+                pieces.push({
+                    kind: "arc",
+                    length: 0.25 * Math.PI * rStart,
+                    center,
+                    radius: rStart,
+                    uStart: { x: -dir.x, y: -dir.y },
+                    uEnd: uIn,
+                    alphaStart: 0.5,
+                    alphaEnd: 1.0,
                 })
-                emitPoint({
-                    x: piece.p0.x + (piece.p1.x - piece.p0.x) * u1,
-                    y: piece.p0.y + (piece.p1.y - piece.p0.y) * u1,
-                })
-            } else {
-                const a0 = piece.alphaStart + (piece.alphaEnd - piece.alphaStart) * u0
-                const a1 = piece.alphaStart + (piece.alphaEnd - piece.alphaStart) * u1
-                const steps = Math.max(2, Math.ceil(Math.abs(a1 - a0) * 10))
-                for (let step = 0; step <= steps; step++) {
-                    const alpha = a0 + (a1 - a0) * (step / steps)
-                    emitPoint(evalArcPoint(piece, alpha))
+            }
+        }
+
+        let rEnd = 0
+        let endCornerArc: CurvePiece | null = null
+        const endCorner = graph.corners[to]
+        if (endCorner) {
+            const other = endCorner.neighbors.find((n) => n !== from)
+            if (other) {
+                const pOther = graph.vertices[other]
+                const otherLen = Math.hypot(pOther.x - pB.x, pOther.y - pB.y)
+                rEnd = Math.min(endCorner.radius, rawLen * 0.45, otherLen * 0.45)
+
+                const uOut = unitVec(pOther.x - pB.x, pOther.y - pB.y)
+                const center: Point = {
+                    x: pB.x - dir.x * rEnd + uOut.x * rEnd,
+                    y: pB.y - dir.y * rEnd + uOut.y * rEnd,
+                }
+                endCornerArc = {
+                    kind: "arc",
+                    length: 0.25 * Math.PI * rEnd,
+                    center,
+                    radius: rEnd,
+                    uStart: { x: -uOut.x, y: -uOut.y },
+                    uEnd: dir,
+                    alphaStart: 0.0,
+                    alphaEnd: 0.5,
                 }
             }
         }
+
+        const straightStart: Point = { x: pA.x + dir.x * rStart, y: pA.y + dir.y * rStart }
+        const straightEnd: Point = { x: pB.x - dir.x * rEnd, y: pB.y - dir.y * rEnd }
+        const straightLen = Math.max(0, rawLen - rStart - rEnd)
+        if (straightLen > 0.01) {
+            pieces.push({
+                kind: "straight",
+                length: straightLen,
+                p0: straightStart,
+                p1: straightEnd,
+            })
+        }
+
+        if (endCornerArc) {
+            pieces.push(endCornerArc)
+        }
+
+        const pxLength = pieces.reduce((sum, p) => sum + p.length, 0) || 1
+
+        return {
+            edgeKey,
+            from,
+            to,
+            adjacentNodeIds: edge.adjacentNodeIds,
+            startS,
+            endS: startS + 1,
+            pxLength,
+            pieces,
+        }
     }
 
-    return commands.join(" ")
-}
+    const evalArcPoint = (piece: Extract<CurvePiece, { kind: "arc" }>, alpha: number): Point => {
+        const theta = alpha * (Math.PI / 2)
+        const cosT = Math.cos(theta)
+        const sinT = Math.sin(theta)
+        return {
+            x: piece.center.x + (piece.uStart.x * cosT + piece.uEnd.x * sinT) * piece.radius,
+            y: piece.center.y + (piece.uStart.y * cosT + piece.uEnd.y * sinT) * piece.radius,
+        }
+    }
 
-const SnakeOverlay = ({
-    svgRef,
-}: {
-    svgRef: React.RefObject<SVGSVGElement | null>
-}) => (
-    <svg ref={svgRef} className="snake-svg-overlay" aria-hidden="true">
-        {SNAKE_LAYERS.map((layer, index) => (
-            <path
-                key={index}
-                data-snake-layer={index}
-                fill="none"
-                stroke="#ed0180"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeOpacity={layer.opacity}
-            />
-        ))}
-    </svg>
-)
+    const buildSubPathD = (queue: QueueSegment[], sStart: number, sEnd: number): string => {
+        if (sEnd <= sStart) return ""
+
+        const commands: string[] = []
+        let lastX = Number.NaN
+        let lastY = Number.NaN
+
+        const emitPoint = (pt: Point) => {
+            if (Number.isNaN(lastX)) {
+                commands.push(`M${pt.x.toFixed(2)} ${pt.y.toFixed(2)}`)
+                lastX = pt.x
+                lastY = pt.y
+                return
+            }
+            if (Math.hypot(pt.x - lastX, pt.y - lastY) >= 0.08) {
+                commands.push(`L${pt.x.toFixed(2)} ${pt.y.toFixed(2)}`)
+                lastX = pt.x
+                lastY = pt.y
+            }
+        }
+
+        for (let i = 0; i < queue.length; i++) {
+            const seg = queue[i]
+            const segStart = Math.max(sStart, seg.startS)
+            const segEnd = Math.min(sEnd, seg.endS)
+            if (segEnd <= segStart) continue
+
+            const d0 = (segStart - seg.startS) * seg.pxLength
+            const d1 = (segEnd - seg.startS) * seg.pxLength
+
+            let cursor = 0
+            for (let j = 0; j < seg.pieces.length; j++) {
+                const piece = seg.pieces[j]
+                const pStart = cursor
+                const pEnd = cursor + piece.length
+                cursor = pEnd
+
+                const o0 = Math.max(d0, pStart)
+                const o1 = Math.min(d1, pEnd)
+                if (o1 <= o0 || piece.length <= 0.001) continue
+
+                const u0 = (o0 - pStart) / piece.length
+                const u1 = (o1 - pStart) / piece.length
+
+                if (piece.kind === "straight") {
+                    emitPoint({
+                        x: piece.p0.x + (piece.p1.x - piece.p0.x) * u0,
+                        y: piece.p0.y + (piece.p1.y - piece.p0.y) * u0,
+                    })
+                    emitPoint({
+                        x: piece.p0.x + (piece.p1.x - piece.p0.x) * u1,
+                        y: piece.p0.y + (piece.p1.y - piece.p0.y) * u1,
+                    })
+                } else {
+                    const a0 = piece.alphaStart + (piece.alphaEnd - piece.alphaStart) * u0
+                    const a1 = piece.alphaStart + (piece.alphaEnd - piece.alphaStart) * u1
+                    const steps = Math.max(2, Math.ceil(Math.abs(a1 - a0) * 10))
+                    for (let step = 0; step <= steps; step++) {
+                        const alpha = a0 + (a1 - a0) * (step / steps)
+                        emitPoint(evalArcPoint(piece, alpha))
+                    }
+                }
+            }
+        }
+
+        return commands.join(" ")
+    }
+
+    const SnakeOverlay = ({ svgRef, }: { svgRef: React.RefObject<SVGSVGElement | null> }) => (
+        <svg ref={svgRef} className="snake-svg-overlay" aria-hidden="true">
+            {SNAKE_LAYERS.map((layer, index) => (
+                <path key={index} data-snake-layer={index} fill="none" stroke="#ed0180" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity={layer.opacity} />
+            ))}
+        </svg>
+    )
 
 const LogoCard = ({ item, nodeId }: LogoCardProps) => {
     const { name, width, height, borderClass } = item
@@ -530,21 +451,12 @@ const Clientele = () => {
         let headProgress = 0
         let resumeCall: gsap.core.Tween | null = null
 
-        const getContext = () =>
-            mediaQuery.matches
-                ? { wrapper: mobileWrapper, svg: mobileSvg, otherSvg: desktopSvg, rows: MOBILE_ROWS }
-                : { wrapper: desktopWrapper, svg: desktopSvg, otherSvg: mobileSvg, rows: DESKTOP_ROWS }
-
-        const getPaths = (svg: SVGSVGElement) =>
-            Array.from(svg.querySelectorAll<SVGPathElement>("path[data-snake-layer]"))
+        const getContext = () => mediaQuery.matches ? { wrapper: mobileWrapper, svg: mobileSvg, otherSvg: desktopSvg, rows: MOBILE_ROWS } : { wrapper: desktopWrapper, svg: desktopSvg, otherSvg: mobileSvg, rows: DESKTOP_ROWS }
+        const getPaths = (svg: SVGSVGElement) => Array.from(svg.querySelectorAll<SVGPathElement>("path[data-snake-layer]"))
 
         const clearSnakePaths = (svg?: SVGSVGElement) => {
             const targets = svg ? [svg] : [desktopSvg, mobileSvg]
-            targets.forEach((el) => {
-                el.querySelectorAll<SVGPathElement>("path[data-snake-layer]").forEach((p) => {
-                    p.setAttribute("d", "")
-                })
-            })
+            targets.forEach((el) => { el.querySelectorAll<SVGPathElement>("path[data-snake-layer]").forEach((p) => { p.setAttribute("d", "")}) })
         }
 
         const setActiveCard = (wrapper: HTMLElement | null, nodeId: string | null) => {
@@ -552,9 +464,7 @@ const Clientele = () => {
                 el.classList.remove("is-snake-active")
             })
             activeNodeId = nodeId
-            if (wrapper && nodeId) {
-                wrapper.querySelector<HTMLElement>(`[data-node-id="${nodeId}"]`)?.classList.add("is-snake-active")
-            }
+            if (wrapper && nodeId) { wrapper.querySelector<HTMLElement>(`[data-node-id="${nodeId}"]`)?.classList.add("is-snake-active") }
         }
 
         const clearHoverClasses = () => {
@@ -598,10 +508,7 @@ const Clientele = () => {
         }
 
         const tick = (_time: number, deltaMs: number) => {
-            if (!isInView || isHovering || reducedMotion.matches || !activeGraph || !activeWrapper || !queue.length) {
-                return
-            }
-
+            if (!isInView || isHovering || reducedMotion.matches || !activeGraph || !activeWrapper || !queue.length) { return }
             const dt = Math.min(deltaMs / 1000, 0.05)
             const speedPx = Math.max(95, activeGraph.cardWidth * SPEED_FACTOR)
 
@@ -614,24 +521,17 @@ const Clientele = () => {
                 queue.push(nextSeg)
 
                 recentEdgeKeys.push(nextSeg.edgeKey)
-                if (recentEdgeKeys.length > RECENT_EDGE_MEMORY) {
-                    recentEdgeKeys.shift()
-                }
+                if (recentEdgeKeys.length > RECENT_EDGE_MEMORY) { recentEdgeKeys.shift() }
 
                 // Flip a card adjacent to the newly entered border
                 const nextCardId = chooseAdjacentCard(nextSeg.adjacentNodeIds, activeNodeId)
-                if (nextCardId !== activeNodeId) {
-                    setActiveCard(activeWrapper, nextCardId)
-                }
+                if (nextCardId !== activeNodeId) { setActiveCard(activeWrapper, nextCardId) }
 
                 currentSeg = nextSeg
             }
 
             const tailProgress = Math.max(0, headProgress - SNAKE_LENGTH_EDGES)
-            while (queue.length > 1 && queue[0].endS < tailProgress - 0.1) {
-                queue.shift()
-            }
-
+            while (queue.length > 1 && queue[0].endS < tailProgress - 0.1) { queue.shift() }
             renderSnake()
         }
 
