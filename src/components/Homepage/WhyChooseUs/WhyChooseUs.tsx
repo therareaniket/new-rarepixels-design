@@ -26,7 +26,7 @@ const WhyChooseUs = () => {
                 { opacity: 1, scale: 1, xPercent: 0, yPercent: 0, duration: 0.5, delay: 1, stagger: 0.5,
                     scrollTrigger: {
                         trigger: ".why-choose-small-container",
-                        start: "top 40%",
+                        start: "top 60%",
                     }
                 } 
             )
@@ -57,7 +57,7 @@ const WhyChooseUs = () => {
                 <div className="hm-why-choose-us-title">
                     <h2 className="text-semibold text-[white]">Why Choose Us</h2>
 
-                    <p className="text-18 text-normal text-[#C6C6C6] w-[780px] website-subtitle-mt">Great work takes more than creative ideas. It needs original thinking, thoughtful execution, clear communication and a focus on outcomes that matter. That's what makes the difference between work that simply looks good and work that moves businesses forward.</p>
+                    <p className="text-18 text-normal text-[#C6C6C6] w-[780px] website-subtitle-mt">Great work takes more than creative ideas. It needs original thinking, thoughtful execution, clear communication and a focus on outcomes that matter. That&apos;s what makes the difference between work that simply looks good and work that moves businesses forward.</p>
                 </div>
 
                 <div className="container-sm why-choose-small-container relative ">

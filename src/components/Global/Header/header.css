@@ -82,6 +82,11 @@ header { width: 100%; background-color: rgba(242, 242, 242, 0.6); backdrop-filte
     .mm-socials, .mm-contact { width: 285px; }
 
     .mega-menu-content { padding: 0 100px; }
+    /* .mega-menu .container { padding-bottom: 80px; } */
+
+    /* .mega-menu .container { height: 100dvh; } */
+
+    .mega-menu { padding-bottom: 150px; }
 }
 
 @media (max-width: 991px) { .mega-menu-content { padding: 0; } }

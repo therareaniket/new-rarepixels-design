@@ -68,6 +68,7 @@ const AboutTeams = () => {
                                 slidesPerView={1}
                                 spaceBetween={20}
                                 speed={1000}
+                                className="abt-teams-swiper"
                                 autoplay={{ delay: 2500, disableOnInteraction: false, pauseOnMouseEnter: false, }}
                                 onSwiper={(swiper) => { swiperRef.current = swiper; setActiveIndex(swiper.activeIndex); }}
                                 onSlideChange={(swiper) => { setActiveIndex(swiper.activeIndex); }}
@@ -93,7 +94,7 @@ const AboutTeams = () => {
 
                             <div className="teams-controller w-max p-[2px] flex items-center gap-[6px] relative z-[10]" style={{ display: "flex" }} >
                                 <button
-                                    className="hover:cursor-pointer px-[14px] py-[6px] transform scale-x-[-1] leading-1 transition-all"
+                                    className="hover:cursor-pointer px-[14px] py-[6px] transform scale-x-[-1] leading-1 transition-all team-prev-btn"
                                     type="button"
                                     aria-label="previous-button"
                                     onClick={handlePrev}
@@ -109,7 +110,7 @@ const AboutTeams = () => {
                                 </button>
 
                                 <button
-                                    className="hover:cursor-pointer px-[14px] py-[6px] leading-1 transition-all"
+                                    className="hover:cursor-pointer px-[14px] py-[6px] leading-1 transition-all team-next-btn"
                                     type="button"
                                     aria-label="next-button"
                                     onClick={handleNext}
@@ -123,6 +124,25 @@ const AboutTeams = () => {
                                         <path className="arrow-hover-fill" d="M10 12L8.6 10.55L12.15 7H0V5H12.15L8.6 1.45L10 0L16 6L10 12Z" fill="black" />
                                     </svg>
                                 </button>
+                            </div>
+
+
+                            <div className="abt-teams-mobile-view hidden">
+                                {TEAM_MEMBERS.map((member) => (
+                                    <div key={member.name} className="abt-author-wrapper w-[100%] flex items-end">
+                                        <div className={`abt-author-story w-[400px] ${member.cardBg} h-[max-content]`}>
+                                            <p className="text-18 font-normal text-[white]">{member.story}</p>
+                                            <div className="teams-authorname pt-[20px] mt-[20px]">
+                                                <h3 className="h5 font-semibold text-[white]">{member.name}</h3>
+                                                <p className="text-18 font-normal text-[white]">{member.role}</p>
+                                            </div>
+                                        </div>
+
+                                        <div className="abt-author-image relative z-[-1]">
+                                            <Image className={member.class} src={member.image} alt={member.name} width={417} height={516} draggable={false} />
+                                        </div>
+                                    </div>
+                                        ))}
                             </div>
                         </div>
                     </div>

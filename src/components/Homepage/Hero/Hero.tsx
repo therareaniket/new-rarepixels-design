@@ -552,7 +552,7 @@ const Hero = () => {
 									{/* <h1 className="font-semibold h2" style={{ fontFamily: typeof window !== "undefined" && window.innerWidth < 480 ? "Arial" : undefined, }} >
   										Building Brands People Choose First.
 									</h1> */}
-									<h1 className="font-semibold h2" style={{ fontFamily: "Arial",}}>Building Brands People Choose First.</h1>
+									<h1 className="font-semibold h2" style={{ fontFamily: "Arial",}}>Building Brands People Choose First</h1>
 
 									<p className="text-18 flex flex-col gap-[18px] py-[30px] text-[#C6C6C6]">
 										<span className="font-normal">
@@ -596,7 +596,7 @@ const Hero = () => {
 									<p className="text-18 flex flex-col gap-[18px] text-[#C6C6C6]">
 										<span className="font-normal">Most brands compete for attention. The memorable ones earn it. Strategy, creativity and technology come together at RarePixels to create digital experiences that people notice, trust and remember.</span>
 
-										<span className="font-normal">Nothing off the shelf. Nothing pieced together from yesterday's ideas. Just original thinking, purposeful design and solutions built to make a difference.</span>
+										<span className="font-normal">Nothing off the shelf. Nothing pieced together from yesterday&apos;s ideas. Just original thinking, purposeful design and solutions built to make a difference.</span>
 
 										<span className="font-normal">From UI/UX and websites to apps, brand identities and social media, every project begins with a clear purpose, a deeper understanding of the audience and a fresh perspective.</span>
 									</p>

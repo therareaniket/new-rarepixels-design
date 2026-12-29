@@ -117,13 +117,17 @@ const Industries = () => {
     useEffect(() => {
         if (!root.current) return
 
-        const isBelow991 = window.innerWidth <= 991
+        const isBelow1025 = window.innerWidth <= 1025
 
-        if (isBelow991) {
+        if (isBelow1025) {
             ScrollTrigger.getAll().forEach((st) => {
                 if (st.trigger === root.current) st.kill()
             })
-            animateToIndex(0, true)
+            root.current
+                .querySelectorAll<HTMLElement>(".indust-list")
+                .forEach((card, idx) => {
+                    gsap.set(card, { xPercent: idx === 0 ? 0 : 102 })
+                })
             return
         }
 

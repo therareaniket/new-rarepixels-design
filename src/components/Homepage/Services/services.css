@@ -86,7 +86,7 @@
     height: 100%;
     object-fit: contain;
 }
-
+.serv-bg-svg { opacity: 50%; }
 
 @media (max-width: 1799px) {
     .services { position: relative; height: 220vh; }

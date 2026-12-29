@@ -10,7 +10,7 @@ const AboutWhyRarePixels = () => {
     gsap.registerPlugin(ScrollTrigger);
 
     useEffect(() => {
-        if(typeof window !== 'undefined' && window.innerWidth >= 640) {
+        if(typeof window !== 'undefined' && window.innerWidth >= 840) {
             const ctx = gsap.context(() => {
                 gsap.to('.abt-rare-tree', { '--clip': '100%', duration: 1.5, scrollTrigger: { trigger: sectionRef.current, start: 'top 60%', }, });
                 

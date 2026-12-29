@@ -138,7 +138,7 @@ const Services = () => {
             <div className="section sticky-wrapper">
                 <div className="container">
                     <div className="serv-headings text-center">
-                        <h2 className="mb-[20px]">What Businesses Need to Move Forward.</h2>
+                        <h2 className="mb-[20px]">What Businesses Need to Move Forward</h2>
                         <p className="text-18">Every business wants to earn attention, build trust and stay memorable. The approach may differ, but the goal remains the same.</p>
                         <p className="text-18">From digital experiences and brand identities to technology and social conversations, the right solutions make businesses easier to discover, understand and choose.</p>
                     </div>

@@ -45,7 +45,7 @@ const About = () => {
             <div className="container">
                 <div className="hm-abt-wrapper">
                     <div className="hm-abt-title-wrapper flex justify-between text-[white]">
-                        <h2 className="text-semibold w-[632px]">Making Brands Easier to Notice, Trust and Remember.</h2>
+                        <h2 className="text-semibold w-[632px]">Making Brands Easier to Notice, Trust and Remember</h2>
                         <p className="text-18 w-[802px] flex flex-col gap-[18px]">
                             <span className="font-normal">Great brands don&apos;t happen by chance. They grow through the right mix of strategy, creativity and technology. At RarePixels, every project is shaped by clear thinking, purposeful execution and a focus on meaningful business growth. Nothing generic. Nothing without intent.</span>
                             <span className="font-medium">Because being noticed gets attention. Being remembered earns preference.</span>

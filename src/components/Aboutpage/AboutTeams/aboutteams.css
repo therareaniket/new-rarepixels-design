@@ -153,6 +153,13 @@
     .teams-pixel-4 { display: none; }
 
     /* .teams-controller { left: 50%; transform: translateX(-50%); } */
+
+    .teams-controller, .abt-teams-swiper { display: none; }
+    .team-next-btn { display: none; }
+    .team-prev-btn { display: none; }
+
+    .abt-teams-mobile-view { display: flex; flex-direction: column; gap: 30px; }
+    .abt-teams-wrapper { margin-bottom: 0; }
 }
 
 @media (max-width: 479px) { 
