@@ -397,51 +397,47 @@ const Hero = () => {
 
 		const rafId = window.requestAnimationFrame(() => {
 			ctx = gsap.context(() => {
-				ScrollTrigger.create({
-					trigger: section,
-					start: "top top",
-					// end: "+=300%",
-					end: () => (window.innerWidth < 480 ? "+=180%" : "+=300%"),
-					pin: pinTarget,
-					pinSpacing: true,
-					anticipatePin: 1,
-					scrub: true,
-					onUpdate: (self) => {
-						const total = HERO_STAGES.length;
-						const clampedProgress = Math.min(self.progress / 0.92, 0.9999);
-						const nextIndex = Math.min(
-							total - 1,
-							Math.max(0, Math.floor(clampedProgress * total))
-						);
+ScrollTrigger.create({
+	trigger: section,
+	start: "top top",
+	end: "bottom bottom",
+	scrub: true,
+	onUpdate: (self) => {
+		const total = HERO_STAGES.length;
+		const clampedProgress = Math.min(self.progress / 0.92, 0.9999);
+		const nextIndex = Math.min(
+			total - 1,
+			Math.max(0, Math.floor(clampedProgress * total))
+		);
 
-						if (nextIndex !== currentIndexRef.current) {
-							currentIndexRef.current = nextIndex;
-							lastAnimatedStageRef.current = null;
-							const detailTargets = [subtitleRef.current, statsRef.current].filter(Boolean);
-							if (detailTargets.length) {
-								gsap.set(detailTargets, { opacity: 0, y: 40, overwrite: "auto" });
-							}
-							setActiveIndex(nextIndex);
+		if (nextIndex !== currentIndexRef.current) {
+			currentIndexRef.current = nextIndex;
+			lastAnimatedStageRef.current = null;
+			const detailTargets = [subtitleRef.current, statsRef.current].filter(Boolean);
+			if (detailTargets.length) {
+				gsap.set(detailTargets, { opacity: 0, y: 40, overwrite: "auto" });
+			}
+			setActiveIndex(nextIndex);
 
-							if (pendingSvgSwapRef.current) {
-								return;
-							}
+			if (pendingSvgSwapRef.current) {
+				return;
+			}
 
-							if (nextIndex !== svgTargetIndexRef.current) {
-								const currentlyShattered =
-									shatterOverlayRef.current?.isShattered() ?? false;
+			if (nextIndex !== svgTargetIndexRef.current) {
+				const currentlyShattered =
+					shatterOverlayRef.current?.isShattered() ?? false;
 
-								if (currentlyShattered) {
-									pendingSvgSwapRef.current = true;
-									shatterOverlayRef.current?.forceReassemble();
-								} else {
-									svgTargetIndexRef.current = nextIndex;
-									setSvgTargetIndex(nextIndex);
-								}
-							}
-						}
-					},
-				});
+				if (currentlyShattered) {
+					pendingSvgSwapRef.current = true;
+					shatterOverlayRef.current?.forceReassemble();
+				} else {
+					svgTargetIndexRef.current = nextIndex;
+					setSvgTargetIndex(nextIndex);
+				}
+			}
+		}
+	},
+});
 			}, sectionRef);
 
 			refreshTimer = window.setTimeout(syncTriggers, 250);

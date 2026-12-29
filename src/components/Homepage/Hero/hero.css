@@ -45,6 +45,24 @@
 
 .hm-hero-stats .h2{ font-weight: 900; }
 
+/* Replaces GSAP pinSpacing (+=300% desktop => 100vh + 300vh = 400vh) */
+.home-hero {
+	position: relative;
+	height: 500vh;
+	display: block; /* flex justify-content: flex-end interferes with sticky starting at top */
+}
+
+.hm-hero-sticky-inner {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+
+
 /* responsive */
 
 @media (max-width: 1799px) { 
