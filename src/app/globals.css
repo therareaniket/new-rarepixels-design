@@ -410,62 +410,38 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 .website-subtitle-mt { margin-top: 20px; }
 
 
-/* =========================================
-   Scroll Element Journey (Global)
-   ========================================= */
+.services-detail-hero-wrapper {
+  position: relative;
+  z-index: 10;
+}
 
-/* Traveling SVG wrapper — stays in normal centered hero flow on load */
 .journey-element {
   pointer-events: none;
   z-index: 5;
   will-change: transform;
 }
 
-/* Base style for all invisible CSS marker slots inside sections */
 .journey-marker {
   position: absolute;
   pointer-events: none;
-  visibility: hidden; /* Invisible, but keeps exact layout box for GSAP */
+  visibility: hidden; 
 }
 
-/* Section 1: Hero starting marker (reference only) */
-.marker-hero {
-  top: 50%;
-  left: 50%;
-  width: 400px;
-  height: 400px;
-  transform: translate(-50%, -50%);
-}
+.marker-hero { top: 50%; left: 50%; width: 400px; height: 400px; transform: translate(-50%, -50%); }
 
-/* Section 2: MultiDescription — smaller, tucked to the left */
-.marker-desc {
-  top: 25%;
-  left: 4%;
-  width: 220px;
-  height: 220px;
-}
+.marker-desc { top: 30%; left: 4%; width: 200px; height: 200px; }
 
-/* Section 3: SubServices — larger, behind the cards */
-.marker-subservices {
-  top: 50%;
-  right: -6%;
-  width: 620px;
-  height: 620px;
-  transform: translateY(-50%);
-}
+.marker-subservices { top: 50%; right: 0; width: 300px; height: 300px; transform: translateY(-50%); z-index: -1; }
 
-/* Section 4: ServicesBuildFor — medium, bottom center */
-.marker-buildfor {
-  bottom: 10%;
-  left: 50%;
-  width: 340px;
-  height: 340px;
-  transform: translateX(-50%);
-}
+.marker-buildfor { bottom: 10%; left: 10%; width: 340px; height: 340px; transform: translateX(-50%); }
 
-/* Ensure cards sit above the traveling SVG when zIndex is lower */
-.subservices-cards {
-  position: relative;
-  z-index: 10;
-}
+.marker-process { top: 50%; left: 15%; width: 400px; height: 400px; transform: translateX(-50%); }
 
+.sub-services-cards-wrapper { position: relative; z-index: 10; }
+.services-detail-hero-wrapper { position: relative; z-index: 30; }
+.services-for-sticky-track { position: relative; z-index: 1; }
+
+@media (max-width: 990px) {
+  .journey-marker { display: none; }
+  .journey-element { transform: none !important; }
+}

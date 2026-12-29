@@ -20,6 +20,7 @@ const TEAM_MEMBERS = [
         story: "At RarePixels, Bina brings together creativity, curiosity, and a sharp eye for what makes an experience meaningful. She believes great work starts by understanding the problem, asking the right questions, and finding a better way forward. Her approach blends creative thinking with purpose, shaping the vision and the culture behind RarePixels.",
         image: "https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/abt-teams/our-og-mam.png",
         cardBg: "bg-[#ED0180]",
+        class: "bina-mam-img",
     },
     {
         name: "Yogesh Patel",
@@ -27,6 +28,7 @@ const TEAM_MEMBERS = [
         story: "Yogesh brings a balance of strategic thinking, execution, and a constant drive to make things better. He believes ideas become valuable when they are thoughtfully built and made to work in the real world. From shaping solutions to pushing projects forward, he plays a key role in turning the RarePixels vision into meaningful work.",
         image: "https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/aboutpage/abt-teams/team-yp-image-resized.png",
         cardBg: "bg-[#061651]",
+        class: "yogesh-sir-img",
     },
 ];
 
@@ -82,7 +84,7 @@ const AboutTeams = () => {
                                             </div>
 
                                             <div className="abt-author-image relative z-[-1]">
-                                                <Image src={member.image} alt={member.name} width={417} height={516} draggable={false} />
+                                                <Image className={member.class} src={member.image} alt={member.name} width={417} height={516} draggable={false} />
                                             </div>
                                         </div>
                                     </SwiperSlide>

@@ -18,7 +18,16 @@
 .teams-controller button svg .arrow-hover-fill { transition: fill 0.3s ease-in-out; }
 /* .teams-controller button:hover svg .arrow-hover-fill { border: 2px solid #ed0180; } */
 /* .teams-controller button:not(:disabled):hover svg .arrow-hover-fill { fill: white; } */
+/* Align all slides to the bottom inside Swiper */
+.abt-teams-right .swiper-wrapper {
+    align-items: flex-end;
+}
 
+.abt-teams-right .swiper-slide {
+    height: auto;
+    display: flex;
+    align-items: flex-end;
+}
 
 
 /* responsive */
@@ -37,6 +46,8 @@
     .teams-controller { right: 0px; }
 
     .abt-teams-left .h1 { width: 260px; }
+
+    .yogesh-sir-img { width: 600px !important; }
 }
 
 @media (max-width: 1599px) { 

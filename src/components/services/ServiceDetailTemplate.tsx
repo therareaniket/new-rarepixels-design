@@ -1,8 +1,9 @@
 "use client";
 
+import { useMemo } from "react";
 import { ServicePageData } from "@/types/service";
 import { servicesList } from "@/data/services";
-import { useScrollElementJourney } from "@/hooks/useScrollElementJourney";
+import { useScrollElementJourney, JourneyStep } from "@/hooks/useScrollElementJourney";
 import ServicesDetailHeroSection from "./sections/template-1/hero-section/ServicesDetailHeroSection";
 import SubServicesSection from "./sections/template-1/sub-services-section/ServicesDetailSubServicesSection";
 import MultiDescriptionSection from "./sections/template-1/multi-description-section/MultiDescriptionSection";
@@ -20,12 +21,15 @@ interface ServiceDetailTemplateProps {
 }
 
 const ServiceDetailTemplate = ({ service }: ServiceDetailTemplateProps) => {
-    useScrollElementJourney(".journey-element", [
+    const journeySteps = useMemo<JourneyStep[]>(() => [
         { section: ".services-detail-hero-wrapper", marker: ".marker-hero", zIndex: 5 },
-        { section: ".service-multidescription", marker: ".marker-desc", zIndex: 2 },
-        { section: ".service-subservices", marker: ".marker-subservices", zIndex: 1 }, // behind cards
-        { section: ".service-buildfor", marker: ".marker-buildfor", zIndex: 3 },
-    ]);
+        { section: ".service-multidescription", marker: ".marker-desc", zIndex: 20 },
+        { section: ".service-subservices", marker: ".marker-subservices", zIndex: 1 },
+        { section: ".service-buildfor", marker: ".marker-buildfor", zIndex: 20 },
+        { section: ".service-process", marker: ".marker-process", zIndex: 20 },
+    ], []);
+
+    useScrollElementJourney(".journey-element", journeySteps);
 
     return (
         <main className={`service-page-${service.slug}`}>
@@ -40,7 +44,12 @@ const ServiceDetailTemplate = ({ service }: ServiceDetailTemplateProps) => {
             <div id="video-section">
                 <ServicesVideoSection data={service.servicesVideo} />
             </div>
-            <NextServicesPopup currentSlug={service.slug} services={servicesList} basePath="/services" targetId="video-section" />
+            <NextServicesPopup
+                currentSlug={service.slug}
+                services={servicesList}
+                basePath="/services"
+                targetId="video-section"
+            />
             <Faq data={service.servicesFaq} />
         </main>
     );

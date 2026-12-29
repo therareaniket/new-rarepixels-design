@@ -331,7 +331,7 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 	return (
 		<div
 			ref={trackRef}
-			className="services-process-scroll-track"
+			className="services-process-scroll-track service-process"
 			style={{ height: `calc(100vh + ${scrollDistance}px)` }}
 		>
 			<section className="services-process-section">
