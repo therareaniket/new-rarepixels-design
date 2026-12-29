@@ -12,10 +12,8 @@ export default function AboutTimeline() {
 
     // useGSAP(() => {
     //     if (typeof window === "undefined") return;
-
     //     const CARD_SLIDER_QUERY = "(max-width: 767px), (min-width: 768px) and (max-width: 1024px) and (min-height: 771px)";
     //     const DESKTOP_QUERY = "(min-width: 1025px), (min-width: 768px) and (max-width: 1024px) and (max-height: 770px)";
-
     //     const mm = gsap.matchMedia();
 
     //     mm.add(CARD_SLIDER_QUERY, () => {
@@ -288,13 +286,12 @@ export default function AboutTimeline() {
     useGSAP(() => {
         if (typeof window === "undefined") return;
 
-        // Reset stale scroll position from the previous page before ScrollTrigger measures
-        window.scrollTo({ top: 0, behavior: "instant" });
+        // ADDED: Reset stale scroll position from the previous page before ScrollTrigger initializes
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        ScrollTrigger.clearScrollMemory();
 
-        const CARD_SLIDER_QUERY =
-            "(max-width: 767px), (min-width: 768px) and (max-width: 1024px) and (min-height: 771px)";
-        const DESKTOP_QUERY =
-            "(min-width: 1025px), (min-width: 768px) and (max-width: 1024px) and (max-height: 770px)";
+        const CARD_SLIDER_QUERY = "(max-width: 767px), (min-width: 768px) and (max-width: 1024px) and (min-height: 771px)";
+        const DESKTOP_QUERY = "(min-width: 1025px), (min-width: 768px) and (max-width: 1024px) and (max-height: 770px)";
 
         const mm = gsap.matchMedia();
 
@@ -307,7 +304,6 @@ export default function AboutTimeline() {
             if (!card2025 || !card2026 || !year2024 || !year2025 || !year2026) {
                 return;
             }
-
             gsap.set([card2025, card2026], { xPercent: -120, x: 0 });
             gsap.set([year2024, year2025, year2026], { x: 0 });
 
@@ -319,6 +315,7 @@ export default function AboutTimeline() {
 
             const tl = gsap.timeline({
                 defaults: { ease: "none" },
+
                 scrollTrigger: {
                     trigger: ".timeline-section",
                     start: "top top",
@@ -333,8 +330,10 @@ export default function AboutTimeline() {
                 .to(card2025, { xPercent: 0, duration: 1 })
                 .to(year2024, { x: () => getYearEndPosition(year2024), duration: 0.8 }, "<")
                 .addLabel("second")
+
                 .to(card2026, { xPercent: 0, duration: 1 })
                 .to(year2025, { x: () => getYearEndPosition(year2025), duration: 0.8 }, "<")
+
                 .addLabel("third");
 
             tl.to({}, { duration: 0.5 });
@@ -347,187 +346,222 @@ export default function AboutTimeline() {
 
         mm.add(DESKTOP_QUERY, () => {
             const screenWidth = window.innerWidth;
-            const dotPosition =
-                screenWidth < 840 ? "400px" : screenWidth < 1200 ? "450px" : screenWidth < 1440 ? "400px" : "500px";
+            const dotPosition = screenWidth < 840 ? "400px" : screenWidth < 1200 ? "450px" : screenWidth < 1440 ? "400px" : "500px";
 
             const yearFontSize = screenWidth < 576 ? "26px" : "34px";
             const yearFontSizeActive = screenWidth < 576 ? "40px" : "64px";
-
-            const info2024 =
-                ".year-description-desktop .year-detail-info-2024 .h4, .year-description-desktop .year-detail-info-2024 .details-info-text img, .year-description-desktop .year-detail-info-2024 .details-info-text p";
-            const info2025 =
-                ".year-description-desktop .year-detail-info-2025 .h4, .year-description-desktop .year-detail-info-2025 .details-info-text img, .year-description-desktop .year-detail-info-2025 .details-info-text p";
-            const info2026 =
-                ".year-description-desktop .year-detail-info-2026 .h4, .year-description-desktop .year-detail-info-2026 .details-info-text img, .year-description-desktop .year-detail-info-2026 .details-info-text p";
-
-            gsap.set(".years-dot", {
-                right: "100%",
-                fontSize: yearFontSize,
-                color: "rgba(253, 253, 253, 0.2)",
-                opacity: 1,
-            });
+            // UPDATED: Added opacity: 1 so years always reset cleanly
+            gsap.set(".years-dot", { right: "100%", fontSize: yearFontSize, color: "rgba(253, 253, 253, 0.2)", opacity: 1 });
             gsap.set(".the-dot", { backgroundColor: "#363E5E" });
-            gsap.set([info2024, info2025, info2026], { opacity: 0, scale: 0.5 });
-
-            // 1 unit on this timeline = 1% of viewport height scrolled (total 200 = "top -200%")
-            // Default GSAP ease ("power1.out") is preserved for all year/dot tweens.
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: ".timeline-section",
-                    start: "top top",
-                    end: "top -200%",
-                    scrub: 1,
-                    invalidateOnRefresh: true,
-                },
-            });
+            // UPDATED: Included .year-description-tablet so tablet screens matching DESKTOP_QUERY start hidden too
+            gsap.set(
+                `.year-description-desktop .year-detail-info .h4, .year-description-desktop .details-info-text img, .year-description-desktop .details-info-text p, .year-description-tablet .year-detail-info .h4, .year-description-tablet .details-info-text img, .year-description-tablet .details-info-text p`,
+                { opacity: 0, scale: 0.5 }
+            );
 
             // FOR TIMELINE OF YEAR 2024
-            tl.to(
-                ".years-dot-2024",
+            gsap.to(".years-dot-2024",
                 {
                     right: dotPosition,
                     fontSize: yearFontSizeActive,
                     color: "rgba(253, 253, 253, 1)",
-                    duration: 60,
-                },
-                0
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: ".timeline-section",
+                        start: "top top",
+                        end: "top -60%",
+                        scrub: 1,
+                    }
+                }
             )
-                .to(
-                    ".years-dot-2024 .the-dot",
-                    {
-                        backgroundColor: "#ED0180",
-                        duration: 60,
-                    },
-                    0
-                )
-                .fromTo(
-                    info2024,
-                    { scale: 0.5, opacity: 0 },
-                    {
-                        scale: 1,
-                        opacity: 1,
-                        ease: "power3.out",
-                        duration: 20,
-                        immediateRender: false,
-                    },
-                    40
-                )
 
-                // FOR TIMELINE OF YEAR 2025
-                .to(
-                    ".years-dot-2025",
-                    {
-                        right: dotPosition,
-                        fontSize: yearFontSizeActive,
-                        color: "rgba(253, 253, 253, 1)",
-                        duration: 60,
-                    },
-                    70
-                )
-                .to(
-                    ".years-dot-2025 .the-dot",
-                    {
-                        backgroundColor: "#ED0180",
-                        duration: 60,
-                    },
-                    70
-                )
-                .to(
-                    ".years-dot-2024",
-                    {
-                        opacity: 0,
-                        duration: 20,
-                    },
-                    80
-                )
-                .fromTo(
-                    info2024,
-                    { scale: 1, opacity: 1 },
-                    {
-                        scale: 0.5,
-                        opacity: 0,
-                        ease: "power3.out",
-                        duration: 20,
-                        immediateRender: false,
-                    },
-                    80
-                )
-                .fromTo(
-                    info2025,
-                    { scale: 0.5, opacity: 0 },
-                    {
-                        scale: 1,
-                        opacity: 1,
-                        ease: "power3.out",
-                        duration: 20,
-                        immediateRender: false,
-                    },
-                    110
-                )
+            gsap.to(".years-dot-2024 .the-dot",
+                {
+                    backgroundColor: "#ED0180",
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: ".timeline-section",
+                        start: "top top",
+                        end: "top -60%",
+                        scrub: 1,
+                    }
+                }
+            )
 
-                // FOR TIMELINE OF YEAR 2026
-                .to(
-                    ".years-dot-2026",
-                    {
-                        right: dotPosition,
-                        fontSize: yearFontSizeActive,
-                        color: "rgba(253, 253, 253, 1)",
-                        duration: 60,
-                    },
-                    140
-                )
-                .to(
-                    ".years-dot-2026 .the-dot",
-                    {
-                        backgroundColor: "#ED0180",
-                        duration: 60,
-                    },
-                    140
-                )
-                .to(
-                    ".years-dot-2025",
-                    {
-                        opacity: 0,
-                        duration: 20,
-                    },
-                    140
-                )
-                .fromTo(
-                    info2025,
-                    { scale: 1, opacity: 1 },
-                    {
-                        scale: 0.5,
-                        opacity: 0,
-                        ease: "power3.out",
-                        duration: 20,
-                        immediateRender: false,
-                    },
-                    140
-                )
-                .fromTo(
-                    info2026,
-                    { scale: 0.5, opacity: 0 },
-                    {
-                        scale: 1,
-                        opacity: 1,
-                        ease: "power3.out",
-                        duration: 20,
-                        immediateRender: false,
-                    },
-                    180
-                );
+            gsap.fromTo(".year-detail-info-2024 .h4, .year-detail-info-2024 .details-info-text img, .year-detail-info-2024 .details-info-text p",
+                { scale: 0.5, opacity: 0 },
+                {
+                    scale: 1,
+                    opacity: 1,
+                    ease: "power3.out",
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: ".timeline-section",
+                        start: "top -40%",
+                        end: "top -60%",
+                        scrub: 1,
+                    }
+                }
+            )
 
-            return () => {
-                tl.scrollTrigger?.kill();
-                tl.kill();
-            };
+            gsap.to({}, { duration: 3 });
+
+            // FOR TIMELINE OF YEAR 2025
+            gsap.to(".years-dot-2025",
+                {
+                    right: dotPosition,
+                    fontSize: yearFontSizeActive,
+                    color: "rgba(253, 253, 253, 1)",
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: ".timeline-section",
+                        start: "top -70%",
+                        end: "top -130%",
+                        scrub: 1,
+                    }
+                }
+            )
+
+            gsap.to(".years-dot-2025 .the-dot",
+                {
+                    backgroundColor: "#ED0180",
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: ".timeline-section",
+                        start: "top -70%",
+                        end: "top -130%",
+                        scrub: 1,
+                    }
+                }
+            )
+
+            gsap.to(".years-dot-2024",
+                {
+                    opacity: 0,
+                    scrollTrigger: {
+                        trigger: ".timeline-section",
+                        start: "top -80%",
+                        end: "top -100%",
+                        scrub: 1,
+                    }
+                }
+            )
+
+            // UPDATED: Added opacity: 1 and immediateRender: false so fade-out doesn't overwrite initial opacity: 0
+            gsap.fromTo(".year-detail-info-2024 .h4, .year-detail-info-2024 .details-info-text img, .year-detail-info-2024 .details-info-text p",
+                { scale: 1, opacity: 1 },
+                {
+                    scale: 0.5,
+                    opacity: 0,
+                    ease: "power3.out",
+                    duration: 1,
+                    immediateRender: false,
+                    scrollTrigger: {
+                        trigger: ".timeline-section",
+                        start: "top -80%",
+                        end: "top -100%",
+                        scrub: 1,
+                    }
+                }
+            )
+
+            gsap.fromTo(".year-detail-info-2025 .h4, .year-detail-info-2025 .details-info-text img, .year-detail-info-2025 .details-info-text p",
+                { scale: 0.5, opacity: 0 },
+                {
+                    scale: 1,
+                    opacity: 1,
+                    ease: "power3.out",
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: ".timeline-section",
+                        start: "top -110%",
+                        end: "top -130%",
+                        scrub: 1,
+                    }
+                }
+            )
+
+            gsap.to({}, { duration: 3 });
+
+            // FOR TIMELINE OF YEAR 2026
+            gsap.to(".years-dot-2026",
+                {
+                    right: dotPosition,
+                    fontSize: yearFontSizeActive,
+                    color: "rgba(253, 253, 253, 1)",
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: ".timeline-section",
+                        start: "top -140%",
+                        end: "top -200%",
+                        scrub: 1,
+                    }
+                }
+            )
+
+            gsap.to(".years-dot-2026 .the-dot",
+                {
+                    backgroundColor: "#ED0180",
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: ".timeline-section",
+                        start: "top -140%",
+                        end: "top -200%",
+                        scrub: 1,
+                    }
+                }
+            )
+
+            gsap.to(".years-dot-2025",
+                {
+                    opacity: 0,
+                    scrollTrigger: {
+                        trigger: ".timeline-section",
+                        start: "top -140%",
+                        end: "top -160%",
+                        scrub: 1,
+                    }
+                }
+            )
+
+            // UPDATED: Added opacity: 1 and immediateRender: false so fade-out doesn't overwrite initial opacity: 0
+            gsap.fromTo(".year-detail-info-2025 .h4, .year-detail-info-2025 .details-info-text img, .year-detail-info-2025 .details-info-text p",
+                { scale: 1, opacity: 1 },
+                {
+                    scale: 0.5,
+                    opacity: 0,
+                    ease: "power3.out",
+                    duration: 1,
+                    immediateRender: false,
+                    scrollTrigger: {
+                        trigger: ".timeline-section",
+                        start: "top -140%",
+                        end: "top -160%",
+                        scrub: 1,
+                    }
+                }
+            )
+
+            gsap.fromTo(".year-detail-info-2026 .h4, .year-detail-info-2026 .details-info-text img, .year-detail-info-2026 .details-info-text p",
+                { scale: 0.5, opacity: 0 },
+                {
+                    scale: 1,
+                    opacity: 1,
+                    ease: "power3.out",
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: ".timeline-section",
+                        start: "top -180%",
+                        end: "top -200%",
+                        scrub: 1,
+                    }
+                }
+            )
         });
 
         const onLoad = () => ScrollTrigger.refresh();
         window.addEventListener("load", onLoad);
-        const timer = setTimeout(() => {
-            ScrollTrigger.refresh();
-        }, 300);
+        const timer = setTimeout(() => { ScrollTrigger.refresh(); }, 300);
 
         return () => {
             window.removeEventListener("load", onLoad);
