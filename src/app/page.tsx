@@ -21,8 +21,8 @@ export default function Home() {
             <Clientele />
             <About />
             <Services />
-            {/* <Industries /> */}
-            <WhyChooseUs />
+            <Industries />
+            {/* <WhyChooseUs /> */}
             <ProcessNew />
             <Projects />
             <LazyStatistics />
