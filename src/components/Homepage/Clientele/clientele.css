@@ -348,6 +348,7 @@
     .clientele-logo-card { width: 127px; height: 76px; }
 
     .clientele-text p { width: 80%; }
+    .snake-svg-overlay path { stroke-width: 0.9px; }
 }
 
 @media (max-width: 767px) { 

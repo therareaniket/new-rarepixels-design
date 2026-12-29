@@ -45,17 +45,11 @@
 
 .hm-hero-stats .h2{ font-weight: 900; }
 
-/* Replaces GSAP pinSpacing (+=300% desktop => 100vh + 300vh = 400vh) */
-.home-hero {
-	position: relative;
-	height: 500vh;
-	display: block; /* flex justify-content: flex-end interferes with sticky starting at top */
-}
-
+.home-hero { position: relative; height: 500vh; display: block; }
 .hm-hero-sticky-inner {
 	position: sticky;
 	top: 0;
-	height: 100vh;
+	/* height: 100vh; */
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-end;
@@ -317,6 +311,8 @@
 	.disc-wave-title { font-size: 24px;  }
 
 	.hm-hero-btm-text-left { padding-top: 0; padding-bottom: 50px; }
+
+	.home-hero { height: 400vh; }
 }
 
 @media (max-width: 400px) and (max-height: 695px) { 
