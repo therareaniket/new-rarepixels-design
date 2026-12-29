@@ -1,5 +1,8 @@
+"use client";
+
 import { ServicePageData } from "@/types/service";
 import { servicesList } from "@/data/services";
+import { useScrollElementJourney } from "@/hooks/useScrollElementJourney";
 import ServicesDetailHeroSection from "./sections/template-1/hero-section/ServicesDetailHeroSection";
 import SubServicesSection from "./sections/template-1/sub-services-section/ServicesDetailSubServicesSection";
 import MultiDescriptionSection from "./sections/template-1/multi-description-section/MultiDescriptionSection";
@@ -12,11 +15,20 @@ import DevServicesSecuritySection from "./sections/template-1/security-section-d
 import Faq from "./sections/template-1/services-faq/ServicesFaqSection";
 import NextServicesPopup from "./next-service-popup/NextServicesPopup";
 
-interface ServiceDetailTemplateProps { service: ServicePageData; }
+interface ServiceDetailTemplateProps {
+    service: ServicePageData;
+}
 
 const ServiceDetailTemplate = ({ service }: ServiceDetailTemplateProps) => {
+    useScrollElementJourney(".journey-element", [
+        { section: ".services-detail-hero-wrapper", marker: ".marker-hero", zIndex: 5 },
+        { section: ".service-multidescription", marker: ".marker-desc", zIndex: 2 },
+        { section: ".service-subservices", marker: ".marker-subservices", zIndex: 1 }, // behind cards
+        { section: ".service-buildfor", marker: ".marker-buildfor", zIndex: 3 },
+    ]);
+
     return (
-        <main>
+        <main className={`service-page-${service.slug}`}>
             <ServicesDetailHeroSection data={service.hero} />
             <MultiDescriptionSection data={service.multidescription} />
             <SubServicesSection data={service.subServices} />

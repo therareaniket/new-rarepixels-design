@@ -34,7 +34,8 @@ const ServicesVideoSection = ({ data }: ServicesVideoProps ) => {
     };
 
     return (
-        <section className="section">
+        <section className="section relative">
+			<div className="journey-marker marker-video" aria-hidden="true" />
             <div className="container">
                 <div className="ui-ux-project-wrapper flex items-center justify-between">
                     <div className="ui-ux-project-left w-[400px] flex flex-col gap-[20px]">

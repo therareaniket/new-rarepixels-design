@@ -335,6 +335,7 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 			style={{ height: `calc(100vh + ${scrollDistance}px)` }}
 		>
 			<section className="services-process-section">
+			<div className="journey-marker marker-process" aria-hidden="true" />
 				<div className="container">
 					<div className="services-process-title-text w-[1118px] text-center m-auto">
 						<h2 className="font-semibold" style={{ color: data.titleColor }}>

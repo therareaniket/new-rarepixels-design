@@ -271,8 +271,9 @@ const applyMobileSlide = (targetIndex: number, immediate = false) => {
     const cardData = [c1, c2, c3, c4];
 
     return (
-        <div ref={trackRef} className="services-for-sticky-track">
+        <div ref={trackRef} className="services-for-sticky-track service-buildfor">
             <section ref={sectionRef} className="services-for-section section bg-[#FFFFFF]">
+			<div className="journey-marker marker-buildfor" aria-hidden="true" />
                 <div className="container">
                     <div className="services-for-section-text w-[820px]">
                         <h2 className="font-semibold" style={{ color: data.titleColor }}>

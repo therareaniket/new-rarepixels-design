@@ -9,7 +9,7 @@ interface MultiDescriptionProps {
 
 const MultiDescriptionSection = ({ data }: MultiDescriptionProps) => {
     return (
-        <section>
+        <section className='relative service-multidescription'>
             <div className="container">
                 <div className='section' style={{ paddingBottom: '0' }}>
                     <div className="interface-design-text flex items-start justify-between">
@@ -36,6 +36,8 @@ const MultiDescriptionSection = ({ data }: MultiDescriptionProps) => {
                     </div>
                 </div>
             </div>
+
+            <div className="journey-marker marker-desc" aria-hidden="true" />
         </section>
     )
 }

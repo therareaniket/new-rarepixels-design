@@ -56,7 +56,8 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 	];
 
 	return (
-		<section className="section bg-[#01030D] overflow-hidden">
+		<section className="section bg-[#01030D] overflow-hidden relative">
+			<div className="journey-marker marker-model" aria-hidden="true" />
 			<div className="container">
 				<div className="services-teams-engage-title text-center w-[1084px] max-w-full m-auto">
 					<h2 className="font-semibold text-white">{data.title}</h2>
