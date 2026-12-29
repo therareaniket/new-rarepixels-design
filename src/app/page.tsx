@@ -22,7 +22,7 @@ export default function Home() {
             <About />
             <Services />
             <Industries />
-            {/* <WhyChooseUs /> */}
+            <WhyChooseUs />
             <ProcessNew />
             <Projects />
             <LazyStatistics />
