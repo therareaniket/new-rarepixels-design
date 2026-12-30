@@ -19,14 +19,14 @@ export default function UiSvg({
 
     useSvgDrawAnimation(svgRef, {
         selector: "path",
-        // drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0 : 1,
-        // drawStagger: 0,
-        // fillDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0 : 0.5,
-        // fillStagger: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0 : 0.02,
-        drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 2 : 1,
+        drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1100 ? 0 : 1,
         drawStagger: 0,
-        fillDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.25 : 0.5,
-        fillStagger: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0.05 : 0.02,
+        fillDuration: typeof window !== 'undefined' && window.innerWidth <= 1100 ? 0 : 0.5,
+        fillStagger: typeof window !== 'undefined' && window.innerWidth <= 1100 ? 0 : 0.02,
+        // drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1100 ? 2 : 1,
+        // drawStagger: 0,
+        // fillDuration: typeof window !== 'undefined' && window.innerWidth <= 1100 ? 0.25 : 0.5,
+        // fillStagger: typeof window !== 'undefined' && window.innerWidth <= 1100 ? 0.05 : 0.02,
         onComplete: onAnimationComplete,
     });
 

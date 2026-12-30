@@ -15,8 +15,8 @@ export default function SocialSvg({
 
     useSvgDrawAnimation(svgRef, {
         selector: ".social-arc",
-        // drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 0 : 0,
-        drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1000 ? 2 : 0,
+        drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1100 ? 0 : 0,
+        // drawDuration: typeof window !== 'undefined' && window.innerWidth <= 1100 ? 2 : 0,
         drawStagger: 0.025,
         onComplete: onAnimationComplete,
     });
