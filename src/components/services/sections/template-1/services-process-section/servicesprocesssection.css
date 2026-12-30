@@ -304,7 +304,7 @@
 @media (max-width: 400px) {
     .services-process-card { padding: 15px; }
     .services-process-card-wrapper { height: 575px; }
-    .services-process-card-wrapper.is-complete { height: 330px; }
+    .services-process-card-wrapper.is-complete { height: 400px; }
     .services-process-number,
     .services-process-card-text h3 { font-size: 18px; line-height: 22px; }
     .services-process-card-wrapper::after {
@@ -321,7 +321,7 @@
 
 @media (max-width: 400px) and (max-height: 680px) {
     .services-process-card-wrapper { height: calc(100vh - 165px); margin-top: 15px; }
-    .services-process-card-wrapper.is-complete { height: 350px; }
+    .services-process-card-wrapper.is-complete { height: 400px; }
     .services-process-card:nth-child(2) { top: 280px; }
     .services-process-card:nth-child(3) { top: 380px; }
     .services-process-card:nth-child(4) { top: 475px; }

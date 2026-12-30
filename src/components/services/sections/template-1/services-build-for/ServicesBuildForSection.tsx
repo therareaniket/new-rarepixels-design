@@ -13,10 +13,14 @@ interface ServicesBuildForProps {
     data: ServicesBuildForData;
 }
 
-const CARD_SIZE_CLASSES = [    "w-[340px] h-[340px]",    "w-[370px] h-[370px]",    "w-[400px] h-[400px]",    "w-[430px] h-[430px]",];
+const CARD_SIZE_CLASSES = [
+    "w-[340px] h-[340px]",
+    "w-[370px] h-[370px]",
+    "w-[400px] h-[400px]",
+    "w-[430px] h-[430px]",
+];
 
 const RIGHT_PEEK_OFFSETS = [80, 60, 40, 20];
-const LEFT_STACK_STEP = 30;
 
 const ServicesBuildForSection = ({ data }: ServicesBuildForProps) => {
     const trackRef = useRef<HTMLDivElement>(null);
@@ -43,9 +47,7 @@ const ServicesBuildForSection = ({ data }: ServicesBuildForProps) => {
         const gap = parseFloat(getComputedStyle(wrapper).columnGap || getComputedStyle(wrapper).gap || "20") || 20;
 
         const containerRect = numberContainer.getBoundingClientRect();
-        const containerPaddingLeft = parseFloat(getComputedStyle(numberContainer).paddingLeft) || 0;
         const containerPaddingRight = parseFloat(getComputedStyle(numberContainer).paddingRight) || 0;
-        const leftAnchor = containerRect.left + containerPaddingLeft;
         const rightAnchor = containerRect.right - containerPaddingRight;
 
         const sectionRect = section.getBoundingClientRect();
@@ -56,24 +58,24 @@ const ServicesBuildForSection = ({ data }: ServicesBuildForProps) => {
             return card.getBoundingClientRect().left - currentX;
         });
 
-        cards.forEach((card, idx) => {
-            let targetLeft: number;
-
+        const targetLefts = cards.map((card, idx) => {
             if (idx <= clamped) {
                 let offsetFromRight = 0;
                 for (let i = clamped; i > idx; i--) {
                     offsetFromRight += cards[i].offsetWidth + gap;
                 }
-                targetLeft = rightAnchor - offsetFromRight - card.offsetWidth;
-            } else {
-                let offsetBeyondEdge = 0;
-                for (let i = clamped + 1; i < idx; i++) {
-                    offsetBeyondEdge += cards[i].offsetWidth + gap;
-                }
-                targetLeft = hiddenRightStart + offsetBeyondEdge;
+                return rightAnchor - offsetFromRight - card.offsetWidth;
             }
 
-            const xVal = targetLeft - baseLefts[idx];
+            let offsetBeyondEdge = 0;
+            for (let i = clamped + 1; i < idx; i++) {
+                offsetBeyondEdge += cards[i].offsetWidth + gap;
+            }
+            return hiddenRightStart + offsetBeyondEdge;
+        });
+
+        cards.forEach((card, idx) => {
+            const xVal = targetLefts[idx] - baseLefts[idx];
 
             const cardProps = {
                 x: xVal,
@@ -94,13 +96,13 @@ const ServicesBuildForSection = ({ data }: ServicesBuildForProps) => {
 
         nums.forEach((numEl, idx) => {
             const isActive = idx === clamped;
-            const isInLeftStack = idx <= clamped;
+            const isShownOrPassed = idx <= clamped;
 
             const currentX = (gsap.getProperty(numEl, "x") as number) || 0;
             const baseLeft = numEl.getBoundingClientRect().left - currentX;
 
-            const targetX = isInLeftStack ? leftAnchor + idx * LEFT_STACK_STEP - baseLeft : 0;
-            const zIndex = isActive ? 20 : isInLeftStack ? 10 + idx : 4 - idx;
+            const targetX = isShownOrPassed ? targetLefts[idx] - baseLeft : 0;
+            const zIndex = isActive ? 20 : isShownOrPassed ? 10 + idx : 4 - idx;
 
             const btnProps = {
                 x: targetX,

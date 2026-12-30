@@ -17,6 +17,8 @@ interface Measurements {
 	inactiveHeight: number;
 	centerTop: number;
 	stepGap: number;
+	scaleStep: number;
+	minScale: number;
 	showDesc1OnActive?: boolean;
 	showDesc2OnActive: boolean;
 	animateDesc1?: boolean;
@@ -31,7 +33,9 @@ const getMeasurements = (): Measurements => {
 			activeHeight: 130,
 			inactiveHeight: 80,
 			centerTop: 180,
-			stepGap: 65,
+			stepGap: 60,
+			scaleStep: 0.1,
+			minScale: 0.2,
 			showDesc2OnActive: false,
 			animateDesc1: true,
 		};
@@ -40,8 +44,10 @@ const getMeasurements = (): Measurements => {
 		return {
 			activeHeight: 130,
 			inactiveHeight: 80,
-			centerTop: 150,
-			stepGap: 65,
+			centerTop: 180,
+			stepGap: 63,
+			scaleStep: 0.09,
+			minScale: 0.09,
 			showDesc2OnActive: false,
 			animateDesc1: true,
 		};
@@ -52,6 +58,8 @@ const getMeasurements = (): Measurements => {
 			inactiveHeight: 85,
 			centerTop: 180,
 			stepGap: 65,
+			scaleStep: 0.08,
+			minScale: 0.62,
 			showDesc2OnActive: false,
 			animateDesc1: true,
 		};
@@ -62,6 +70,8 @@ const getMeasurements = (): Measurements => {
 			inactiveHeight: 80,
 			centerTop: 195,
 			stepGap: 105,
+			scaleStep: 0.07,
+			minScale: 0.6,
 			showDesc1OnActive: true,
 			showDesc2OnActive: true,
 		};
@@ -72,6 +82,8 @@ const getMeasurements = (): Measurements => {
 			inactiveHeight: 115,
 			centerTop: 195,
 			stepGap: 95,
+			scaleStep: 0.07,
+			minScale: 0.1,
 			showDesc2OnActive: true,
 		};
 	}
@@ -81,6 +93,8 @@ const getMeasurements = (): Measurements => {
 			inactiveHeight: 130,
 			centerTop: 312,
 			stepGap: 95,
+			scaleStep: 0.06,
+			minScale: 0.58,
 			showDesc2OnActive: true,
 		};
 	}
@@ -90,6 +104,8 @@ const getMeasurements = (): Measurements => {
 			inactiveHeight: 115,
 			centerTop: 160,
 			stepGap: 88,
+			scaleStep: 0.06,
+			minScale: 0.58,
 			showDesc2OnActive: true,
 		};
 	}
@@ -99,6 +115,8 @@ const getMeasurements = (): Measurements => {
 			inactiveHeight: 115,
 			centerTop: 390,
 			stepGap: 88,
+			scaleStep: 0.06,
+			minScale: 0.58,
 			showDesc2OnActive: true,
 		};
 	}
@@ -108,6 +126,8 @@ const getMeasurements = (): Measurements => {
 			inactiveHeight: 115,
 			centerTop: 160,
 			stepGap: 88,
+			scaleStep: 0.06,
+			minScale: 0.58,
 			showDesc2OnActive: true,
 		};
 	}
@@ -117,6 +137,8 @@ const getMeasurements = (): Measurements => {
 			inactiveHeight: 120,
 			centerTop: 170,
 			stepGap: 100,
+			scaleStep: 0.06,
+			minScale: 0.58,
 			showDesc2OnActive: true,
 		};
 	}
@@ -126,6 +148,8 @@ const getMeasurements = (): Measurements => {
 			inactiveHeight: 130,
 			centerTop: 185,
 			stepGap: 102,
+			scaleStep: 0.06,
+			minScale: 0.58,
 			showDesc2OnActive: true,
 		};
 	}
@@ -135,6 +159,8 @@ const getMeasurements = (): Measurements => {
 			inactiveHeight: 148,
 			centerTop: 220,
 			stepGap: 120,
+			scaleStep: 0.06,
+			minScale: 0.58,
 			showDesc2OnActive: true,
 		};
 	}
@@ -144,6 +170,8 @@ const getMeasurements = (): Measurements => {
 		inactiveHeight: 148,
 		centerTop: 275,
 		stepGap: 115,
+		scaleStep: 0.06,
+		minScale: 0.58,
 		showDesc1OnActive: true,
 		showDesc2OnActive: true,
 	};
@@ -193,7 +221,7 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 			const absSlot = Math.abs(slot);
 			const isActive = slot === 0;
 
-			const scale = Math.max(0.58, 1 - absSlot * 0.06);
+			const scale = Math.max(m.minScale, 1 - absSlot * m.scaleStep);
 			const zIndex = 10 - absSlot;
 
 			let targetTop = m.centerTop;
@@ -246,116 +274,116 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 			};
 		};
 
-		const ctx = gsap.context(() => {
-			const m = getMeasurements();
+		let ctx: gsap.Context | null = null;
 
-			// Set initial state (card 1 active at slot 0, cards 2–8 stacked below)
-			setActiveCard(0);
-			wrapper.classList.remove("is-complete");
+		const initAnimation = () => {
+			ctx?.revert();
+			ctx = gsap.context(() => {
+				const m = getMeasurements();
 
-			cardEls.forEach((el, i) => {
-				const s = getSlotStyles(el, i, i, m);
-				gsap.set(el, s.cardVars);
-				if (s.numberEl) gsap.set(s.numberEl, { color: s.targetText });
-				if (s.titleEl) gsap.set(s.titleEl, { color: s.targetTitle });
-				s.descEls.forEach((p) => gsap.set(p, { color: s.targetText }));
-				if (s.desc1El) {
-					gsap.set(s.desc1El, {
-						opacity: m.animateDesc1 ? (s.isActive ? 1 : 0) : 1,
-						height: m.animateDesc1 ? (s.isActive ? "auto" : 0) : "auto",
-						marginTop: m.animateDesc1 ? (s.isActive ? 12 : 0) : undefined,
-						overflow: m.animateDesc1 ? "hidden" : "visible",
-					});
-				}
-				if (s.desc2El) {
-					gsap.set(s.desc2El, {
-						opacity: s.isActive && m.showDesc2OnActive ? 1 : 0,
-					});
-				}
-			});
-
-			const tl = gsap.timeline({
-				scrollTrigger: {
-					trigger: track,
-					start: "top top",
-					end: "bottom bottom",
-					scrub: 0.8,
-					invalidateOnRefresh: true,
-					onUpdate: (self) => {
-						const currentIdx = Math.round(self.progress * totalSteps);
-						setActiveCard(currentIdx);
-						wrapper.classList.toggle("is-complete", self.progress >= 0.99);
-					},
-				},
-			});
-
-			for (let activeIdx = 1; activeIdx < cards.length; activeIdx++) {
-				const stepLabel = `step-${activeIdx}`;
-				tl.addLabel(stepLabel);
+				setActiveCard(0);
+				wrapper.classList.remove("is-complete");
 
 				cardEls.forEach((el, i) => {
-					const slot = i - activeIdx;
-					const s = getSlotStyles(el, i, slot, m);
-
-					tl.to(
-						el,
-						{
-							...s.cardVars,
-							duration: 1,
-						},
-						stepLabel
-					);
-
-					if (s.numberEl) {
-						tl.to(
-							s.numberEl,
-							{ color: s.targetText, duration: 1, ease: "none" },
-							stepLabel
-						);
+					const s = getSlotStyles(el, i, i, m);
+					gsap.set(el, s.cardVars);
+					if (s.numberEl) gsap.set(s.numberEl, { color: s.targetText });
+					if (s.titleEl) gsap.set(s.titleEl, { color: s.targetTitle });
+					s.descEls.forEach((p) => gsap.set(p, { color: s.targetText }));
+					if (s.desc1El) {
+						gsap.set(s.desc1El, {
+							opacity: m.animateDesc1 ? (s.isActive ? 1 : 0) : 1,
+							height: m.animateDesc1 ? (s.isActive ? "auto" : 0) : "auto",
+							marginTop: m.animateDesc1 ? (s.isActive ? 12 : 0) : undefined,
+							overflow: m.animateDesc1 ? "hidden" : "visible",
+						});
 					}
-					if (s.titleEl) {
-						tl.to(
-							s.titleEl,
-							{ color: s.targetTitle, duration: 1, ease: "none" },
-							stepLabel
-						);
-					}
-					s.descEls.forEach((p) => {
-						tl.to(
-							p,
-							{ color: s.targetText, duration: 1, ease: "none" },
-							stepLabel
-						);
-					});
-					if (s.desc1El && m.animateDesc1) {
-						tl.to(
-							s.desc1El,
-							{
-								opacity: s.isActive ? 1 : 0,
-								height: s.isActive ? "auto" : 0,
-								marginTop: s.isActive ? 12 : 0,
-								duration: 0.6,
-								ease: "none",
-							},
-							stepLabel
-						);
-					}
-					if (s.desc2El && !m.animateDesc1) {
-						tl.to(
-							s.desc2El,
-							{
-								opacity: s.isActive && m.showDesc2OnActive ? 1 : 0,
-								duration: 0.6,
-								ease: "none",
-							},
-							stepLabel
-						);
+					if (s.desc2El) {
+						gsap.set(s.desc2El, {
+							opacity: s.isActive && m.showDesc2OnActive ? 1 : 0,
+						});
 					}
 				});
-			}
-		}, trackRef);
 
-		return () => ctx.revert();
+				const tl = gsap.timeline({
+					scrollTrigger: {
+						trigger: track,
+						start: "top top",
+						end: "bottom bottom",
+						scrub: 0.8,
+						invalidateOnRefresh: true,
+						onUpdate: (self) => {
+							const currentIdx = Math.round(self.progress * totalSteps);
+							setActiveCard(currentIdx);
+							wrapper.classList.toggle("is-complete", self.progress >= 0.99);
+						},
+					},
+				});
+
+				for (let activeIdx = 1; activeIdx < cards.length; activeIdx++) {
+					const stepLabel = `step-${activeIdx}`;
+					tl.addLabel(stepLabel);
+
+					cardEls.forEach((el, i) => {
+						const slot = i - activeIdx;
+						const s = getSlotStyles(el, i, slot, m);
+
+						tl.to(el, { ...s.cardVars, duration: 1 }, stepLabel);
+						if (s.numberEl) {
+							tl.to(s.numberEl, { color: s.targetText, duration: 1, ease: "none" }, stepLabel);
+						}
+						if (s.titleEl) {
+							tl.to(s.titleEl, { color: s.targetTitle, duration: 1, ease: "none" }, stepLabel);
+						}
+						s.descEls.forEach((p) => {
+							tl.to(p, { color: s.targetText, duration: 1, ease: "none" }, stepLabel);
+						});
+						if (s.desc1El && m.animateDesc1) {
+							tl.to(
+								s.desc1El,
+								{
+									opacity: s.isActive ? 1 : 0,
+									height: s.isActive ? "auto" : 0,
+									marginTop: s.isActive ? 12 : 0,
+									duration: 0.6,
+									ease: "none",
+								},
+								stepLabel
+							);
+						}
+						if (s.desc2El && !m.animateDesc1) {
+							tl.to(
+								s.desc2El,
+								{
+									opacity: s.isActive && m.showDesc2OnActive ? 1 : 0,
+									duration: 0.6,
+									ease: "none",
+								},
+								stepLabel
+							);
+						}
+					});
+				}
+			}, trackRef);
+		};
+
+		initAnimation();
+
+		let resizeTimer: ReturnType<typeof setTimeout>;
+		const handleResize = () => {
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(() => {
+				initAnimation();
+				ScrollTrigger.refresh();
+			}, 200);
+		};
+
+		window.addEventListener("resize", handleResize);
+		return () => {
+			clearTimeout(resizeTimer);
+			window.removeEventListener("resize", handleResize);
+			ctx?.revert();
+		};
 	}, [
 		cards,
 		totalSteps,
@@ -391,15 +419,9 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 					>
 						{cards.map((card, index) => {
 							const isFirst = index === 0;
-							const bgColor = isFirst
-								? card.activeBgColor || defaultActiveBg
-								: card.bgColor || defaultBg;
-							const titleColor = isFirst
-								? card.activeTitleColor || defaultActiveTitle
-								: card.titleColor || defaultTitle;
-							const textColor = isFirst
-								? card.activeTextColor || defaultActiveText
-								: card.textColor || defaultText;
+							const bgColor = isFirst ? card.activeBgColor || defaultActiveBg : card.bgColor || defaultBg;
+							const titleColor = isFirst ? card.activeTitleColor || defaultActiveTitle : card.titleColor || defaultTitle;
+							const textColor = isFirst ? card.activeTextColor || defaultActiveText : card.textColor || defaultText;
 
 							return (
 								<div
@@ -407,18 +429,12 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 									className={`services-process-card services-process-card-${index + 1} ${isFirst ? "is-active" : ""} w-[1000px] h-[250px] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]`}
 									style={{ backgroundColor: bgColor }}
 								>
-									<span className="services-process-number h3 font-semibold" style={{ color: textColor }}>
-										{card.numberText}
-									</span>
+									<span className="services-process-number h3 font-semibold" style={{ color: textColor }}> {card.numberText} </span>
 
 									<div className="services-process-card-text">
 										<h3 style={{ color: titleColor }}>{card.title}</h3>
-										<p className="h6 font-medium mt-[12px]" style={{ color: textColor }}>
-											{card.description1}
-										</p>
-										<p className="text-18 font-normal mt-[30px]" style={{ color: textColor }}>
-											{card.description2}
-										</p>
+										<p className="h6 font-medium mt-[12px]" style={{ color: textColor }}> {card.description1} </p>
+										<p className="text-18 font-normal mt-[30px]" style={{ color: textColor }}> {card.description2} </p>
 									</div>
 								</div>
 							);

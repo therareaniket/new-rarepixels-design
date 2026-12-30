@@ -31,6 +31,10 @@
 	opacity: 1;
 	transform: translateX(0);
 }
+.services-teams-enagement-model-table { opacity: 0; transition: opacity 0.8s ease 3.8s; will-change: opacity; }
+.services-teams-enagement-model-table.is-visible { opacity: 1; }
+.services-teams-engage-btm-text { opacity: 0; transition: opacity 0.8s ease 3.8s; will-change: opacity; }
+.services-teams-engage-btm-text.is-visible { opacity: 1; }
 
 .services-teams-enagement-model-table table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
 
@@ -205,13 +209,14 @@
 
 	.services-teams-engage-title { width: 100%; }
 
-	.engagement-mobile-tabs { display: flex; overflow: hidden; }
+	.engagement-model-tablet-title { display: block; margin-bottom: 25px; }
+
+	.engagement-mobile-tabs { display: flex; overflow: hidden; background-color: #19171A; border-bottom-left-radius: 12px; }
 
 	.engagement-tab-btn {
 		flex: 1 1 0;
 		/* min-width: 140px; */
 		padding: 12px 14px;
-		background: #19171A;
 		color: rgba(255, 255, 255, 0.75);
 		font-size: 14px;
 		line-height: 18px;
@@ -222,10 +227,11 @@
 		border: 1px solid transparent;
 		text-align: start;
 		vertical-align: top; overflow-wrap: anywhere;
+		border-bottom-left-radius: 12px;
 	}
 	
 
-	.engagement-tab-btn.is-active { border-color: #ED0180; color: #ffffff; }
+	.engagement-tab-btn.is-active { border-color: #ED0180; color: #ffffff; border-bottom-left-radius: 12px; background-color: black; }
 
 	.services-teams-enagement-model-table table { min-width: 0; width: 100%; display: block; table-layout: auto; }
 	.services-teams-enagement-model-table thead { display: none; }
@@ -345,6 +351,11 @@
 	.teams-pointers-title-1 { width: 105px; }
 	.teams-pointers-title-2 { width: 105px; }
 	.teams-pointers-title-3 { width: 105px; }
+
+	.services-teams-enagement-model-table { opacity: 0; transition: opacity 0.8s ease 2.2s; will-change: opacity; }
+	.services-teams-enagement-model-table.is-visible { opacity: 1; }
+	.services-teams-engage-btm-text { opacity: 0; transition: opacity 0.8s ease 2.2s; will-change: opacity; }
+	.services-teams-engage-btm-text.is-visible { opacity: 1; }
 }
 
 @media (max-width: 400px) { }

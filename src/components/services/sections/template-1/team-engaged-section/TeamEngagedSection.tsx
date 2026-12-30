@@ -109,7 +109,9 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 					</div>
 				</div>
 
-				<div className="services-teams-enagement-model-table max-w-full w-[1100px] mt-[80px] mx-auto relative z-[10]">
+				<div className={`services-teams-enagement-model-table max-w-full w-[1100px] mt-[80px] mx-auto relative z-[10] ${inView ? 'is-visible' : ''}`}>
+					<h3 className='text-[white] hidden engagement-model-tablet-title'>Engagement model</h3>
+
 					{/* Clickable Tabs (shown at 991px and below) */}
 					<div className="engagement-mobile-tabs" role="tablist">
 						{engagementRows.map((row, index) => (
@@ -156,7 +158,7 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 					</table>
 				</div>
 
-				<div className="services-teams-engage-btm-text relative z-[10]">
+				<div className={`services-teams-engage-btm-text relative z-[10] ${inView ? 'is-visible' : ''}`}>
 					<p className="text-18 font-semibold text-white w-[800px] max-w-full text-center m-auto mt-[60px]">
 						{data.bottomNote ?? 'Not sure which fits? Many clients start with a UX audit or a research sprint, then choose a model once the scope is clear.'}
 					</p>
