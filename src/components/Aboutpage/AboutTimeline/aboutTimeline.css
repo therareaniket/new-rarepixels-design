@@ -101,7 +101,7 @@
     .year-description-tablet { position: relative; display: block; }
     .year-description-tablet .year-detail-info { position: relative; z-index: 1; }
     .year-description-tablet .timeline-year-title { position: relative; background-color: #061651; }
-.year-description-tablet .year-detail-info-2025,
+    .year-description-tablet .year-detail-info-2025,
     .year-description-tablet .year-detail-info-2026 {
         background-color: #061651;
         position: absolute !important;
@@ -260,3 +260,46 @@
 @media (max-width: 374px) {  }
 
 @media (max-width: 359px) {}
+
+
+
+
+/* FIX FOR iPad Timeline Overlaping Issues in Sir  */
+
+@media (max-width: 767px), (min-width: 768px) and (max-width: 1024px) and (min-height: 771px) {
+    .abt-tl-sticky { overflow: clip; }
+
+    .year-description-tablet { will-change: auto; overflow-y: clip; padding-top: 0; margin-top: 40px; }
+
+    /* Keep every card at top: 0 and trap inner text/lines inside the card's own box */
+    .year-description-tablet .year-detail-info { margin-top: 0; overflow: hidden; isolation: isolate; contain: layout paint;}
+
+    .year-description-tablet .year-detail-info-2024 { z-index: 1; }
+
+    .year-description-tablet .year-detail-info-2025 {
+        z-index: 2;
+        top: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+    }
+
+    .year-description-tablet .year-detail-info-2026 {
+        z-index: 3;
+        top: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+    }
+
+    /* Avoid a 3rd nested compositing layer on the year span (GSAP animation stays unchanged) */
+    .year-description-tablet .timeline-year-title > span:first-child {
+        will-change: auto;
+    }
+}
+
+/* Preserve the tighter spacing on small phones while keeping top: 0 aligned */
+@media (max-width: 400px) {
+    .year-description-tablet {
+        padding-top: 0;
+        margin-top: 25px;
+    }
+}
