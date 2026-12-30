@@ -410,36 +410,30 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 .website-subtitle-mt { margin-top: 20px; }
 
 
-.services-detail-hero-wrapper {
-  position: relative;
-  z-index: 10;
-}
-
-.journey-element {
-  pointer-events: none;
-  z-index: 5;
-  will-change: transform;
-}
-
-.journey-marker {
-  position: absolute;
-  pointer-events: none;
-  visibility: hidden; 
-}
+.services-detail-hero-wrapper { position: relative; z-index: 10; }
+.journey-element { pointer-events: none; z-index: 5; will-change: transform; }
+.journey-marker { position: absolute; pointer-events: none; visibility: hidden;  }
 
 .marker-hero { top: 50%; left: 50%; width: 400px; height: 400px; transform: translate(-50%, -50%); }
 
-.marker-desc { top: 30%; left: 4%; width: 200px; height: 200px; }
+.marker-desc { top: 35%; left: 4%; width: 200px; height: 200px; z-index: -1; }
 
 .marker-subservices { top: 50%; right: 0; width: 300px; height: 300px; transform: translateY(-50%); z-index: -1; }
 
-.marker-buildfor { bottom: 10%; left: 10%; width: 340px; height: 340px; transform: translateX(-50%); }
+.marker-buildfor { top: 10%; right: 10%; width: 400px; height: 400px; z-index: -20; }
 
-.marker-process { top: 50%; left: 15%; width: 400px; height: 400px; transform: translateX(-50%); }
+.marker-process { top: 45%; left: 15%; width: 400px; height: 400px; transform: translateX(-50%); z-index: -1; }
+
+.marker-tools { right: 6%; width: 500px; height: 500px; z-index: -3; }
+.marker-model { right: 6%; width: 300px; height: 300px; top: 45%; }
+.marker-video { right: -320px; width: 250px; height: 250px; bottom: 20%; }
+.marker-security { left: 10%; width: 300px; height: 300px; top: 30%; }
 
 .sub-services-cards-wrapper { position: relative; z-index: 10; }
-.services-detail-hero-wrapper { position: relative; z-index: 30; }
-.services-for-sticky-track { position: relative; z-index: 1; }
+.services-detail-hero-wrapper { position: relative; }
+.services-for-sticky-track { position: relative; }
+
+.service-multidescription { position: relative; z-index: 10; }
 
 @media (max-width: 990px) {
   .journey-marker { display: none; }

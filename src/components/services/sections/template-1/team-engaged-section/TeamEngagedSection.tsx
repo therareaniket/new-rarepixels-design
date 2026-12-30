@@ -56,7 +56,7 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 	];
 
 	return (
-		<section className="section bg-[#01030D] overflow-hidden relative">
+		<section className="section bg-[#01030D] overflow-hidden relative service-team-model-section">
 			<div className="journey-marker marker-model" aria-hidden="true" />
 			<div className="container">
 				<div className="services-teams-engage-title text-center w-[1084px] max-w-full m-auto">
@@ -94,27 +94,9 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 						</div>
 
 						<div className="services-teams-arrow-pointers">
-							<Image
-								className="teams-pointers-arrow-1 absolute top-[194px] left-[144px]"
-								src="/services-detail/services-team-engage/services-engage-to-left-arrow.svg"
-								alt=""
-								width={328}
-								height={68}
-							/>
-							<Image
-								className="teams-pointers-arrow-2 absolute top-[188px] right-[142px]"
-								src="/services-detail/services-team-engage/services-engage-to-right-arrow.svg"
-								alt=""
-								width={328}
-								height={68}
-							/>
-							<Image
-								className="teams-pointers-arrow-3 absolute bottom-[78px] right-[545px]"
-								src="/services-detail/services-team-engage/services-engage-bot-right-arrow.svg"
-								alt=""
-								width={328}
-								height={68}
-							/>
+							<Image className="teams-pointers-arrow-1 absolute top-[194px] left-[144px]" src="/services-detail/services-team-engage/services-engage-to-left-arrow.svg" alt="" width={328} height={68} />
+							<Image className="teams-pointers-arrow-2 absolute top-[188px] right-[142px]" src="/services-detail/services-team-engage/services-engage-to-right-arrow.svg" alt="" width={328} height={68} />
+							<Image className="teams-pointers-arrow-3 absolute bottom-[78px] right-[545px]" src="/services-detail/services-team-engage/services-engage-bot-right-arrow.svg" alt="" width={328} height={68} />
 						</div>
 
 						<div className="services-teams-text-paragraphs">
@@ -131,7 +113,7 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 					</div>
 				</div>
 
-				<div className="services-teams-enagement-model-table max-w-full w-[1100px] mt-[80px] mx-auto">
+				<div className="services-teams-enagement-model-table max-w-full w-[1100px] mt-[80px] mx-auto relative z-[10]">
 					<table className="w-full">
 						<thead className="engagement-table-heading overflow-hidden">
 							<tr>
@@ -170,10 +152,9 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 					</table>
 				</div>
 
-				<div className="services-teams-engage-btm-text">
+				<div className="services-teams-engage-btm-text relative z-[10]">
 					<p className="text-18 font-semibold text-white w-[800px] max-w-full text-center m-auto mt-[60px]">
-						{data.bottomNote ??
-							'Not sure which fits? Many clients start with a UX audit or a research sprint, then choose a model once the scope is clear.'}
+						{data.bottomNote ?? 'Not sure which fits? Many clients start with a UX audit or a research sprint, then choose a model once the scope is clear.'}
 					</p>
 				</div>
 			</div>

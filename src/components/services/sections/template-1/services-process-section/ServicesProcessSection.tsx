@@ -348,7 +348,7 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 
 					<div
 						ref={wrapperRef}
-						className="services-process-card-wrapper w-[100%] flex flex-col items-center mt-[60px] h-[800px] relative"
+						className="services-process-card-wrapper w-[100%] flex flex-col items-center mt-[60px] h-[800px] relative z-[10]"
 					>
 						{cards.map((card, index) => {
 							const isFirst = index === 0;

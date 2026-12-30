@@ -61,11 +61,12 @@ const DevServicesSecuritySection = ({
 	return (
 		<section
 			ref={sectionRef}
-			className="section"
+			className="section service-security-section relative"
 			style={{ backgroundColor: data.sectionBgColor ?? "#FCFBEE" }}
 		>
+			<div className="journey-marker marker-security" aria-hidden="true" />
 			<div className="container">
-				<div className="security-dev-text-wrapper w-[768px]">
+				<div className="security-dev-text-wrapper w-[768px] relative z-[10]">
 					<h2 className="font-semibold" style={{ color: data.titleColor }}>
 						{data.title}
 					</h2>
@@ -78,7 +79,7 @@ const DevServicesSecuritySection = ({
 				</div>
 
 				<div className="security-dev-content-wrapper mt-[40px]">
-					<div className="security-dev-image-wrapper w-[1200px] h-[600px] ml-auto relative flex items-center">
+					<div className="security-dev-image-wrapper w-[1200px] h-[600px] ml-auto relative flex items-center z-[10]">
 						<Image
 							className="security-dev-image"
 							src={data.imageUrl}

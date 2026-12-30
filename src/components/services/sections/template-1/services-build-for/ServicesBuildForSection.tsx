@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ServicesBuildForData } from "@/types/service";
 import "./servicesbuildforsection.css";
+import { div } from "three/src/nodes/math/OperatorNode.js";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -286,7 +287,7 @@ const applyMobileSlide = (targetIndex: number, immediate = false) => {
 
                     <div
                         ref={wrapperRef}
-                        className="services-for-card-wrapper services-for-card-wrapper-desktop relative h-[430px] mt-[60px] flex items-end gap-[20px]"
+                        className="services-for-card-wrapper services-for-card-wrapper-desktop relative h-[430px] mt-[60px] flex items-end gap-[20px] z-[10]"
                     >
                         {cardData.map((card, idx) => (
                             <div
@@ -294,7 +295,7 @@ const applyMobileSlide = (targetIndex: number, immediate = false) => {
                                 ref={(el) => {
                                     cardRefs.current[idx] = el;
                                 }}
-                                className={`services-for-card services-for-card-${idx + 1} ${CARD_SIZE_CLASSES[idx]} rounded-[20px] p-[30px]`}
+                                className={`services-for-card services-for-card-${idx + 1} ${CARD_SIZE_CLASSES[idx]} rounded-[20px] p-[30px] relative z-[20]`}
                                 style={{ backgroundColor: card.bgColor }}
                             >
                                 <h3 className="h4 font-semibold" style={{ color: card.titleColor }}>

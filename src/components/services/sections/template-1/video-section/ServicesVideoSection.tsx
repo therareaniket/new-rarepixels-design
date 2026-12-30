@@ -34,21 +34,18 @@ const ServicesVideoSection = ({ data }: ServicesVideoProps ) => {
     };
 
     return (
-        <section className="section relative">
+        <section className="section relative services-video-section">
 			<div className="journey-marker marker-video" aria-hidden="true" />
             <div className="container">
                 <div className="ui-ux-project-wrapper flex items-center justify-between">
-                    <div className="ui-ux-project-left w-[400px] flex flex-col gap-[20px]">
+                    <div className="ui-ux-project-left relative z-[10] w-[400px] flex flex-col gap-[20px]">
                         <h2 className='font-semibold' style={{ color: data.title }}>{data.title}</h2>
                         <p className="text-18 font-normal" style={{ color: data.textColor }}>
                             {data.description}
                         </p>
                     </div>
 
-                    <div
-                        className="ui-ux-wireframe-video w-[1080px] h-[650px] rounded-[20px] overflow-hidden"
-                        style={{ position: "relative" }}
-                    >
+                    <div className="ui-ux-wireframe-video w-[1080px] h-[650px] rounded-[20px] relative z-[10] overflow-hidden" style={{ position: "relative" }} >
                         <video
                             ref={videoRef}
                             className="w-[100%] h-[100%] object-cover"

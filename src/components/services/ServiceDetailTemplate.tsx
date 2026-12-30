@@ -21,13 +21,17 @@ interface ServiceDetailTemplateProps {
 }
 
 const ServiceDetailTemplate = ({ service }: ServiceDetailTemplateProps) => {
-    const journeySteps = useMemo<JourneyStep[]>(() => [
-        { section: ".services-detail-hero-wrapper", marker: ".marker-hero", zIndex: 5 },
-        { section: ".service-multidescription", marker: ".marker-desc", zIndex: 20 },
-        { section: ".service-subservices", marker: ".marker-subservices", zIndex: 1 },
-        { section: ".service-buildfor", marker: ".marker-buildfor", zIndex: 20 },
-        { section: ".service-process", marker: ".marker-process", zIndex: 20 },
-    ], []);
+const journeySteps = useMemo<JourneyStep[]>(() => [
+    { section: ".services-detail-hero-wrapper", marker: ".marker-hero", zIndex: 5 },
+    { section: ".service-multidescription", marker: ".marker-desc", zIndex: 20 },
+    { section: ".service-subservices", marker: ".marker-subservices", zIndex: 1 },
+    { section: ".service-buildfor", marker: ".marker-buildfor", zIndex: 1 },
+    { section: ".service-process", marker: ".marker-process", zIndex: 1 },
+    { section: ".services-tools-section", marker: ".marker-tools", zIndex: 1 },
+    { section: ".service-team-model-section", marker: ".marker-model", zIndex: 1 },
+    { section: ".service-security-section", marker: ".marker-security", zIndex: 1 },
+    { section: ".services-video-section", marker: ".marker-video", zIndex: 1 },
+], []);
 
     useScrollElementJourney(".journey-element", journeySteps);
 

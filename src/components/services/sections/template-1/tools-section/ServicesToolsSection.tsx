@@ -148,7 +148,7 @@ const ServicesToolsSection = ({ data }: ServicesToolsSectionProps) => {
 	return (
 		<section
 			ref={sectionRef}
-			className={`services-tools-section relative section overflow-hidden ${isRevealed ? "is-revealed" : "" }`}
+			className={`services-tools-section relative z-[10] section overflow-hidden ${isRevealed ? "is-revealed" : "" }`}
 		>
 			<div className="journey-marker marker-tools" aria-hidden="true" />
 			<div className="services-tools-card-wrapper services-tools-card-wrapper-desktop flex flex-col relative gap-[20px]">

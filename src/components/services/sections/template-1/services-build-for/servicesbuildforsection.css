@@ -8,6 +8,8 @@
     flex-direction: column;
     justify-content: end;
     will-change: transform;
+    position: relative !important;
+    z-index: 30;
 }
 .services-for-number { border-bottom-left-radius: 10px; will-change: transform, background-color, color; }
 .services-for-number-1 { right: 125px; z-index: 4; }
@@ -16,7 +18,6 @@
 .services-for-number-4 { right: 20px; z-index: 1; }
 
 .services-for-number { font-size: 12px;line-height: 12px; }
-
 @media (min-width: 992px) {
     .services-for-sticky-track { height: calc(100vh + 4200px); }
     .services-for-section {

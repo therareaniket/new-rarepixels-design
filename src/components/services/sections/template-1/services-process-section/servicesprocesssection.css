@@ -306,7 +306,7 @@
 @media (max-width: 400px) {
     .services-process-card { padding: 15px; }
     .services-process-card-wrapper { height: 575px; }
-    .services-process-card-wrapper.is-complete { height: 370px; }
+    .services-process-card-wrapper.is-complete { height: 500px; }
     .services-process-number,
     .services-process-card-text h3 { font-size: 18px; line-height: 22px; }
     .services-process-card-wrapper::after {
