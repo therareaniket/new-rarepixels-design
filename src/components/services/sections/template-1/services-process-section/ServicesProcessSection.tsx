@@ -205,17 +205,48 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 		);
 		if (!cardEls.length) return;
 
-		const setActiveCard = (activeIndex: number) => {
+		const applyCardColors = (activeIndex: number) => {
+			cardEls.forEach((el, i) => {
+				const isActive = i === activeIndex;
+				const cardData = cards[i];
+
+				const targetBg = isActive
+					? cardData.activeBgColor || defaultActiveBg
+					: cardData.bgColor || defaultBg;
+				const targetTitle = isActive
+					? cardData.activeTitleColor || defaultActiveTitle
+					: cardData.titleColor || defaultTitle;
+				const targetText = isActive
+					? cardData.activeTextColor || defaultActiveText
+					: cardData.textColor || defaultText;
+
+				gsap.set(el, { backgroundColor: targetBg });
+
+				const numberEl = el.querySelector<HTMLElement>(".services-process-number");
+				const titleEl = el.querySelector<HTMLElement>(".services-process-card-text h3");
+				const descEls = el.querySelectorAll<HTMLElement>(".services-process-card-text p");
+
+				if (numberEl) gsap.set(numberEl, { color: targetText });
+				if (titleEl) gsap.set(titleEl, { color: targetTitle });
+				descEls.forEach((p) => gsap.set(p, { color: targetText }));
+			});
+		};
+
+		const setActiveCard = (activeIndex: number, isMobile: boolean) => {
 			cardEls.forEach((el, i) => {
 				el.classList.toggle("is-active", i === activeIndex);
 			});
+			if (isMobile) {
+				applyCardColors(activeIndex);
+			}
 		};
 
 		const getSlotStyles = (
 			el: HTMLElement,
 			index: number,
 			slot: number,
-			m: Measurements
+			m: Measurements,
+			isMobile: boolean
 		) => {
 			const cardData = cards[index];
 			const absSlot = Math.abs(slot);
@@ -254,7 +285,7 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 				top: targetTop,
 				scale,
 				height: targetHeight,
-				backgroundColor: targetBg,
+				...(isMobile ? {} : { backgroundColor: targetBg }),
 				zIndex,
 				transformOrigin: "top center",
 				xPercent: -50,
@@ -280,16 +311,19 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 			ctx?.revert();
 			ctx = gsap.context(() => {
 				const m = getMeasurements();
+				const isMobile = window.innerWidth <= 575; // change to 767 if needed
 
-				setActiveCard(0);
+				setActiveCard(0, isMobile);
 				wrapper.classList.remove("is-complete");
 
 				cardEls.forEach((el, i) => {
-					const s = getSlotStyles(el, i, i, m);
+					const s = getSlotStyles(el, i, i, m, isMobile);
 					gsap.set(el, s.cardVars);
-					if (s.numberEl) gsap.set(s.numberEl, { color: s.targetText });
-					if (s.titleEl) gsap.set(s.titleEl, { color: s.targetTitle });
-					s.descEls.forEach((p) => gsap.set(p, { color: s.targetText }));
+					if (!isMobile) {
+						if (s.numberEl) gsap.set(s.numberEl, { color: s.targetText });
+						if (s.titleEl) gsap.set(s.titleEl, { color: s.targetTitle });
+						s.descEls.forEach((p) => gsap.set(p, { color: s.targetText }));
+					}
 					if (s.desc1El) {
 						gsap.set(s.desc1El, {
 							opacity: m.animateDesc1 ? (s.isActive ? 1 : 0) : 1,
@@ -314,7 +348,7 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 						invalidateOnRefresh: true,
 						onUpdate: (self) => {
 							const currentIdx = Math.round(self.progress * totalSteps);
-							setActiveCard(currentIdx);
+							setActiveCard(currentIdx, isMobile);
 							wrapper.classList.toggle("is-complete", self.progress >= 0.99);
 						},
 					},
@@ -326,18 +360,22 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 
 					cardEls.forEach((el, i) => {
 						const slot = i - activeIdx;
-						const s = getSlotStyles(el, i, slot, m);
+						const s = getSlotStyles(el, i, slot, m, isMobile);
 
 						tl.to(el, { ...s.cardVars, duration: 1 }, stepLabel);
-						if (s.numberEl) {
-							tl.to(s.numberEl, { color: s.targetText, duration: 1, ease: "none" }, stepLabel);
+
+						if (!isMobile) {
+							if (s.numberEl) {
+								tl.to(s.numberEl, { color: s.targetText, duration: 1, ease: "none" }, stepLabel);
+							}
+							if (s.titleEl) {
+								tl.to(s.titleEl, { color: s.targetTitle, duration: 1, ease: "none" }, stepLabel);
+							}
+							s.descEls.forEach((p) => {
+								tl.to(p, { color: s.targetText, duration: 1, ease: "none" }, stepLabel);
+							});
 						}
-						if (s.titleEl) {
-							tl.to(s.titleEl, { color: s.targetTitle, duration: 1, ease: "none" }, stepLabel);
-						}
-						s.descEls.forEach((p) => {
-							tl.to(p, { color: s.targetText, duration: 1, ease: "none" }, stepLabel);
-						});
+
 						if (s.desc1El && m.animateDesc1) {
 							tl.to(
 								s.desc1El,
@@ -429,12 +467,18 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 									className={`services-process-card services-process-card-${index + 1} ${isFirst ? "is-active" : ""} w-[1000px] h-[250px] rounded-[20px] py-[30px] px-[92px] flex gap-[20px]`}
 									style={{ backgroundColor: bgColor }}
 								>
-									<span className="services-process-number h3 font-semibold" style={{ color: textColor }}> {card.numberText} </span>
+									<span className="services-process-number h3 font-semibold" style={{ color: textColor }}>
+										{card.numberText}
+									</span>
 
 									<div className="services-process-card-text">
 										<h3 style={{ color: titleColor }}>{card.title}</h3>
-										<p className="h6 font-medium mt-[12px]" style={{ color: textColor }}> {card.description1} </p>
-										<p className="text-18 font-normal mt-[30px]" style={{ color: textColor }}> {card.description2} </p>
+										<p className="h6 font-medium mt-[12px]" style={{ color: textColor }}>
+											{card.description1}
+										</p>
+										<p className="text-18 font-normal mt-[30px]" style={{ color: textColor }}>
+											{card.description2}
+										</p>
 									</div>
 								</div>
 							);

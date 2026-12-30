@@ -352,9 +352,9 @@
 	.teams-pointers-title-2 { width: 105px; }
 	.teams-pointers-title-3 { width: 105px; }
 
-	.services-teams-enagement-model-table { opacity: 0; transition: opacity 0.8s ease 2.2s; will-change: opacity; }
+	.services-teams-enagement-model-table { opacity: 0; transition: opacity 0.8s ease 2.5s; will-change: opacity; }
 	.services-teams-enagement-model-table.is-visible { opacity: 1; }
-	.services-teams-engage-btm-text { opacity: 0; transition: opacity 0.8s ease 2.2s; will-change: opacity; }
+	.services-teams-engage-btm-text { opacity: 0; transition: opacity 0.8s ease 2.5s; will-change: opacity; }
 	.services-teams-engage-btm-text.is-visible { opacity: 1; }
 }
 
