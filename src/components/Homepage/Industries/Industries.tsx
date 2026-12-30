@@ -248,7 +248,7 @@ const Industries = () => {
                                 className="indust-prev-btn hover:cursor-pointer hover:bg-white px-[14px] py-[6px] leading-1 transition-all"
                                 type="button"
                                 aria-label="previous-button"
-                                onClick={handlePrev}
+                                // onClick={handlePrev}
                                 disabled={activeIndex === 0}
                                 style={{
                                     cursor: activeIndex === 0 ? "not-allowed" : "pointer",

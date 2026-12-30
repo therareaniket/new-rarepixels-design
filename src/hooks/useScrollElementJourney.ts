@@ -11,6 +11,7 @@ export interface JourneyStep {
 	marker: string;
 	zIndex?: number;
 	rotation?: number;
+	opacity?: number; // Add optional opacity per section
 }
 
 export function useScrollElementJourney(
@@ -39,7 +40,7 @@ export function useScrollElementJourney(
 				const originalPosition = getComputedStyle(target).position;
 				gsap.set(target, {
 					position: originalPosition,
-					clearProps: "x,y,scale,rotation,zIndex,left,top,filter",
+					clearProps: "x,y,scale,rotation,zIndex,opacity,left,top,filter",
 				});
 
 				const originRect = target.getBoundingClientRect();
@@ -53,6 +54,7 @@ export function useScrollElementJourney(
 					scale: number;
 					rotation: number;
 					zIndex: number;
+					opacity: number;
 					isHold?: boolean;
 				}
 
@@ -64,6 +66,7 @@ export function useScrollElementJourney(
 					scale: number;
 					rotation: number;
 					zIndex: number;
+					opacity: number;
 				}
 
 				const keyframes: Keyframe[] = [];
@@ -78,6 +81,7 @@ export function useScrollElementJourney(
 							scale: 1,
 							rotation: step.rotation ?? 0,
 							zIndex: step.zIndex ?? 5,
+							opacity: step.opacity ?? 1,
 						});
 						return;
 					}
@@ -96,6 +100,7 @@ export function useScrollElementJourney(
 					const scale = markerRect.width / originRect.width;
 					const rotation = step.rotation ?? 0;
 					const zIndex = step.zIndex ?? 20;
+					const opacity = step.opacity ?? 1;
 
 					const isSticky =
 						step.section === ".service-buildfor" ||
@@ -117,6 +122,7 @@ export function useScrollElementJourney(
 							scale,
 							rotation,
 							zIndex,
+							opacity,
 						});
 
 						// Keyframe A: lands on marker when sticky section hits top
@@ -127,6 +133,7 @@ export function useScrollElementJourney(
 							scale,
 							rotation,
 							zIndex,
+							opacity,
 						});
 
 						// Keyframe B: locked 1:1 to marker while sticky track scrolls
@@ -138,6 +145,7 @@ export function useScrollElementJourney(
 								scale,
 								rotation,
 								zIndex,
+								opacity,
 								isHold: true,
 							});
 						}
@@ -153,6 +161,7 @@ export function useScrollElementJourney(
 							scale,
 							rotation,
 							zIndex,
+							opacity,
 						});
 					}
 				});
@@ -168,7 +177,7 @@ export function useScrollElementJourney(
 					const startAt = prev.scrollY / maxScrollY;
 					const duration = Math.max(0.001, (curr.scrollY - prev.scrollY) / maxScrollY);
 
-					// 1. Core position, scale & zIndex
+					// 1. Core position, scale, zIndex & opacity
 					masterTl.fromTo(
 						target,
 						{
@@ -177,6 +186,7 @@ export function useScrollElementJourney(
 							scale: prev.scale,
 							rotation: prev.rotation,
 							zIndex: prev.zIndex,
+							opacity: prev.opacity,
 						},
 						{
 							x: curr.x,
@@ -184,6 +194,7 @@ export function useScrollElementJourney(
 							scale: curr.scale,
 							rotation: curr.rotation,
 							zIndex: curr.zIndex,
+							opacity: curr.opacity,
 							ease: curr.isHold ? "none" : "sine.inOut",
 							duration,
 							immediateRender: i === 1,
@@ -194,11 +205,9 @@ export function useScrollElementJourney(
 					// 2. Travel polish: dynamic tilt + subtle lift only when sliding between sections
 					if (!curr.isHold) {
 						const dx = curr.x - prev.x;
-						// Tilt toward movement direction (clamped between -12deg and 12deg)
 						const tiltAmount = Math.max(-12, Math.min(12, dx * 0.025));
 						const peakScale = Math.max(prev.scale, curr.scale) * 1.06;
 
-						// Lean in & lift up during the first half of the slide
 						masterTl.to(
 							target,
 							{
@@ -210,7 +219,6 @@ export function useScrollElementJourney(
 							startAt
 						);
 
-						// Level back out & settle softly onto the marker in the second half
 						masterTl.to(
 							target,
 							{
@@ -224,7 +232,6 @@ export function useScrollElementJourney(
 					}
 				}
 
-				// Smooth rotation/velocity tilt on active mouse-wheel scroll
 				const quickTilt = gsap.quickTo(target, "rotation", {
 					duration: 0.35,
 					ease: "power2.out",
@@ -235,7 +242,7 @@ export function useScrollElementJourney(
 				masterTrigger = ScrollTrigger.create({
 					start: 0,
 					end: maxScrollY,
-					scrub: true, // Keep true so sticky hold handoff has ZERO jitter
+					scrub: true,
 					onUpdate: (self) => {
 						const scrollY = self.scroll();
 						const activeHold = holdRanges.find(
@@ -254,6 +261,7 @@ export function useScrollElementJourney(
 									scale: activeHold.scale,
 									rotation: activeHold.rotation,
 									zIndex: activeHold.zIndex,
+									opacity: activeHold.opacity,
 								});
 							}
 							return;
@@ -269,7 +277,6 @@ export function useScrollElementJourney(
 
 						masterTl?.progress(self.progress);
 
-						// Subtle extra momentum tilt based on scroll speed (only while sliding)
 						const vel = Math.max(-1800, Math.min(1800, self.getVelocity()));
 						const baseRot = Number(gsap.getProperty(target, "rotation")) || 0;
 						quickTilt(baseRot + vel * 0.0025);
@@ -288,7 +295,9 @@ export function useScrollElementJourney(
 				masterTl?.kill();
 				const target = document.querySelector(targetSelector) as HTMLElement | null;
 				if (target) {
-					gsap.set(target, { clearProps: "position,left,top,x,y,scale,rotation,zIndex,filter" });
+					gsap.set(target, {
+						clearProps: "position,left,top,x,y,scale,rotation,zIndex,opacity,filter",
+					});
 				}
 			};
 		});

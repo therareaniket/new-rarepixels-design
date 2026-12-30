@@ -12,6 +12,7 @@ interface TeamEngagedProps {
 const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 	const boxSectionRef = useRef<HTMLDivElement>(null);
 	const [inView, setInView] = useState(false);
+	const [activeTab, setActiveTab] = useState(0);
 
 	useEffect(() => {
 		const el = boxSectionRef.current;
@@ -66,12 +67,7 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 					</p>
 				</div>
 
-				<div
-					ref={boxSectionRef}
-					className={`services-teams-engaged-box-wrapper mt-[60px] w-[1540px] ${
-						inView ? 'is-visible' : ''
-					}`}
-				>
+				<div ref={boxSectionRef} className={`services-teams-engaged-box-wrapper mt-[60px] w-[1540px] ${inView ? 'is-visible' : ''}`} >
 					<div className="services-teams-engage-box-content flex items-center justify-center relative h-[740px]">
 						<div className="services-teams-boxes-wrapper w-[740px] h-[740px] relative">
 							<div className="serivces-teams-box-1 serivces-teams-box w-[400px] h-[400px] rounded-[20px] border border-[#ed0180] flex items-center justify-center p-4">
@@ -114,38 +110,46 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 				</div>
 
 				<div className="services-teams-enagement-model-table max-w-full w-[1100px] mt-[80px] mx-auto relative z-[10]">
+					{/* Clickable Tabs (shown at 991px and below) */}
+					<div className="engagement-mobile-tabs" role="tablist">
+						{engagementRows.map((row, index) => (
+							<button
+								key={row.id}
+								type="button"
+								role="tab"
+								aria-selected={activeTab === index}
+								onClick={() => setActiveTab(index)}
+								className={`engagement-tab-btn ${activeTab === index ? 'is-active' : ''}`}
+							>
+								{row.model}
+							</button>
+						))}
+					</div>
+
 					<table className="w-full">
 						<thead className="engagement-table-heading overflow-hidden">
 							<tr>
-								<th className="h6 font-medium text-white border border-[#ED0180] py-[15px] px-[30] rounded-bl-[20px]">
+								<th className="h6 font-medium text-white border border-[#ED0180] py-[15px] px-[30px] rounded-bl-[20px]">
 									{data.tableTitle1}
 								</th>
-								<th className="h6 font-medium text-white bg-[#19171A] py-[15px] px-[30]">
+								<th className="h6 font-medium text-white bg-[#19171A] py-[15px] px-[30px]">
 									{data.tableTitle2}
 								</th>
-								<th className="h6 font-medium text-white bg-[#19171A] py-[15px] px-[30]">
+								<th className="h6 font-medium text-white bg-[#19171A] py-[15px] px-[30px]">
 									{data.tableTitle3}
 								</th>
-								<th className="h6 font-medium text-white bg-[#19171A] py-[15px] px-[30]">
+								<th className="h6 font-medium text-white bg-[#19171A] py-[15px] px-[30px]">
 									{data.tableTitle4}
 								</th>
 							</tr>
 						</thead>
 						<tbody>
-							{engagementRows.map((row) => (
-								<tr key={row.id}>
-									<td className="h6 font-medium text-white px-[30px]">
-										{row.model}
-									</td>
-									<td className="text-18 font-normal text-white px-[30px]">
-										{row.bestFor}
-									</td>
-									<td className="text-18 font-normal text-white px-[30px]">
-										{row.costCertainty}
-									</td>
-									<td className="text-18 font-normal text-white px-[30px]">
-										{row.flexibility}
-									</td>
+							{engagementRows.map((row, index) => (
+								<tr key={row.id} className={activeTab === index ? 'is-active' : ''} >
+									<td className="model-card-title h6 font-medium text-white px-[30px]"> {row.model} </td>
+									<td data-label={data.tableTitle2} className="text-18 font-normal text-white px-[30px]" > {row.bestFor} </td>
+									<td data-label={data.tableTitle3} className="text-18 font-normal text-white px-[30px]" > {row.costCertainty} </td>
+									<td data-label={data.tableTitle4} className="text-18 font-normal text-white px-[30px]" > {row.flexibility} </td>
 								</tr>
 							))}
 						</tbody>

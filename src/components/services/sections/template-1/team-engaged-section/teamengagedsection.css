@@ -41,6 +41,9 @@
 .services-teams-enagement-model-table tbody tr:nth-child(2) td { padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(231, 243, 255, 0.2); }
 .services-teams-enagement-model-table tbody tr:nth-child(3) td { padding-top: 20px; padding-bottom: 20px; }
 
+/* Hide mobile tabs on desktop */
+.engagement-mobile-tabs { display: none; }
+
 /* responsive */
 
 @media (max-width: 1799px) {
@@ -172,7 +175,12 @@
 }
 
 @media (max-width: 991px) {
-	.services-teams-enagement-model-table { width: 100%; }
+	.services-teams-enagement-model-table {
+		width: 100%;
+		overflow-x: visible;
+		margin-top: 80px;
+	}
+
 	.teams-enagement-box-image { width: 390px; }
 	.services-teams-engaged-box-wrapper { margin-top: 40px; }
 	.services-teams-text-paragraphs p {
@@ -196,8 +204,54 @@
 	.services-teams-text-paragraphs p:nth-child(3) { bottom: 80px; right: 120px; }
 
 	.services-teams-engage-title { width: 100%; }
-	.services-teams-enagement-model-table { margin-top: 80px; }
-	.services-teams-enagement-model-table table { min-width: 750px; }
+
+	.engagement-mobile-tabs { display: flex; overflow: hidden; }
+
+	.engagement-tab-btn {
+		flex: 1 1 0;
+		/* min-width: 140px; */
+		padding: 12px 14px;
+		background: #19171A;
+		color: rgba(255, 255, 255, 0.75);
+		font-size: 14px;
+		line-height: 18px;
+		font-weight: 500;
+		text-align: center;
+		cursor: pointer;
+		transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+		border: 1px solid transparent;
+		text-align: start;
+		vertical-align: top; overflow-wrap: anywhere;
+	}
+	
+
+	.engagement-tab-btn.is-active { border-color: #ED0180; color: #ffffff; }
+
+	.services-teams-enagement-model-table table { min-width: 0; width: 100%; display: block; table-layout: auto; }
+	.services-teams-enagement-model-table thead { display: none; }
+	.services-teams-enagement-model-table tbody { display: block; width: 100%; }
+	.services-teams-enagement-model-table tbody tr { display: none; width: 100%; overflow: hidden; background: #0b0b12; }
+
+	.services-teams-enagement-model-table tbody tr.is-active { display: block; }
+	.services-teams-enagement-model-table tbody tr td {
+		display: block;
+		width: 100%;
+		padding: 14px 16px !important;
+		border-bottom: 1px solid rgba(231, 243, 255, 0.12) !important;
+	}
+	.services-teams-enagement-model-table tbody tr td.model-card-title { display: none; }
+	.services-teams-enagement-model-table tbody tr td:last-child { border-bottom: none !important; }
+	.services-teams-enagement-model-table tbody tr td[data-label]::before {
+		content: attr(data-label);
+		display: block;
+		font-size: 12px;
+		line-height: 16px;
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: rgba(231, 243, 255, 0.6);
+		margin-bottom: 4px;
+	}
 
 	.services-teams-engage-box-content { height: 390px; }
 	.services-teams-boxes-wrapper { width: 380px; height: 380px; }
@@ -283,7 +337,7 @@
 	.teams-pointers-title-3 { width: 100%; }
 	.services-teams-text-paragraphs p:nth-child(3) { width: 160px; bottom: 25px; right: 188px; }
 
-	.services-teams-enagement-model-table table { min-width: 850px; }
+	/* .services-teams-enagement-model-table table { min-width: 850px; } */
 }
 
 @media (max-width: 439px) {

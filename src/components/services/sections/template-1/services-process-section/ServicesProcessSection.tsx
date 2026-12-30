@@ -17,7 +17,9 @@ interface Measurements {
 	inactiveHeight: number;
 	centerTop: number;
 	stepGap: number;
+	showDesc1OnActive?: boolean;
 	showDesc2OnActive: boolean;
+	animateDesc1?: boolean;
 }
 
 const getMeasurements = (): Measurements => {
@@ -26,28 +28,41 @@ const getMeasurements = (): Measurements => {
 
 	if (w <= 400 && h <= 680) {
 		return {
-			activeHeight: 260,
-			inactiveHeight: 115,
-			centerTop: 71,
-			stepGap: 95,
-			showDesc2OnActive: true,
+			activeHeight: 130,
+			inactiveHeight: 80,
+			centerTop: 180,
+			stepGap: 65,
+			showDesc2OnActive: false,
+			animateDesc1: true,
+		};
+	}
+	if (w <= 400 && h >= 680) {
+		return {
+			activeHeight: 130,
+			inactiveHeight: 80,
+			centerTop: 150,
+			stepGap: 65,
+			showDesc2OnActive: false,
+			animateDesc1: true,
 		};
 	}
 	if (w <= 575) {
 		return {
-			activeHeight: 260,
-			inactiveHeight: 115,
+			activeHeight: 150,
+			inactiveHeight: 85,
 			centerTop: 180,
-			stepGap: 95,
-			showDesc2OnActive: true,
+			stepGap: 65,
+			showDesc2OnActive: false,
+			animateDesc1: true,
 		};
 	}
 	if (w <= 639) {
 		return {
-			activeHeight: 260,
-			inactiveHeight: 115,
+			activeHeight: 180,
+			inactiveHeight: 80,
 			centerTop: 195,
 			stepGap: 105,
+			showDesc1OnActive: true,
 			showDesc2OnActive: true,
 		};
 	}
@@ -129,6 +144,7 @@ const getMeasurements = (): Measurements => {
 		inactiveHeight: 148,
 		centerTop: 275,
 		stepGap: 115,
+		showDesc1OnActive: true,
 		showDesc2OnActive: true,
 	};
 };
@@ -203,6 +219,7 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 			const numberEl = el.querySelector<HTMLElement>(".services-process-number");
 			const titleEl = el.querySelector<HTMLElement>(".services-process-card-text h3");
 			const descEls = el.querySelectorAll<HTMLElement>(".services-process-card-text p");
+			const desc1El = el.querySelector<HTMLElement>(".services-process-card-text .h6");
 			const desc2El = el.querySelector<HTMLElement>(".services-process-card-text .text-18");
 
 			const cardVars: gsap.TweenVars = {
@@ -221,6 +238,7 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 				numberEl,
 				titleEl,
 				descEls,
+				desc1El,
 				desc2El,
 				targetTitle,
 				targetText,
@@ -241,6 +259,14 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 				if (s.numberEl) gsap.set(s.numberEl, { color: s.targetText });
 				if (s.titleEl) gsap.set(s.titleEl, { color: s.targetTitle });
 				s.descEls.forEach((p) => gsap.set(p, { color: s.targetText }));
+				if (s.desc1El) {
+					gsap.set(s.desc1El, {
+						opacity: m.animateDesc1 ? (s.isActive ? 1 : 0) : 1,
+						height: m.animateDesc1 ? (s.isActive ? "auto" : 0) : "auto",
+						marginTop: m.animateDesc1 ? (s.isActive ? 12 : 0) : undefined,
+						overflow: m.animateDesc1 ? "hidden" : "visible",
+					});
+				}
 				if (s.desc2El) {
 					gsap.set(s.desc2El, {
 						opacity: s.isActive && m.showDesc2OnActive ? 1 : 0,
@@ -301,7 +327,20 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 							stepLabel
 						);
 					});
-					if (s.desc2El) {
+					if (s.desc1El && m.animateDesc1) {
+						tl.to(
+							s.desc1El,
+							{
+								opacity: s.isActive ? 1 : 0,
+								height: s.isActive ? "auto" : 0,
+								marginTop: s.isActive ? 12 : 0,
+								duration: 0.6,
+								ease: "none",
+							},
+							stepLabel
+						);
+					}
+					if (s.desc2El && !m.animateDesc1) {
 						tl.to(
 							s.desc2El,
 							{
@@ -335,7 +374,7 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 			style={{ height: `calc(100vh + ${scrollDistance}px)` }}
 		>
 			<section className="services-process-section">
-			<div className="journey-marker marker-process" aria-hidden="true" />
+				<div className="journey-marker marker-process" aria-hidden="true" />
 				<div className="container">
 					<div className="services-process-title-text w-[1118px] text-center m-auto">
 						<h2 className="font-semibold" style={{ color: data.titleColor }}>

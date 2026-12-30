@@ -179,11 +179,7 @@ const SubServicesSection = ({ data }: SubServicesSectionProps) => {
 					</div>
 
 					{/* Row 2 (3 cards) */}
-					<div
-						ref={row2Ref}
-						className={`sub-services-card-row sub-services-card-row-2 flex gap-[20px] ${row2Visible ? "is-visible" : ""
-							}`}
-					>
+					<div ref={row2Ref} className={`sub-services-card-row sub-services-card-row-2 flex gap-[20px] ${row2Visible ? "is-visible" : "" }`} >
 						<div
 							className="sub-services-card sub-services-card-3 rounded-[20px] rounded-tl-[60px] p-[30px]"
 							style={{ backgroundColor: c3.bgColor }}
