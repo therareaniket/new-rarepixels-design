@@ -14,10 +14,10 @@ interface NextServicePopupProps {
 }
 
 const nextServiceImages: Record<string, string> = {
-    "brand-identity": "/services-detail/next-services/new-brand-img-2.png",
-    "social-media-management": "/services-detail/next-services/new-social-img-2.png",
-    "ui-ux-design": "/services-detail/next-services/new-ui-ux-img-2.png",
-    "web-development": "/services-detail/next-services/new-development-img-2.png",
+    "brand-identity": "https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-detailed/next-services/new-brand-img-2.png",
+    "social-media-management": "https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-detailed/next-services/new-social-img-2.png",
+    "ui-ux-design": "https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-detailed/next-services/new-ui-ux-img-2.png",
+    "web-development": "https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-detailed/next-services/new-development-img-2.png",
 };
 
 export default function NextServicesPopup({

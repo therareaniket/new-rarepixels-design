@@ -90,9 +90,9 @@ const TeamEngageSection = ({ data }: TeamEngagedProps) => {
 						</div>
 
 						<div className="services-teams-arrow-pointers">
-							<Image className="teams-pointers-arrow-1 absolute top-[194px] left-[144px]" src="/services-detail/services-team-engage/services-engage-to-left-arrow.svg" alt="" width={328} height={68} />
-							<Image className="teams-pointers-arrow-2 absolute top-[188px] right-[142px]" src="/services-detail/services-team-engage/services-engage-to-right-arrow.svg" alt="" width={328} height={68} />
-							<Image className="teams-pointers-arrow-3 absolute bottom-[78px] right-[545px]" src="/services-detail/services-team-engage/services-engage-bot-right-arrow.svg" alt="" width={328} height={68} />
+							<Image className="teams-pointers-arrow-1 absolute top-[194px] left-[144px]" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-detailed/services-team-engage/services-engage-to-left-arrow.svg" alt="" width={328} height={68} />
+							<Image className="teams-pointers-arrow-2 absolute top-[188px] right-[142px]" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-detailed/services-team-engage/services-engage-to-right-arrow.svg" alt="" width={328} height={68} />
+							<Image className="teams-pointers-arrow-3 absolute bottom-[78px] right-[545px]" src="https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-detailed/services-team-engage/services-engage-bot-right-arrow.svg" alt="" width={328} height={68} />
 						</div>
 
 						<div className="services-teams-text-paragraphs">

@@ -11,70 +11,44 @@ const CDN_URL = "https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev";
 const WhyChooseUs = () => {
 
     gsap.registerPlugin(ScrollTrigger);
-
+    
     useLayoutEffect(() => {
-        const ctx = gsap.context(() => {
-            if (typeof window !== 'undefined' && window.innerWidth >= 1024 && window.innerHeight <= 800) {
-                gsap.set(".why-pointer-1", { xPercent: 50, yPercent: 50 });
-                gsap.set(".why-pointer-2", { xPercent: 50, yPercent: -50 });
-                gsap.set(".why-pointer-3", { xPercent: -50, yPercent: 50 });
-                gsap.set(".why-pointer-4", { xPercent: -50, yPercent: 0 });
-                gsap.set(".why-pointer-5", { xPercent: -50, yPercent: -50 });
+        if(typeof window !== 'undefined' && window.innerWidth >= 1024 && window.innerHeight <= 800) {
 
-                gsap.fromTo(
-                    ".why-pointer",
-                    { opacity: 0, scale: 0.5 },
-                    {
-                        opacity: 1,
-                        scale: 1,
-                        xPercent: 0,
-                        yPercent: 0,
-                        duration: 0.5,
-                        delay: 1,
-                        stagger: 0.5,
-                        scrollTrigger: {
-                            trigger: ".why-choose-small-container",
-                            start: "top 60%",
-                        },
-                    }
-                );
-            } else {
-                gsap.fromTo(
-                    ".why-pointer",
-                    { opacity: 0, scale: 0.5, y: 100 },
-                    {
-                        opacity: 1,
-                        scale: 1,
-                        y: 0,
-                        duration: 0.8,
-                        delay: 0.3,
-                        stagger: 0.5,
-                        scrollTrigger: {
-                            trigger: ".hm-why-choose-us-pointers",
-                            start: "top 60%",
-                        },
-                    }
-                );
-            }
-
-            const handStart = typeof window !== 'undefined' && window.innerWidth <= 991 ? "top 75%" : "top 40%";
-
-            gsap.fromTo(
-                ".why-choose-us-hand-img",
-                { opacity: 0, scale: 0 },
-                {
-                    opacity: 1,
-                    scale: 1,
-                    duration: 1,
+            gsap.set(".why-pointer-1", { xPercent: 50, yPercent: 50 } )
+            gsap.set(".why-pointer-2", { xPercent: 50, yPercent: -50 } )
+            gsap.set(".why-pointer-3", { xPercent: -50, yPercent: 50 } )
+            gsap.set(".why-pointer-4", { xPercent: -50, yPercent: 0 } )
+            gsap.set(".why-pointer-5", { xPercent: -50, yPercent: -50 } )
+            
+            gsap.fromTo(".why-pointer", 
+                { opacity: 0, scale: 0.5, }, 
+                { opacity: 1, scale: 1, xPercent: 0, yPercent: 0, duration: 0.5, delay: 1, stagger: 0.5,
                     scrollTrigger: {
                         trigger: ".why-choose-small-container",
-                        start: handStart,
-                    },
-                }
-            );
-        });
-
-        return () => ctx.revert();
+                        start: "top 60%",
+                    }
+                } 
+            )
+        } 
+        else {
+            gsap.fromTo(".why-pointer", 
+                { opacity: 0, scale: 0.5, y: 100 }, 
+                { opacity: 1, scale: 1, y: 0, duration: 0.8, delay: 0.3, stagger: 0.5,
+                    scrollTrigger: {
+                        trigger: ".hm-why-choose-us-pointers",
+                        start: "top 60%",
+                    }
+                } 
+            )
+        }
+ 
+        gsap.fromTo(".why-choose-us-hand-img", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 1,
+            scrollTrigger: {
+                trigger: ".why-choose-small-container",
+                start: typeof window !== 'undefined' && window.innerWidth <= 991 ? "top 60%" : "top 40%",
+            }}
+        );
     }, []);
 
     return (

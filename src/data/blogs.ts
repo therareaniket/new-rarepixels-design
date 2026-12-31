@@ -9,7 +9,7 @@ export const blogs: Blog[] = [
         {
         title: "Why Do We Trust Some Websites Within 5 Seconds?",
         href: "/Blog/why-people-trust-some-websites",
-        image: "/blog-image/why-do-we-trust-some-websites-within-5-seconds-but-doubt-others-instantly.webp",
+        image: "https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/insights-image-set/why-do-we-trust-some-websites-within-5-seconds-but-doubt-others-instantly.webp",
         category: "UI/UX",
     },
     {
