@@ -157,7 +157,7 @@ const Services = () => {
                             <div className="card-subtitles relative z-[2] mt-[30px]">
                                 <p className="text-18">People don&apos;t abandon products. They abandon experiences that feel difficult to understand.</p>
 
-                                <p className="text-18 mt-[10px]">We design interfaces that simplify decisions, remove friction, and help users move from curiosity to confidence without second-guessing their next step.</p>
+                                <p className="text-18 mt-[10px]">Thoughtful design simplifies decisions, removes friction, and creates intuitive journeys from curiosity to confidence.</p>
                             </div>
 
                             <div className="serv-bg-svg absolute inset-0 m-auto z-[1] w-[300px] h-[300px] flex items-center justify-center pointer-events-none">
@@ -177,7 +177,7 @@ const Services = () => {
 
                             <div className="card-subtitles relative z-[2] mt-[30px]">
                                 <p className="text-18">Growth shouldn&apos;t be limited by the technology behind it.</p>
-                                <p className="text-18 mt-[10px]">We build websites and applications that are reliable, scalable, and ready for the opportunities, challenges, and ambitions that come with business growth.</p>
+                                <p className="text-18 mt-[10px]">Reliable websites and applications improve performance, streamline operations, and prepare digital products for new opportunities and business challenges.</p>
                             </div>
 
                             <div className="serv-bg-svg absolute inset-0 m-auto z-[1] w-[300px] h-[300px] flex items-center justify-center pointer-events-none">
@@ -197,7 +197,7 @@ const Services = () => {
 
                             <div className="card-subtitles relative z-[2] mt-[30px]">
                                 <p className="text-18">People form opinions long before they become customers.</p>
-                                <p className="text-18 mt-[10px]">We create brand identities that communicate credibility, consistency, and confidence from the very first interaction, helping businesses leave a stronger and more lasting impression.</p>
+                                <p className="text-18 mt-[10px]">Distinctive brand identities communicate credibility, consistency and confidence from the very first interaction, creating a stronger impression that lasts.</p>
                             </div>
 
                             <div className="serv-bg-svg absolute inset-0 m-auto z-[1] w-[300px] h-[300px] flex items-center justify-center pointer-events-none">
@@ -216,8 +216,8 @@ const Services = () => {
                             </div>
 
                             <div className="card-subtitles relative z-[2] mt-[30px]">
-                                <p className="text-18">Being visible is easy. Staying worth remembering is not.</p>
-                                <p className="text-18 mt-[10px]">We help brands show up with clarity and consistency, turning everyday interactions into stronger recall, deeper trust, and lasting relevance.</p>
+                                <p className="text-18">Being visible is easy. Staying relevant takes intention.</p>
+                                <p className="text-18 mt-[10px]">Content strategies aligned with brand voice, audience behaviour, and platforms drive meaningful conversations and lasting brand recall.</p>
                             </div>
 
                             <div className="serv-bg-svg absolute inset-0 m-auto z-[1] w-[300px] h-[300px] flex items-center justify-center pointer-events-none">

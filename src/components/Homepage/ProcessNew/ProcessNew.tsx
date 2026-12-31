@@ -72,7 +72,7 @@ const ProcessNew = () => {
                                         </svg>
                                     </h3>
 
-                                    <p className="text-18 mb-[10px]">Every meaningful solution begins with understanding.</p>
+                                    <p className="text-18 mb-[10px] font-semibold">Every meaningful solution begins with understanding.</p>
                                     
                                     <p className="text-18">A deep understanding of the business, its users, and the challenges standing in the way of growth sets the foundation. The better the questions, the better the outcome.</p>
                                 </div>
@@ -107,7 +107,7 @@ const ProcessNew = () => {
                                         </svg>
                                     </h3>
 
-                                    <p className="text-18 mb-[10px]">Direction creates momentum.</p>
+                                    <p className="text-18 mb-[10px] font-semibold">Direction creates momentum.</p>
                                     
                                     <p className="text-18">Ideas become impactful when backed by clarity. Research, insights, and business goals come together to build a roadmap that gives every decision a purpose.</p>
                                 </div>
@@ -168,7 +168,7 @@ const ProcessNew = () => {
                                         </svg>
                                     </h3>
 
-                                    <p className="text-18 mb-[10px]">Creativity with intention.</p>
+                                    <p className="text-18 mb-[10px] font-semibold">Creativity with intention.</p>
                                     
                                     <p className="text-18">Experiences, identities, and interactions designed to feel intuitive, leave an impression, and make a brand impossible to overlook.</p>
                                 </div>
@@ -211,7 +211,7 @@ const ProcessNew = () => {
                                         </svg>
                                     </h3>
 
-                                    <p className="text-18 mb-[10px]">Built for the real world.</p>
+                                    <p className="text-18 mb-[10px] font-semibold">Built for the real world.</p>
                                     
                                     <p className="text-18">From websites to digital products, scalable and reliable solutions are developed to perform long after launch.</p>
                                 </div>
@@ -255,7 +255,7 @@ const ProcessNew = () => {
                                         </svg>
                                     </h3>
 
-                                    <p className="text-18 mb-[10px]">The details shape the experience.</p>
+                                    <p className="text-18 mb-[10px] font-semibold">The details shape the experience.</p>
                                     
                                     <p className="text-18">Every interaction goes through testing, improvement, and fine-tuning because the smallest refinements often make the biggest difference.</p>
                                 </div>
@@ -290,7 +290,7 @@ const ProcessNew = () => {
                                         </svg>
                                     </h3>
 
-                                    <p className="text-18 mb-[10px]">Launch is where the journey expands.</p>
+                                    <p className="text-18 mb-[10px] font-semibold">Launch is where the journey expands.</p>
                                     
                                     <p className="text-18">Every solution is delivered with precision, with continued focus on growth and lasting value as business needs evolve.</p>
                                 </div>

@@ -348,8 +348,8 @@ const ServicesSection = () => {
 									<div className="services-ui-ux-text services-text-pointers">
 										<h2 className="font-semibold">UI/UX Design Services</h2>
 										<p className="font-normal text-18 flex flex-col gap-[18px] mt-[20px] w-[602px]">
-											<span>We design digital experiences around real people and real needs. From the first click to the final conversion, every screen, interaction, and detail has a purpose. No borrowed templates. No design for the sake of aesthetics. Just thoughtful, user-led design that makes complex things simpler, products easier to use, and businesses easier to choose.</span>
-											<span>From research and experience strategy to pixel-perfect interfaces, we turn user insights into experiences that look right, feel natural, and work beautifully.</span>
+											<span>Digital experiences should feel simple, intuitive and purposeful. From the first click to the final conversion, every screen and interaction should help users move forward without confusion. No borrowed templates or design without direction. Just thoughtful experiences that make products easier to use and businesses easier to connect with.</span>
+											<span>Research, strategy and visual design come together to turn user insights into meaningful digital journeys. The result is an experience that feels natural, looks distinctive and works smoothly across every touchpoint.</span>
 										</p>
 										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
 											<Link href="#" title="Experience Strategy & Research" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Experience Strategy & Research</Link>
@@ -365,8 +365,8 @@ const ServicesSection = () => {
 									<div className="services-web-development-text services-text-pointers">
 										<h2 className="font-semibold">Web & App Development</h2>
 										<p className="font-normal text-18 flex flex-col gap-[18px] mt-[20px] w-[602px]">
-											<span>We turn ideas into reliable digital products that do more than look good. From high-performing websites to feature-rich apps, we build digital experiences that are fast, functional, and made around real business needs.</span>
-											<span>Every line of code has a purpose. Every feature solves a problem. And every product is built with the flexibility to evolve as your business grows.</span>
+											<span>Digital products should do more than look good. They should solve real problems, simplify everyday tasks and create better ways for businesses to operate. From high-performing websites to feature-rich applications, every solution is built for speed, functionality and a seamless user experience.</span>
+											<span>Every line of code serves a purpose. Every feature adds value. And every product is developed with the flexibility to adapt, scale and keep pace with changing business needs.</span>
 										</p>
 										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
 											<Link href="#" title="Web & Platform Engineering" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Web Engineering</Link>

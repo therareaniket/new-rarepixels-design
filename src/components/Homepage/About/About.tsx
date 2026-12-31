@@ -79,7 +79,7 @@ const About = () => {
                                     <h3 className="h6 font-semibold text-[#ED0180]">Technology Built For Growth</h3>
 
                                     <p className="text-18 font-normal flex flex-col gap-[18px] mt-[10px] ">
-                                        <span>Technology should support ambition, not limit it.</span>
+                                        <span>Technology must support ambition, not limit it.</span>
                                         <span>From websites to digital products, every solution is built for reliable performance, practical functionality and the flexibility to grow with changing business needs.</span>
                                     </p>
                                 </div>
@@ -92,8 +92,8 @@ const About = () => {
                                     <h3 className="h6 font-semibold text-[#ED0180]">Creativity With Direction</h3>
 
                                     <p className="text-18 font-normal flex flex-col gap-[18px] mt-[10px] ">
-                                        <span>Creativity makes an impact when there&spos;s a reason behind it.</span>
-                                        <span>Visuals and digital experiences guided by strategy create more than attention. They create meaningful connections and stronger business outcomes.</span>
+                                        <span>Creativity Makes an Impact with Purpose.</span>
+                                        <span>Ideas, visuals and digital experiences guided by strategy create more than attention. They create meaningful connections and stronger business outcomes.</span>
                                     </p>
                                 </div>
                             </div>
