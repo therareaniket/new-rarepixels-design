@@ -68,7 +68,7 @@
 	.services-teams-text-paragraphs p:nth-child(2) { right: -45px; }
 	.services-teams-text-paragraphs p:nth-child(3) { right: 100px; bottom: -35px; }
 
-	.services-teams-enagement-model-table { width: 1050; margin-top: 120px; }
+	.services-teams-enagement-model-table { width: 1050px; margin-top: 120px; }
 	.services-teams-enagement-model-table th.h5 { padding: 20px 20px; }
 	.services-teams-enagement-model-table tbody tr:first-child td { padding: 40px 20px 20px; }
 	.services-teams-enagement-model-table tbody tr:nth-child(2) td { padding: 20px; }
@@ -180,13 +180,7 @@
 }
 
 @media (max-width: 991px) {
-	.services-teams-enagement-model-table {
-		width: 100%;
-		overflow-x: visible;
-		margin-top: 50px;
-		border-top: 1px solid rgba(215, 212, 216, 0.3);
-		padding-top: 30px;
-	}
+	.services-teams-enagement-model-table { width: 100%; overflow-x: visible; margin-top: 50px; border-top: 1px solid rgba(215, 212, 216, 0.3); padding-top: 30px; }
 
 	.teams-enagement-box-image { width: 390px; }
 	.services-teams-engaged-box-wrapper { margin-top: 40px; }
@@ -211,28 +205,26 @@
 	.services-teams-text-paragraphs p:nth-child(3) { bottom: 80px; right: 120px; }
 
 	.services-teams-engage-title { width: 100%; }
-
 	.engagement-model-tablet-title { display: block; margin-bottom: 25px; }
-
-	.engagement-mobile-tabs { display: flex; overflow: hidden; background-color: #19171A; border-bottom-left-radius: 12px; }
+	.engagement-mobile-tabs { display: flex; align-items: stretch; overflow: hidden; background-color: #19171A; border-bottom-left-radius: 12px; }
 
 	.engagement-tab-btn {
 		flex: 1 1 0;
-		/* min-width: 140px; */
+		display: flex;
+		align-items: flex-start;
+		justify-content: flex-start;
 		padding: 12px 14px;
 		color: rgba(255, 255, 255, 0.75);
 		font-size: 14px;
 		line-height: 18px;
 		font-weight: 500;
-		text-align: center;
+		text-align: left;
 		cursor: pointer;
 		transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
 		border: 1px solid transparent;
-		text-align: start;
-		vertical-align: top; overflow-wrap: anywhere;
+		overflow-wrap: break-word;
 		border-bottom-left-radius: 12px;
 	}
-	
 
 	.engagement-tab-btn.is-active { border-color: #ED0180; color: #ffffff; border-bottom-left-radius: 12px; background-color: black; }
 

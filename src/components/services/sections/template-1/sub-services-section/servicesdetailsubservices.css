@@ -17,20 +17,6 @@
 .sub-services-card-2, .sub-services-card-4, .sub-services-card-7 { position: relative; z-index: 2; }
 .sub-services-card-5 { position: relative; z-index: 1; }
 
-/* @keyframes subServicesSlideFromLeft {
-  0% { transform: translate3d(-110px, 0, 0); opacity: 0; }
-  45% { opacity: 1; }
-  100% { transform: translate3d(0, 0, 0); opacity: 1; }
-}
-
-@keyframes subServicesSlideFromBehind {
-  0% { transform: translate3d(-50%, 0, 0); opacity: 0; }
-  40% { opacity: 1; }
-  100% { transform: translate3d(0, 0, 0); opacity: 1; }
-} */
-
-/* .sub-services-section .sub-services-card { opacity: 0; will-change: transform, opacity; backface-visibility: hidden; } */
-
 .sub-services-card-row.is-visible .sub-services-card-1,
 .sub-services-card-row.is-visible .sub-services-card-3,
 .sub-services-card-row.is-visible .sub-services-card-6 {
@@ -190,6 +176,7 @@
   .sub-services-card-2, .sub-services-card-3, .sub-services-card-4, .sub-services-card-5, .sub-services-card-6 { width: 107px; }
   .sub-services-card-1, .sub-services-card-7 { width: 220px; }
   .sub-services-card-1-text { padding-left: 35px; }
+  .sub-services-card-1-text h3 { width: 210px; }
 }
 
 

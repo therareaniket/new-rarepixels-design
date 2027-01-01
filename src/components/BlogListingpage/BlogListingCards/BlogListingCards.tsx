@@ -35,6 +35,7 @@ const BlogListingCards = () => {
 	const phaseRef = useRef<DockPhase>("open");
 	const resetTimerRef = useRef<number | null>(null);
 	const scrollListenerRef = useRef<(() => void) | null>(null);
+	const activeTweenRef = useRef<gsap.core.Tween | null>(null);
 
 	const filteredBlogs = useMemo(
 		() => (selectedCategory === "All" ? blogs : blogs.filter((b) => b.category === selectedCategory)),
@@ -42,11 +43,21 @@ const BlogListingCards = () => {
 	);
 
 	const getRightOffset = useCallback((el: HTMLDivElement) => {
+		const prevX = (gsap.getProperty(el, "x") as number) || 0;
 		const rect = el.getBoundingClientRect();
-		const width = rect.width || el.offsetWidth;
-		const currentX = (gsap.getProperty(el, "x") as number) || 0;
-		const baseLeft = rect.left - currentX;
+		const width = el.offsetWidth || rect.width;
+		const baseLeft = rect.left - prevX;
 		return Math.max(0, window.innerWidth - width - RIGHT_EDGE_PADDING - baseLeft);
+	}, []);
+
+	const killActiveTween = useCallback(() => {
+		if (activeTweenRef.current) {
+			activeTweenRef.current.kill();
+			activeTweenRef.current = null;
+		}
+		if (tabWrapperRef.current) {
+			gsap.killTweensOf(tabWrapperRef.current);
+		}
 	}, []);
 
 	const setPhase = useCallback((phase: DockPhase) => {
@@ -57,37 +68,55 @@ const BlogListingCards = () => {
 		});
 	}, []);
 
+	const animateToDockedButton = useCallback((el: HTMLDivElement) => {
+		killActiveTween();
+		gsap.set(el, { clearProps: "top" });
+
+		// Step 1: Smoothly glide the tabs out to the right with slight fade
+		activeTweenRef.current = gsap.to(el, {
+			x: window.innerWidth * 0.65,
+			opacity: 0,
+			scale: 0.94,
+			duration: 0.32,
+			ease: "power2.in",
+			force3D: true,
+			overwrite: "auto",
+			onComplete: () => {
+				if (phaseRef.current !== "docking" && phaseRef.current !== "collapsing") {
+					gsap.set(el, { x: 0, opacity: 1, scale: 1 });
+					return;
+				}
+
+				// Step 2: Swap DOM to the docked button while hidden, then settle in cleanly
+				setPhase("docked");
+
+				requestAnimationFrame(() => {
+					const finalX = getRightOffset(el);
+					activeTweenRef.current = gsap.fromTo(
+						el,
+						{ x: finalX + 44, opacity: 0, scale: 0.9 },
+						{
+							x: finalX,
+							opacity: 1,
+							scale: 1,
+							duration: 0.45,
+							ease: "power3.out",
+							force3D: true,
+							overwrite: "auto",
+						}
+					);
+				});
+			},
+		});
+	}, [getRightOffset, killActiveTween, setPhase]);
+
 	const collapseToButton = useCallback(() => {
 		const el = tabWrapperRef.current;
 		if (!el || phaseRef.current !== "expanded") return;
 
 		setPhase("collapsing");
-		gsap.killTweensOf(el);
-		gsap.set(el, { clearProps: "top" });
-
-		gsap.to(el, {
-			x: window.innerWidth,
-			duration: 0.3,
-			ease: "power2.in",
-			overwrite: true,
-			onComplete: () => {
-				if (phaseRef.current !== "collapsing") {
-					gsap.set(el, { x: 0, opacity: 1 });
-					return;
-				}
-
-				setPhase("docked");
-				requestAnimationFrame(() => {
-					const finalX = getRightOffset(el);
-					gsap.fromTo(
-						el,
-						{ x: finalX + 35, opacity: 0.7 },
-						{ x: finalX, opacity: 1, duration: 0.25, ease: "power3.out", overwrite: true }
-					);
-				});
-			},
-		});
-	}, [getRightOffset, setPhase]);
+		animateToDockedButton(el);
+	}, [animateToDockedButton, setPhase]);
 
 	useLayoutEffect(() => {
 		const section = sectionRef.current;
@@ -103,73 +132,75 @@ const BlogListingCards = () => {
 			if (phaseRef.current === "docked" || phaseRef.current === "expanded" || phaseRef.current === "collapsing") {
 				return;
 			}
-			gsap.killTweensOf(el);
-			gsap.set(el, { clearProps: "top" });
 
 			if (!animate) {
+				killActiveTween();
 				setPhase("docked");
-				requestAnimationFrame(() => gsap.set(el, { x: getRightOffset(el), opacity: 1 }));
+				requestAnimationFrame(() => {
+					gsap.set(el, { x: getRightOffset(el), opacity: 1, scale: 1, clearProps: "top" });
+				});
 				return;
 			}
 
 			phaseRef.current = "docking";
-			setDockView({ docked: false, expanded: false });
-
-			requestAnimationFrame(() => {
-				gsap.to(el, {
-					x: window.innerWidth,
-					duration: 0.3,
-					ease: "power2.in",
-					overwrite: true,
-					onComplete: () => {
-						if (phaseRef.current !== "docking") {
-							gsap.set(el, { x: 0, opacity: 1 });
-							return;
-						}
-
-						setPhase("docked");
-						requestAnimationFrame(() => {
-							const finalX = getRightOffset(el);
-							gsap.fromTo(
-								el,
-								{ x: finalX + 40, opacity: 0.7 },
-								{ x: finalX, opacity: 1, duration: 0.25, ease: "power3.out", overwrite: true }
-							);
-						});
-					},
-				});
-			});
+			animateToDockedButton(el);
 		};
 
-		const applyExpanded = () => {
+		const applyExpanded = (animate = false) => {
+			killActiveTween();
 			setPhase("expanded");
-			gsap.set(el, { clearProps: "top,opacity" });
+			gsap.set(el, { clearProps: "top" });
+
 			requestAnimationFrame(() => {
-				gsap.to(el, {
-					x: isDesktop() ? 0 : getRightOffset(el),
-					duration: 0.35,
-					ease: "power2.out",
-					overwrite: true,
-				});
+				const targetX = isDesktop() ? 0 : getRightOffset(el);
+				if (animate) {
+					activeTweenRef.current = gsap.fromTo(
+						el,
+						{ x: targetX + 48, opacity: 0, scale: 0.96 },
+						{
+							x: targetX,
+							opacity: 1,
+							scale: 1,
+							duration: 0.5,
+							ease: "power3.out",
+							force3D: true,
+							overwrite: "auto",
+						}
+					);
+				} else {
+					gsap.set(el, { x: targetX, opacity: 1, scale: 1 });
+				}
 			});
 		};
 
 		const applyUndocked = (animate: boolean) => {
-			gsap.killTweensOf(el);
+			killActiveTween();
 			setPhase("open");
-			gsap.set(el, { clearProps: "top,opacity" });
+			gsap.set(el, { clearProps: "top" });
 
 			if (animate) {
-				gsap.to(el, { x: 0, opacity: 1, duration: 0.35, ease: "power2.out", overwrite: true });
+				activeTweenRef.current = gsap.fromTo(
+					el,
+					{ x: 40, opacity: 0, scale: 0.96 },
+					{
+						x: 0,
+						opacity: 1,
+						scale: 1,
+						duration: 0.45,
+						ease: "power3.out",
+						force3D: true,
+						overwrite: "auto",
+					}
+				);
 			} else {
-				gsap.set(el, { x: 0, opacity: 1 });
+				gsap.set(el, { x: 0, opacity: 1, scale: 1 });
 			}
 		};
 
 		const syncState = (self: ScrollTrigger) => {
 			gsap.set(el, { clearProps: "top" });
 			if (self.isActive) {
-				if (phaseRef.current === "expanded") applyExpanded();
+				if (phaseRef.current === "expanded") applyExpanded(false);
 				else applyDocked(false);
 			} else if (self.scroll() <= self.start) {
 				applyUndocked(false);
@@ -180,9 +211,13 @@ const BlogListingCards = () => {
 			if (resizeRaf !== null) cancelAnimationFrame(resizeRaf);
 			resizeRaf = requestAnimationFrame(() => {
 				resizeRaf = null;
-				if (phaseRef.current === "open") gsap.set(el, { x: 0, opacity: 1 });
-				else if (phaseRef.current === "expanded") applyExpanded();
-				else if (phaseRef.current === "docked") gsap.set(el, { x: getRightOffset(el), opacity: 1 });
+				if (phaseRef.current === "open") {
+					gsap.set(el, { x: 0, opacity: 1, scale: 1 });
+				} else if (phaseRef.current === "expanded") {
+					gsap.set(el, { x: isDesktop() ? 0 : getRightOffset(el), opacity: 1, scale: 1 });
+				} else if (phaseRef.current === "docked") {
+					gsap.set(el, { x: getRightOffset(el), opacity: 1, scale: 1 });
+				}
 			});
 		};
 
@@ -224,11 +259,12 @@ const BlogListingCards = () => {
 			if (raf2 !== null) cancelAnimationFrame(raf2);
 			if (resetTimerRef.current !== null) clearTimeout(resetTimerRef.current);
 			if (scrollListenerRef.current) window.removeEventListener("scroll", scrollListenerRef.current);
+			killActiveTween();
 			scrollTriggerRef.current?.kill();
 			scrollTriggerRef.current = null;
 			ctx.revert();
 		};
-	}, [getRightOffset, setPhase]);
+	}, [animateToDockedButton, getRightOffset, killActiveTween, setPhase]);
 
 	useEffect(() => {
 		if (!dockView.docked || !dockView.expanded) return;
@@ -247,7 +283,7 @@ const BlogListingCards = () => {
 			const y = window.scrollY;
 			delta += Math.abs(y - lastY);
 			lastY = y;
-			if (delta > 6) collapseToButton();
+			if (delta > 8) collapseToButton();
 		};
 
 		document.addEventListener("mousedown", onOutsideClick);
@@ -261,22 +297,37 @@ const BlogListingCards = () => {
 
 	const handleDockButtonClick = () => {
 		const el = tabWrapperRef.current;
-		setPhase("expanded");
 		if (!el) return;
 
-		gsap.killTweensOf(el);
-		gsap.set(el, { clearProps: "top,opacity" });
-		requestAnimationFrame(() => {
-			gsap.fromTo(
-				el,
-				{ x: window.innerWidth * 0.5 },
-				{
-					x: isDesktop() ? 0 : getRightOffset(el),
-					duration: 0.35,
-					ease: "power3.out",
-					overwrite: true,
-				}
-			);
+		killActiveTween();
+
+		// Smoothly tuck the button out before expanding the tabs in
+		activeTweenRef.current = gsap.to(el, {
+			opacity: 0,
+			scale: 0.9,
+			duration: 0.16,
+			ease: "power2.in",
+			force3D: true,
+			overwrite: "auto",
+			onComplete: () => {
+				setPhase("expanded");
+				requestAnimationFrame(() => {
+					const targetX = isDesktop() ? 0 : getRightOffset(el);
+					activeTweenRef.current = gsap.fromTo(
+						el,
+						{ x: targetX + 56, opacity: 0, scale: 0.96 },
+						{
+							x: targetX,
+							opacity: 1,
+							scale: 1,
+							duration: 0.5,
+							ease: "power3.out",
+							force3D: true,
+							overwrite: "auto",
+						}
+					);
+				});
+			},
 		});
 	};
 
@@ -298,9 +349,9 @@ const BlogListingCards = () => {
 		}
 
 		st?.disable(false);
-		gsap.killTweensOf(el);
+		killActiveTween();
 		setPhase("open");
-		gsap.set(el, { x: 0, opacity: 1, clearProps: "top" });
+		gsap.set(el, { x: 0, opacity: 1, scale: 1, clearProps: "top" });
 
 		const sectionTop = section.getBoundingClientRect().top + window.scrollY;
 		if (window.scrollY > sectionTop) {
@@ -314,7 +365,7 @@ const BlogListingCards = () => {
 			}
 			requestAnimationFrame(() => {
 				setPhase("open");
-				gsap.set(el, { x: 0, opacity: 1, clearProps: "top" });
+				gsap.set(el, { x: 0, opacity: 1, scale: 1, clearProps: "top" });
 				st?.enable();
 				ScrollTrigger.refresh();
 			});
