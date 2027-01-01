@@ -39,7 +39,7 @@ const journeySteps = useMemo<JourneyStep[]>(() => [
         <main className={`service-page-${service.slug}`}>
             <ServicesDetailHeroSection data={service.hero} />
             <MultiDescriptionSection data={service.multidescription} />
-            <SubServicesSection data={service.subServices} />
+            <SubServicesSection key={service.slug} data={service.subServices} />
             <ServicesBuildForSection data={service.servicesBuildFor} />
             <ServicesProcessSection data={service.servicesProcess} />
             <ServicesToolsSection data={service.servicesTools} />

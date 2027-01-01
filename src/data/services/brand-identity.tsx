@@ -401,8 +401,8 @@ export const brandIdentityDesign: ServicePageData = {
         titleColor: "#000",
         description: "Every great digital product starts with understanding the problem. From early research and wireframes to visual design and final interactions, we bring every detail together to create an experience that feels intuitive, looks purposeful and works the way people expect. Here's a closer look at how we turn ideas into meaningful digital experiences.",
         textColor: "#000",
-        videoUrl: 'https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-detailed/service-video/ui-ux-wireframe.mp4' as "string",
-        thumbnailUrl: 'https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-detailed/service-video/ui-ux-thumbnail.webp' as "string",
+        videoUrl: 'https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-detailed/service-video/brand-identity-video.mp4' as "string",
+        thumbnailUrl: 'https://pub-ab3a45b6cf574e698e4911642d8b38de.r2.dev/images/services-detailed/service-video/brand-identity-thumbnail.webp' as "string",
     },
 
     servicesTools: {

@@ -131,9 +131,7 @@ const ServicesToolsSection = ({ data }: ServicesToolsSectionProps) => {
 		const observer = new IntersectionObserver(
 			(entries) => {
 				if (entries[0].isIntersecting) {
-					requestAnimationFrame(() => {
-						setIsRevealed(true);
-					});
+					requestAnimationFrame(() => {setIsRevealed(true); });
 					observer.disconnect();
 				}
 			},

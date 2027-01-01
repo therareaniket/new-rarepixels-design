@@ -143,7 +143,7 @@ export const webDevelopmentService: ServicePageData = {
 
             {
                 id: "saas-development",
-                title: "SaaS & Product Development",
+                title: "SaaS & Product Dev",
                 titleColor: "#000000",
                 description: "Turn product ideas into solutions built to grow. Scalable SaaS platforms and digital products bring together essential features, user roles, dashboards and workflows, with room for future upgrades and expansion.",
                 bgColor: "#FFFFFF",
@@ -207,7 +207,7 @@ export const webDevelopmentService: ServicePageData = {
             {
                 bgColor: "#FCFBEE",
                 id: "startup-building-product",
-                title: "Startups Building Their First Product",
+                title: "Building Your First Product",
                 // title: "Startups Launching an MVP",
                 titleColor: "#000",
                 description: "Turn an early concept into a working digital product with the right features, technology and technical foundation. Build with clarity from the start, with room to adapt as the business grows.",
@@ -217,7 +217,7 @@ export const webDevelopmentService: ServicePageData = {
             {
                 bgColor: "#F6F3CF",
                 id: "business-growth",
-                title: "Businesses Outgrowing Their Platform",
+                title: "Outgrowing Your Platform",
                 // title: "Businesses Ready to Scale",
                 titleColor: "#000",
                 description: "When ready-made tools can no longer support changing requirements, custom software offers greater control, flexibility and functionality to keep business operations moving forward.",
@@ -226,7 +226,7 @@ export const webDevelopmentService: ServicePageData = {
             {
                 bgColor: "#EDE69A",
                 id: "teams-modernising",
-                title: "Teams Modernising Internal Systems",
+                title: "Modernising Internal Systems",
                 titleColor: "#000",
                 description: "Bring systems, teams and workflows together through modern software solutions. Simplified processes and better-connected tools help make everyday operations more efficient.",
                 textColor: "#000",

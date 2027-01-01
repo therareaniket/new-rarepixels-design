@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useRef, useState } from "react";
 import ServiceSvg from "@/components/Global/ServiceSvg";
+import Link from "next/link";
 
 const Services = () => {
     const containerRef = useRef<HTMLElement>(null);
@@ -145,7 +146,9 @@ const Services = () => {
 
                     <div className="serv-cards-wrapper mt-[60px] flex flex-wrap items-center justify-between">
                         {/* Card 1: UI/UX */}
-                        <div
+                        <Link 
+                            href="/services/ui-ux-design" 
+                            title="UI-UX Design"
                             className="serv-card serv-uiux w-[385px] h-[410px] relative bg-[#E7F3FF] rounded-[20px] p-[30px] cursor-[pointer]"
                             onMouseEnter={() => handleCardHover("ui")}
                         >
@@ -163,10 +166,12 @@ const Services = () => {
                             <div className="serv-bg-svg absolute inset-0 m-auto z-[1] w-[300px] h-[300px] flex items-center justify-center pointer-events-none">
                                 <ServiceSvg key={hoverKeys.ui} type="ui" className="services-ui-ux-svg" />
                             </div>
-                        </div>
+                        </Link>
 
                         {/* Card 2: Web & App */}
-                        <div
+                        <Link
+                            href="/services/web-development"
+                            title="Web Development"
                             className="serv-card serv-card-dev w-[385px] h-[410px] relative bg-[#FCFBEE] rounded-[20px] p-[30px] cursor-[pointer]"
                             onMouseEnter={() => handleCardHover("web")}
                         >
@@ -183,10 +188,12 @@ const Services = () => {
                             <div className="serv-bg-svg absolute inset-0 m-auto z-[1] w-[300px] h-[300px] flex items-center justify-center pointer-events-none">
                                 <ServiceSvg key={hoverKeys.web} type="web" className="services-development-svg" />
                             </div>
-                        </div>
+                        </Link>
 
                         {/* Card 3: Brand Identity */}
-                        <div
+                        <Link
+                            href="/services/brand-identity"
+                            title="Brand Identity Design"
                             className="serv-card serv-brand-desi w-[385px] h-[410px] relative bg-[#FFF0FA] rounded-[20px] p-[30px] cursor-[pointer]"
                             onMouseEnter={() => handleCardHover("brand")}
                         >
@@ -203,10 +210,12 @@ const Services = () => {
                             <div className="serv-bg-svg absolute inset-0 m-auto z-[1] w-[300px] h-[300px] flex items-center justify-center pointer-events-none">
                                 <ServiceSvg key={hoverKeys.brand} type="brand" className="services-brand-identity-svg" />
                             </div>
-                        </div>
+                        </Link>
 
                         {/* Card 4: Social Media */}
-                        <div
+                        <Link
+                            href="/services/social-media-management"
+                            title="Social Media Management"
                             className="serv-card serv-sm-manage w-[385px] h-[410px] relative bg-[#F2F9F2] rounded-[20px] p-[30px] cursor-[pointer]"
                             onMouseEnter={() => handleCardHover("social")}
                         >
@@ -223,7 +232,7 @@ const Services = () => {
                             <div className="serv-bg-svg absolute inset-0 m-auto z-[1] w-[300px] h-[300px] flex items-center justify-center pointer-events-none">
                                 <ServiceSvg key={hoverKeys.social} type="social" className="serv-sm-management" />
                             </div>
-                        </div>
+                        </Link>
                     </div>
                 </div>
             </div>
