@@ -254,12 +254,18 @@
 }
 
 @media (max-width: 575px) {
-    .services-process-card { width: 100%; }
+    .services-process-card {
+        width: 100%;
+        top: 0; 
+        will-change: transform, opacity;
+        transition: background-color 0.6s ease, box-shadow 0.25s ease;
+    }
+    .services-process-number, .services-process-card-text h3, .services-process-card-text p { transition: color 0.25s ease; }
+
     .services-process-card-text .text-18 { display: none; }
 
-    .services-process-card-text .h6 { opacity: 0; overflow: hidden; }
-    .services-process-card.is-active .services-process-card-text .h6 { opacity: 1; margin-top: 20px; }
-
+    .services-process-card-text .h6 { opacity: 0; overflow: hidden; transition: opacity 0.25s ease, margin-top 0.25s ease; }
+    .services-process-card.is-active .services-process-card-text .h6 { opacity: 1; margin-top: 12px; }
     .services-process-card-wrapper { height: 620px; overflow: visible; clip-path: inset(0 -40px 0 -40px); }
     .services-process-card-wrapper.is-complete { height: 380px; }
 
@@ -268,15 +274,12 @@
         left: -40px;
         right: -40px;
         width: auto;
-        background: linear-gradient(
-            to bottom,
-            #ffffff 0%,
-            rgba(255, 255, 255, 0) 18%,
-            rgba(255, 255, 255, 0) 82%,
-            #ffffff 100%
-        );
+        background: linear-gradient( to bottom,#ffffff 0%, rgba(255, 255, 255, 0) 18%,rgba(255, 255, 255, 0) 82%, #ffffff 100% );
     }
+}
 
+
+/* @media (max-width: 575px) {
     .services-process-card:nth-child(2) { top: 410px; }
     .services-process-card:nth-child(3) { top: 0px; }
     .services-process-card:nth-child(4) { top: 600px; }
@@ -284,7 +287,7 @@
     .services-process-card:nth-child(6) { top: 815px; }
     .services-process-card:nth-child(7) { top: 900px; }
     .services-process-card:nth-child(8) { top: 1000px; }
-}
+} */
 
 @media (max-width: 479px) {}
 

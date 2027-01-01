@@ -48,6 +48,7 @@
 /* Hide mobile tabs on desktop */
 .engagement-mobile-tabs { display: none; }
 
+
 /* responsive */
 
 @media (max-width: 1799px) {

@@ -205,6 +205,9 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 		);
 		if (!cardEls.length) return;
 
+		let lastActiveIndex = -1;
+		let lastWidth = window.innerWidth;
+
 		const applyCardColors = (activeIndex: number) => {
 			cardEls.forEach((el, i) => {
 				const isActive = i === activeIndex;
@@ -220,22 +223,29 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 					? cardData.activeTextColor || defaultActiveText
 					: cardData.textColor || defaultText;
 
-				gsap.set(el, { backgroundColor: targetBg });
+				// Let CSS transition handle the smooth 0.25s color fade on mobile
+				el.style.backgroundColor = targetBg;
 
 				const numberEl = el.querySelector<HTMLElement>(".services-process-number");
 				const titleEl = el.querySelector<HTMLElement>(".services-process-card-text h3");
 				const descEls = el.querySelectorAll<HTMLElement>(".services-process-card-text p");
 
-				if (numberEl) gsap.set(numberEl, { color: targetText });
-				if (titleEl) gsap.set(titleEl, { color: targetTitle });
-				descEls.forEach((p) => gsap.set(p, { color: targetText }));
+				if (numberEl) numberEl.style.color = targetText;
+				if (titleEl) titleEl.style.color = targetTitle;
+				descEls.forEach((p) => {
+					p.style.color = targetText;
+				});
 			});
 		};
 
 		const setActiveCard = (activeIndex: number, isMobile: boolean) => {
+			if (activeIndex === lastActiveIndex) return;
+			lastActiveIndex = activeIndex;
+
 			cardEls.forEach((el, i) => {
 				el.classList.toggle("is-active", i === activeIndex);
 			});
+
 			if (isMobile) {
 				applyCardColors(activeIndex);
 			}
@@ -255,12 +265,11 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 			const scale = Math.max(m.minScale, 1 - absSlot * m.scaleStep);
 			const zIndex = 10 - absSlot;
 
-			let targetTop = m.centerTop;
+			let targetPos = m.centerTop;
 			if (slot > 0) {
-				targetTop = m.centerTop + m.activeHeight - 15 + (slot - 1) * m.stepGap;
+				targetPos = m.centerTop + m.activeHeight - 15 + (slot - 1) * m.stepGap;
 			} else if (slot < 0) {
-				targetTop =
-					m.centerTop - m.inactiveHeight + 15 + (slot + 1) * m.stepGap;
+				targetPos = m.centerTop - m.inactiveHeight + 15 + (slot + 1) * m.stepGap;
 			}
 
 			const targetBg = isActive
@@ -281,16 +290,28 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 			const desc1El = el.querySelector<HTMLElement>(".services-process-card-text .h6");
 			const desc2El = el.querySelector<HTMLElement>(".services-process-card-text .text-18");
 
-			const cardVars: gsap.TweenVars = {
-				top: targetTop,
-				scale,
-				height: targetHeight,
-				...(isMobile ? {} : { backgroundColor: targetBg }),
-				zIndex,
-				transformOrigin: "top center",
-				xPercent: -50,
-				ease: "none",
-			};
+			const cardVars: gsap.TweenVars = isMobile
+				? {
+					y: targetPos,
+					top: 0,
+					scale,
+					height: targetHeight,
+					zIndex,
+					transformOrigin: "top center",
+					xPercent: -50,
+					force3D: true,
+					ease: "power1.out",
+				}
+				: {
+					top: targetPos,
+					scale,
+					height: targetHeight,
+					backgroundColor: targetBg,
+					zIndex,
+					transformOrigin: "top center",
+					xPercent: -50,
+					ease: "none",
+				};
 
 			return {
 				cardVars,
@@ -309,9 +330,11 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 
 		const initAnimation = () => {
 			ctx?.revert();
+			lastActiveIndex = -1;
+
 			ctx = gsap.context(() => {
 				const m = getMeasurements();
-				const isMobile = window.innerWidth <= 575; // change to 767 if needed
+				const isMobile = window.innerWidth <= 575;
 
 				setActiveCard(0, isMobile);
 				wrapper.classList.remove("is-complete");
@@ -319,11 +342,13 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 				cardEls.forEach((el, i) => {
 					const s = getSlotStyles(el, i, i, m, isMobile);
 					gsap.set(el, s.cardVars);
+
 					if (!isMobile) {
 						if (s.numberEl) gsap.set(s.numberEl, { color: s.targetText });
 						if (s.titleEl) gsap.set(s.titleEl, { color: s.targetTitle });
 						s.descEls.forEach((p) => gsap.set(p, { color: s.targetText }));
 					}
+
 					if (s.desc1El) {
 						gsap.set(s.desc1El, {
 							opacity: m.animateDesc1 ? (s.isActive ? 1 : 0) : 1,
@@ -344,7 +369,7 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 						trigger: track,
 						start: "top top",
 						end: "bottom bottom",
-						scrub: 0.8,
+						scrub: isMobile ? 0.25 : 0.8,
 						invalidateOnRefresh: true,
 						onUpdate: (self) => {
 							const currentIdx = Math.round(self.progress * totalSteps);
@@ -383,8 +408,8 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 									opacity: s.isActive ? 1 : 0,
 									height: s.isActive ? "auto" : 0,
 									marginTop: s.isActive ? 12 : 0,
-									duration: 0.6,
-									ease: "none",
+									duration: isMobile ? 0.35 : 0.6,
+									ease: isMobile ? "power1.out" : "none",
 								},
 								stepLabel
 							);
@@ -409,6 +434,11 @@ const ServicesProcessSection = ({ data }: ServicesProcessProps) => {
 
 		let resizeTimer: ReturnType<typeof setTimeout>;
 		const handleResize = () => {
+			const currentWidth = window.innerWidth;
+			// Prevent mobile address bar show/hide from resetting scroll animation
+			if (currentWidth <= 575 && currentWidth === lastWidth) return;
+			lastWidth = currentWidth;
+
 			clearTimeout(resizeTimer);
 			resizeTimer = setTimeout(() => {
 				initAnimation();

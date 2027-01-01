@@ -17,76 +17,75 @@ const SubServicesSection = ({ data }: SubServicesSectionProps) => {
 	const sectionRef = useRef<HTMLElement>(null);
 	const wrapperRef = useRef<HTMLDivElement>(null);
 
-	useGSAP(
-		() => {
-			const wrapper = wrapperRef.current;
-			if (!wrapper) return;
+useGSAP(
+	() => {
+		const wrapper = wrapperRef.current;
+		if (!wrapper) return;
 
-			const cards = [
-				".sub-services-card-1",
-				".sub-services-card-2",
-				".sub-services-card-3",
-				".sub-services-card-4",
-				".sub-services-card-5",
-				".sub-services-card-6",
-				".sub-services-card-7",
-			];
+		const cards = [
+			".sub-services-card-1",
+			".sub-services-card-2",
+			".sub-services-card-3",
+			".sub-services-card-4",
+			".sub-services-card-5",
+			".sub-services-card-6",
+			".sub-services-card-7",
+		];
 
-			// Respect reduced motion preference
-			if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-				gsap.set(cards, { opacity: 1, x: 0 });
-				return;
-			}
+		// Respect reduced motion preference
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			gsap.set(cards, { opacity: 1, x: 0 });
+			return;
+		}
 
-			gsap.set(cards, { opacity: 0, x: -100 });
+		// Reset cards cleanly on mount
+		gsap.set(cards, { opacity: 0, x: -100 });
 
-			let hasAnimated = false;
+		let hasAnimated = false;
+		let observer: IntersectionObserver | null = null;
+		let rafId = 0;
 
-			const playAnimation = () => {
-				if (hasAnimated) return;
-				hasAnimated = true;
+		const playAnimation = () => {
+			if (hasAnimated) return;
+			hasAnimated = true;
 
-				gsap.to(cards, {
-					opacity: 1,
-					x: 0,
-					duration: 0.8,
-					stagger: 0.4,
-					ease: "power2.out",
-					clearProps: "transform",
-				});
-			};
+			gsap.to(cards, {
+				opacity: 1,
+				x: 0,
+				duration: 0.8,
+				stagger: 0.4,
+				ease: "power2.out",
+				clearProps: "transform",
+			});
+		};
 
-			const observer = new IntersectionObserver(
+		// Wait one frame so Next.js finishes resetting scroll position on route change
+		rafId = requestAnimationFrame(() => {
+			observer = new IntersectionObserver(
 				(entries) => {
 					const entry = entries[0];
 					if (entry.isIntersecting) {
 						playAnimation();
-						observer.disconnect();
+						observer?.disconnect();
 					}
 				},
 				{
 					root: null,
-					// Triggers roughly when the top reaches ~65-75% of the viewport
 					rootMargin: "0px 0px -25% 0px",
 					threshold: 0,
 				}
 			);
 
 			observer.observe(wrapper);
+		});
 
-			// Safety fallback: if the wrapper is already above or inside the viewport on load
-			const rect = wrapper.getBoundingClientRect();
-			if (rect.top < window.innerHeight * 0.75) {
-				playAnimation();
-				observer.disconnect();
-			}
-
-			return () => {
-				observer.disconnect();
-			};
-		},
-		{ scope: sectionRef, dependencies: [data.title], revertOnUpdate: true }
-	);
+		return () => {
+			cancelAnimationFrame(rafId);
+			observer?.disconnect();
+		};
+	},
+	{ scope: sectionRef, dependencies: [data.title], revertOnUpdate: true }
+);
 
 	return (
 		<section

@@ -36,7 +36,7 @@ const journeySteps = useMemo<JourneyStep[]>(() => [
     useScrollElementJourney(".journey-element", journeySteps);
 
     return (
-        <main className={`service-page-${service.slug}`}>
+        <main key={service.slug} className={`service-page-${service.slug}`}>
             <ServicesDetailHeroSection data={service.hero} />
             <MultiDescriptionSection data={service.multidescription} />
             <SubServicesSection data={service.subServices} />
