@@ -5,10 +5,7 @@ import { SubServicesData } from "@/types/service";
 import { RoundedChevronCard } from "./RoundedChevronCard";
 import "./servicesdetailsubservices.css";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface SubServicesSectionProps {
 	data: SubServicesData;
@@ -22,7 +19,8 @@ const SubServicesSection = ({ data }: SubServicesSectionProps) => {
 
 	useGSAP(
 		() => {
-			if (!wrapperRef.current) return;
+			const wrapper = wrapperRef.current;
+			if (!wrapper) return;
 
 			const cards = [
 				".sub-services-card-1",
@@ -34,30 +32,60 @@ const SubServicesSection = ({ data }: SubServicesSectionProps) => {
 				".sub-services-card-7",
 			];
 
+			// Respect reduced motion preference
+			if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				gsap.set(cards, { opacity: 1, x: 0 });
+				return;
+			}
+
 			gsap.set(cards, { opacity: 0, x: -100 });
 
-			gsap.to(cards, {
-				opacity: 1,
-				x: 0,
-				duration: 0.8,
-				stagger: 0.4,
-				ease: "power2.out",
-				scrollTrigger: {
-					trigger: wrapperRef.current,
-					start: "top 65%",
-					once: true,
-					invalidateOnRefresh: true,
+			let hasAnimated = false;
+
+			const playAnimation = () => {
+				if (hasAnimated) return;
+				hasAnimated = true;
+
+				gsap.to(cards, {
+					opacity: 1,
+					x: 0,
+					duration: 0.8,
+					stagger: 0.4,
+					ease: "power2.out",
+					clearProps: "transform",
+				});
+			};
+
+			const observer = new IntersectionObserver(
+				(entries) => {
+					const entry = entries[0];
+					if (entry.isIntersecting) {
+						playAnimation();
+						observer.disconnect();
+					}
 				},
-			});
+				{
+					root: null,
+					// Triggers roughly when the top reaches ~65-75% of the viewport
+					rootMargin: "0px 0px -25% 0px",
+					threshold: 0,
+				}
+			);
 
-			// Recalculate trigger positions after layout/assets settle across template pages
-			const timer = setTimeout(() => {
-				ScrollTrigger.refresh();
-			}, 300);
+			observer.observe(wrapper);
 
-			return () => clearTimeout(timer);
+			// Safety fallback: if the wrapper is already above or inside the viewport on load
+			const rect = wrapper.getBoundingClientRect();
+			if (rect.top < window.innerHeight * 0.75) {
+				playAnimation();
+				observer.disconnect();
+			}
+
+			return () => {
+				observer.disconnect();
+			};
 		},
-		{ scope: sectionRef, dependencies: [data.title] }
+		{ scope: sectionRef, dependencies: [data.title], revertOnUpdate: true }
 	);
 
 	return (
