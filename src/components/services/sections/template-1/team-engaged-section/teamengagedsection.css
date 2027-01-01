@@ -180,7 +180,7 @@
 }
 
 @media (max-width: 991px) {
-	.services-teams-enagement-model-table { width: 100%; overflow-x: visible; margin-top: 50px; border-top: 1px solid rgba(231, 243, 255, 0.12) !important; padding-top: 30px; }
+	.services-teams-enagement-model-table { width: 100%; overflow-x: visible; margin-top: 40px; border-top: 1px solid rgba(231, 243, 255, 0.12) !important; padding-top: 40px; }
 
 	.teams-enagement-box-image { width: 390px; }
 	.services-teams-engaged-box-wrapper { margin-top: 40px; }
@@ -272,7 +272,7 @@
 	.services-teams-engage-btm-text p { width: 540px; margin-top: 40px; }
 
 	.teams-pointers-arrow-3 { width: 85px; bottom: 72px; right: 220px; }
-	.services-teams-enagement-model-table { margin-top: 60px; }
+	.services-teams-enagement-model-table { margin-top: 60px; padding-top: 60px; }
 
 	.services-teams-boxes-wrapper { width: 310px; height: 310px; }
 	.services-teams-engage-box-content { height: 310px; }
@@ -351,6 +351,8 @@
 	.services-teams-enagement-model-table.is-visible { opacity: 1; }
 	.services-teams-engage-btm-text { opacity: 0; transition: opacity 0.8s ease 2.5s; will-change: opacity; }
 	.services-teams-engage-btm-text.is-visible { opacity: 1; }
+
+	.services-teams-enagement-model-table { padding-top: 40px; margin-top: 50px; }
 }
 
 @media (max-width: 400px) { }
