@@ -342,79 +342,95 @@ const ServicesSection = () => {
 							</div>
 						</div>
 
-						<div className="services-card-wrapper services-card-desktop w-[689px] translate-x-[65%]">
-							<div className="services-text-wrapper">
-								<div className="services-desktop-text">
-									<div className="services-ui-ux-text services-text-pointers">
-										<h2 className="font-semibold">UI/UX Design Services</h2>
-										<p className="font-normal text-18 flex flex-col gap-[18px] mt-[20px] w-[602px]">
-											<span>Digital experiences should feel simple, intuitive and purposeful. From the first click to the final conversion, every screen and interaction should help users move forward without confusion. No borrowed templates or design without direction. Just thoughtful experiences that make products easier to use and businesses easier to connect with.</span>
-											<span>Research, strategy and visual design come together to turn user insights into meaningful digital journeys. The result is an experience that feels natural, looks distinctive and works smoothly across every touchpoint.</span>
-										</p>
-										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
-											<Link href="#" title="Experience Strategy & Research" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Experience Strategy & Research</Link>
-											<Link href="#" title="Website Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Website Design</Link>
-											<Link href="#" title="Product & App Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Product & App Design</Link>
-											<Link href="#" title="Prototype & Validation" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Prototype & Validation</Link>
-											<Link href="#" title="Design Systems" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Design Systems</Link>
-											<Link href="#" title="Interface Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Interface Design</Link>
-											<Link href="#" title="Interaction & Motion Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Interaction & Motion Design</Link>
-										</div>
-									</div>
+<div className="services-card-wrapper services-card-desktop w-[689px] translate-x-[65%]">
+	<div className="services-text-wrapper">
+		<div className="services-desktop-text">
+			<div className="services-ui-ux-text services-text-pointers">
+				<h2 className="font-semibold">
+					<Link href="/services/ui-ux-design" title="UI/UX Design Services" className="hover:underline">
+						UI/UX Design Services
+					</Link>
+				</h2>
+				<p className="font-normal text-18 flex flex-col gap-[18px] mt-[20px] w-[602px]">
+					<span>Digital experiences should feel simple, intuitive and purposeful. From the first click to the final conversion, every screen and interaction should help users move forward without confusion. No borrowed templates or design without direction. Just thoughtful experiences that make products easier to use and businesses easier to connect with.</span>
+					<span>Research, strategy and visual design come together to turn user insights into meaningful digital journeys. The result is an experience that feels natural, looks distinctive and works smoothly across every touchpoint.</span>
+				</p>
+				<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
+					<Link href="#" title="Experience Strategy & Research" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Experience Strategy & Research</Link>
+					<Link href="#" title="Website Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Website Design</Link>
+					<Link href="#" title="Product & App Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Product & App Design</Link>
+					<Link href="#" title="Prototype & Validation" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Prototype & Validation</Link>
+					<Link href="#" title="Design Systems" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Design Systems</Link>
+					<Link href="#" title="Interface Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Interface Design</Link>
+					<Link href="#" title="Interaction & Motion Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Interaction & Motion Design</Link>
+				</div>
+			</div>
 
-									<div className="services-web-development-text services-text-pointers">
-										<h2 className="font-semibold">Web & App Development</h2>
-										<p className="font-normal text-18 flex flex-col gap-[18px] mt-[20px] w-[602px]">
-											<span>Digital products should do more than look good. They should solve real problems, simplify everyday tasks and create better ways for businesses to operate. From high-performing websites to feature-rich applications, every solution is built for speed, functionality and a seamless user experience.</span>
-											<span>Every line of code serves a purpose. Every feature adds value. And every product is developed with the flexibility to adapt, scale and keep pace with changing business needs.</span>
-										</p>
-										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
-											<Link href="#" title="Web & Platform Engineering" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Web Engineering</Link>
-											<Link href="#" title="SaaS & Product Development" className="text-18 font-normal py-[8px] px-[20px] rounded-full">SaaS & Product Development</Link>
-											<Link href="#" title="E-commerce & Marketplace Builds" className="text-18 font-normal py-[8px] px-[20px] rounded-full">E-commerce Builds</Link>
-											<Link href="#" title="Mobile App Development" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Mobile Apps</Link>
-											<Link href="#" title="API & Systems Integration" className="text-18 font-normal py-[8px] px-[20px] rounded-full">API Integration</Link>
-											<Link href="#" title="Progressive & Headless Web" className="text-18 font-normal py-[8px] px-[20px] rounded-full">PWA & Headless Web</Link>
-											<Link href="#" title="AI Integration & Automation" className="text-18 font-normal py-[8px] px-[20px] rounded-full">AI & Automation</Link>
-										</div>
-									</div>
+			<div className="services-web-development-text services-text-pointers">
+				<h2 className="font-semibold">
+					<Link href="/services/web-development" title="Web & App Development" className="hover:underline">
+						Web & App Development
+					</Link>
+				</h2>
+				<p className="font-normal text-18 flex flex-col gap-[18px] mt-[20px] w-[602px]">
+					<span>Digital products should do more than look good. They should solve real problems, simplify everyday tasks and create better ways for businesses to operate. From high-performing websites to feature-rich applications, every solution is built for speed, functionality and a seamless user experience.</span>
+					<span>Every line of code serves a purpose. Every feature adds value. And every product is developed with the flexibility to adapt, scale and keep pace with changing business needs.</span>
+				</p>
+				<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
+					<Link href="#" title="Web & Platform Engineering" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Web Engineering</Link>
+					<Link href="#" title="SaaS & Product Development" className="text-18 font-normal py-[8px] px-[20px] rounded-full">SaaS & Product Development</Link>
+					<Link href="#" title="E-commerce & Marketplace Builds" className="text-18 font-normal py-[8px] px-[20px] rounded-full">E-commerce Builds</Link>
+					<Link href="#" title="Mobile App Development" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Mobile Apps</Link>
+					<Link href="#" title="API & Systems Integration" className="text-18 font-normal py-[8px] px-[20px] rounded-full">API Integration</Link>
+					<Link href="#" title="Progressive & Headless Web" className="text-18 font-normal py-[8px] px-[20px] rounded-full">PWA & Headless Web</Link>
+					<Link href="#" title="AI Integration & Automation" className="text-18 font-normal py-[8px] px-[20px] rounded-full">AI & Automation</Link>
+				</div>
+			</div>
 
-									<div className="services-brand-identity-text services-text-pointers">
-										<h2 className="font-semibold">Brand Identity Design</h2>
-										<p className="font-normal text-18 flex flex-col gap-[18px] mt-[20px] w-[602px]">
-											<span>Your brand is more than a logo. It’s the feeling people associate with your business, the story they remember, and the difference they recognise. We build distinctive brand identities that bring your purpose, personality, and positioning to life.</span>
-											<span>From visual identity to the smallest brand detail, every element works together to tell a consistent story. So your brand doesn’t just show up. It stands out, connects with the right people, and stays with them.</span>
-										</p>
-										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
-											<Link href="#" title="Brand Strategy & Positioning" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Brand Strategy</Link>
-											<Link href="#" title="Visual Identity Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Visual Identity</Link>
-											<Link href="#" title="Brand Architecture & Guidelines" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Brand Guidelines</Link>
-											<Link href="#" title="Packaging & Product Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Packaging Design</Link>
-											<Link href="#" title="Rebranding & Brand Evolution" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Rebranding</Link>
-											<Link href="#" title="Presentation & Collateral Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Brand Collateral</Link>
-											<Link href="#" title="Graphics & Print Media Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Print & Graphic Design</Link>
-										</div>
-									</div>
+			<div className="services-brand-identity-text services-text-pointers">
+				<h2 className="font-semibold">
+					<Link href="/services/brand-identity" title="Brand Identity Design" className="hover:underline">
+						Brand Identity Design
+					</Link>
+				</h2>
+				<p className="font-normal text-18 flex flex-col gap-[18px] mt-[20px] w-[602px]">
+					<span>Your brand is more than a logo. It’s the feeling people associate with your business, the story they remember, and the difference they recognise. We build distinctive brand identities that bring your purpose, personality, and positioning to life.</span>
+					<span>From visual identity to the smallest brand detail, every element works together to tell a consistent story. So your brand doesn’t just show up. It stands out, connects with the right people, and stays with them.</span>
+				</p>
+				<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
+					<Link href="#" title="Brand Strategy & Positioning" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Brand Strategy</Link>
+					<Link href="#" title="Visual Identity Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Visual Identity</Link>
+					<Link href="#" title="Brand Architecture & Guidelines" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Brand Guidelines</Link>
+					<Link href="#" title="Packaging & Product Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Packaging Design</Link>
+					<Link href="#" title="Rebranding & Brand Evolution" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Rebranding</Link>
+					<Link href="#" title="Presentation & Collateral Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Brand Collateral</Link>
+					<Link href="#" title="Graphics & Print Media Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Print & Graphic Design</Link>
+				</div>
+			</div>
 
-									<div className="services-sm-management-text services-text-pointers">
-										<h2 className="font-semibold">SM Management</h2>
-										<p className="font-normal text-18 flex flex-col gap-[18px] mt-[20px] w-[602px]">
-											<span>Social media is more than showing up in the feed. It&apos;s about giving people a reason to stop, connect, and remember your brand. We create platform-specific content that reflects your brand&apos;s personality, speaks to the right audience, and keeps your communication consistent.</span>
-											<span>From content planning and creative development to publishing and performance tracking, every move has a purpose. We help turn everyday posts into meaningful interactions and a stronger brand presence.</span>
-										</p>
-										<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
-											<Link href="#" title="Social Strategy" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Social Strategy</Link>
-											<Link href="#" title="Content Creation & Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Content Creation & Design</Link>
-											<Link href="#" title="Social & Performance Marketing" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Social & Performance Marketing</Link>
-											<Link href="#" title="Video & Motion Production" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Video & Motion Production</Link>
-											<Link href="#" title="Cinematic Content Production" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Cinematic Content Production</Link>
-											<Link href="#" title="Community Management" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Community Management</Link>
-											<Link href="#" title="Analytics, Audit & Reporting" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Analytics, Audit & Reporting</Link>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
+			<div className="services-sm-management-text services-text-pointers">
+				<h2 className="font-semibold">
+					<Link href="/services/social-media-management" title="SM Management" className="hover:underline">
+						SM Management
+					</Link>
+				</h2>
+				<p className="font-normal text-18 flex flex-col gap-[18px] mt-[20px] w-[602px]">
+					<span>Social media is more than showing up in the feed. It&apos;s about giving people a reason to stop, connect, and remember your brand. We create platform-specific content that reflects your brand&apos;s personality, speaks to the right audience, and keeps your communication consistent.</span>
+					<span>From content planning and creative development to publishing and performance tracking, every move has a purpose. We help turn everyday posts into meaningful interactions and a stronger brand presence.</span>
+				</p>
+				<div className="services-content-chips mt-[60px] flex gap-[12px] flex-wrap">
+					<Link href="#" title="Social Strategy" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Social Strategy</Link>
+					<Link href="#" title="Content Creation & Design" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Content Creation & Design</Link>
+					<Link href="#" title="Social & Performance Marketing" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Social & Performance Marketing</Link>
+					<Link href="#" title="Video & Motion Production" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Video & Motion Production</Link>
+					<Link href="#" title="Cinematic Content Production" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Cinematic Content Production</Link>
+					<Link href="#" title="Community Management" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Community Management</Link>
+					<Link href="#" title="Analytics, Audit & Reporting" className="text-18 font-normal py-[8px] px-[20px] rounded-full">Analytics, Audit & Reporting</Link>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
 
 						<div className="services-element-wrapper w-[536px] h-[536px] absolute top-[50%] translate-y-[-50%] right-[-8%]">
 							<div className="services-visual-wrapper relative">
