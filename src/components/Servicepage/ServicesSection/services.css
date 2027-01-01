@@ -1,5 +1,5 @@
 /* custom */
-
+.services-text-pointers a:hover { color: #ed0180; text-decoration: none; }
 .services-circle-section { position: relative; height: calc(100svh * 5); }
 .services-circle-inner { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 
